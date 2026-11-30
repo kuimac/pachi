@@ -14,7 +14,7 @@ from collections import defaultdict
 from datetime import datetime
 from html import escape, unescape
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 from zoneinfo import ZoneInfo
 
 import markdown
@@ -31,6 +31,8 @@ from enrich_payout_odds import pick_avg_payout, strip_section  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs"
 STORES_FILE = ROOT / "店舗一覧.md"
+SLOT_DIR = ROOT / "スマスロ"
+SLOT_SKIP = {"index.md", "選び方.md", "用語一覧.md"}
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 PROB_COLS = {"大当り確率", "初当り確率", "チャンス中大当り確率", "確率"}
@@ -1516,6 +1518,7 @@ def blurb(text: str, limit: int = 150) -> str:
             or line.startswith("|")
             or line.startswith("- ")
             or line.startswith("分析日時:")
+            or line.startswith("更新日時:")
             or not line.strip()
         ):
             continue
@@ -1614,6 +1617,34 @@ def load_machine_borders() -> list[dict[str, object]]:
             }
         )
     items.sort(key=lambda row: str(row["name"]))
+    return items
+
+
+def load_slot_machines() -> list[dict[str, object]]:
+    """スマスロ攻略の公表機械割（最低〜最高）。パチンコのボーダー一覧とは別。"""
+    if not SLOT_DIR.is_dir():
+        return []
+    items: list[dict[str, object]] = []
+    for path in sorted(SLOT_DIR.glob("*.md")):
+        if path.name in SLOT_SKIP:
+            continue
+        text = path.read_text(encoding="utf-8")
+        match = re.search(
+            r"機械割\s*\|\s*([0-9]+(?:\.[0-9]+)?)\s*%\s*[〜～~\-－]+\s*([0-9]+(?:\.[0-9]+)?)\s*%",
+            text,
+        )
+        if not match:
+            continue
+        rank_m = re.search(r"人気順\s*\|\s*(\d+)", text)
+        items.append(
+            {
+                "name": title_of(text, path.stem),
+                "low": float(match.group(1)),
+                "high": float(match.group(2)),
+                "rank": int(rank_m.group(1)) if rank_m else 99,
+            }
+        )
+    items.sort(key=lambda row: (int(row["rank"]), str(row["name"])))
     return items
 
 
@@ -2979,6 +3010,310 @@ def exchange_profit_markup(
 """
 
 
+def slot_tools_markup(compact: bool = False, more_href: str = "") -> str:
+    """スマスロ用。パチンコの玉計算とは入力も式も分ける。"""
+    machines = load_slot_machines()
+    options = ['<option value="">機種を選ぶ（任意）</option>']
+    for machine in machines:
+        low = float(machine["low"])
+        high = float(machine["high"])
+        rank = int(machine["rank"])
+        name = str(machine["name"])
+        label = f"{rank}. {name}（{low:g}〜{high:g}%）" if rank < 99 else name
+        options.append(
+            f'<option value="{escape(name)}" data-low="{low}" data-high="{high}">'
+            f"{escape(label)}</option>"
+        )
+    extra = ""
+    if not compact:
+        extra = """
+<section class="calc" id="slot-ev" aria-labelledby="slot-ev-title">
+  <div class="calc-head">
+    <h2 id="slot-ev-title">期待差枚</h2>
+    <p class="calc-formula"><code>期待差枚 = ゲーム数 × 掛け枚数 × (機械割 − 1)</code></p>
+  </div>
+  <div class="calc-grid">
+    <label class="calc-field">
+      <span>ゲーム数</span>
+      <input id="slot-games" type="number" inputmode="numeric" step="1" min="0" placeholder="例 500" autocomplete="off">
+    </label>
+    <label class="calc-field">
+      <span>機械割（%）</span>
+      <input id="slot-payout" type="number" inputmode="decimal" step="0.1" min="0" placeholder="例 110" autocomplete="off">
+    </label>
+    <label class="calc-field">
+      <span>掛け枚数</span>
+      <input id="slot-bet" type="number" inputmode="decimal" step="0.1" min="0.1" value="3" autocomplete="off">
+    </label>
+  </div>
+  <div class="calc-result" aria-live="polite">
+    <div class="stat"><b id="slot-ev-medals">—</b><span>期待差枚</span></div>
+    <div class="stat"><b id="slot-ev-invest">—</b><span>投入額</span></div>
+    <div class="stat"><b id="slot-ev-net">—</b><span>期待収支</span></div>
+  </div>
+  <p class="calc-note">投入額はゲーム数×掛け枚数×貸出円。期待収支は、戻る枚数を交換単価で現金にして投入額を引いた値。ゾーンやモードは入っていない。</p>
+</section>
+<section class="calc" id="slot-ceiling" aria-labelledby="slot-ceiling-title">
+  <div class="calc-head">
+    <h2 id="slot-ceiling-title">天井までの投資</h2>
+    <p class="calc-formula"><code>残りゲーム × 掛け枚数 × 貸出円</code></p>
+  </div>
+  <div class="calc-grid">
+    <label class="calc-field">
+      <span>いまのゲーム数</span>
+      <input id="slot-now" type="number" inputmode="numeric" step="1" min="0" placeholder="例 400" autocomplete="off">
+    </label>
+    <label class="calc-field">
+      <span>天井ゲーム数</span>
+      <input id="slot-ceil" type="number" inputmode="numeric" step="1" min="0" placeholder="例 600" autocomplete="off">
+    </label>
+    <label class="calc-field">
+      <span>天井時の枚数（任意）</span>
+      <input id="slot-ceil-medals" type="number" inputmode="numeric" step="1" min="0" placeholder="例 300" autocomplete="off">
+    </label>
+  </div>
+  <div class="calc-result" aria-live="polite">
+    <div class="stat"><b id="slot-remain">—</b><span>残りゲーム</span></div>
+    <div class="stat"><b id="slot-ceil-invest">—</b><span>到達までの投入上限</span></div>
+    <div class="stat"><b id="slot-ceil-net">—</b><span>途中当選0の収支</span></div>
+  </div>
+  <p class="calc-note">途中でCZやボーナスに当たる分は含まない。天井時の枚数を空にすると、到達までに減る現金の上限だけを出す。掛け枚数は期待差枚の欄（無ければ3枚）。</p>
+</section>
+"""
+    more = ""
+    if compact and more_href:
+        more = f'<p class="calc-more"><a href="{more_href}">期待差枚と天井までの投資</a></p>'
+    return f"""
+<div id="slot-tools">
+<section class="calc" id="slot-rate" aria-labelledby="slot-rate-title">
+  <div class="calc-head">
+    <h2 id="slot-rate-title">貸出と交換</h2>
+    <p class="calc-formula"><code>ボーダー(%) = 貸出円/枚 × 100円あたりの交換枚数</code></p>
+  </div>
+  <div class="calc-grid">
+    <label class="calc-field">
+      <span>貸出（円/枚）</span>
+      <input id="slot-lend" type="number" inputmode="decimal" step="0.1" min="0.1" value="20" autocomplete="off">
+    </label>
+    <label class="calc-field">
+      <span>交換（枚/100円）</span>
+      <input id="slot-ex" type="number" inputmode="decimal" step="0.1" min="0.1" value="5.6" autocomplete="off">
+    </label>
+    <div class="calc-field">
+      <span>クイック</span>
+      <div class="calc-row">
+        <button type="button" class="calc-btn" data-slot-ex="5">等価 5.0</button>
+        <button type="button" class="calc-btn" data-slot-ex="5.5">5.5枚</button>
+        <button type="button" class="calc-btn" data-slot-ex="5.6">5.6枚</button>
+        <button type="button" class="calc-btn" data-slot-ex="6">6.0枚</button>
+      </div>
+    </div>
+  </div>
+  <div class="calc-result" aria-live="polite">
+    <div class="stat"><b id="slot-yen">—</b><span>1枚の交換価値</span></div>
+    <div class="stat"><b id="slot-border">—</b><span>ボーダー機械割</span></div>
+  </div>
+</section>
+<section class="calc" id="slot-cash" aria-labelledby="slot-cash-title">
+  <div class="calc-head">
+    <h2 id="slot-cash-title">枚数の換金</h2>
+    <p class="calc-formula"><code>換金額 = 枚数 × (100 ÷ 交換枚数)</code></p>
+  </div>
+  <div class="calc-grid">
+    <label class="calc-field">
+      <span>枚数</span>
+      <input id="slot-medals" type="number" inputmode="numeric" step="1" min="0" placeholder="例 5000" autocomplete="off">
+    </label>
+    <label class="calc-field">
+      <span>投資額（任意・円）</span>
+      <input id="slot-invest" type="number" inputmode="numeric" step="100" min="0" placeholder="例 10000" autocomplete="off">
+    </label>
+  </div>
+  <div class="calc-result" aria-live="polite">
+    <div class="stat"><b id="slot-cash-total">—</b><span>換金額</span></div>
+    <div class="stat"><b id="slot-cash-net">—</b><span>収支（換金−投資）</span></div>
+  </div>
+  <p class="calc-note">上の交換枚数を使う。パチンコの円/発とは別の入力。</p>
+</section>
+<section class="calc" id="slot-border-machine" aria-labelledby="slot-border-title">
+  <div class="calc-head">
+    <h2 id="slot-border-title">機種の機械割とボーダー</h2>
+    <p class="calc-formula">公表の最低〜最高が、いまの交換でボーダーを超えるか</p>
+  </div>
+  <div class="calc-grid">
+    <label class="calc-field">
+      <span>機種（任意）</span>
+      <select id="slot-machine">{"".join(options)}</select>
+    </label>
+    <label class="calc-field">
+      <span>機械割 最低（%）</span>
+      <input id="slot-low" type="number" inputmode="decimal" step="0.1" min="0" placeholder="例 97.5" autocomplete="off">
+    </label>
+    <label class="calc-field">
+      <span>機械割 最高（%）</span>
+      <input id="slot-high" type="number" inputmode="decimal" step="0.1" min="0" placeholder="例 114.9" autocomplete="off">
+    </label>
+  </div>
+  <p class="calc-note" id="slot-border-note">機種を選ぶと公表幅が入る。幅のどこが何設定かは入っていない。</p>
+</section>
+{extra}
+{more}
+</div>
+<script>
+(() => {{
+  const lendEl = document.getElementById('slot-lend');
+  const exEl = document.getElementById('slot-ex');
+  const medalsEl = document.getElementById('slot-medals');
+  const investEl = document.getElementById('slot-invest');
+  const machineEl = document.getElementById('slot-machine');
+  const lowEl = document.getElementById('slot-low');
+  const highEl = document.getElementById('slot-high');
+  const noteEl = document.getElementById('slot-border-note');
+  const gamesEl = document.getElementById('slot-games');
+  const payoutEl = document.getElementById('slot-payout');
+  const betEl = document.getElementById('slot-bet');
+  const nowEl = document.getElementById('slot-now');
+  const ceilEl = document.getElementById('slot-ceil');
+  const ceilMedalsEl = document.getElementById('slot-ceil-medals');
+  if (!lendEl || !exEl) return;
+
+  const num = (el) => {{
+    if (!el) return null;
+    const v = String(el.value || '').trim();
+    if (v === '') return null;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : null;
+  }};
+  const yen = (n) => Number.isFinite(n) ? Math.round(n).toLocaleString('ja-JP') + '円' : '—';
+  const signed = (n) => {{
+    if (!Number.isFinite(n)) return '—';
+    const r = Math.round(n);
+    const body = Math.abs(r).toLocaleString('ja-JP') + '円';
+    if (r > 0) return '+' + body;
+    if (r < 0) return '-' + body;
+    return body;
+  }};
+  const medalsText = (n) => Number.isFinite(n) ? (Math.round(n * 10) / 10).toLocaleString('ja-JP') + '枚' : '—';
+  const pct = (n) => Number.isFinite(n) ? (Math.round(n * 10) / 10).toLocaleString('ja-JP') + '%' : '—';
+  const setText = (id, value) => {{
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  }};
+
+  const yenPerMedal = () => {{
+    const ex = num(exEl);
+    if (ex == null || ex <= 0) return null;
+    return 100 / ex;
+  }};
+  const lend = () => {{
+    const v = num(lendEl);
+    return v != null && v > 0 ? v : null;
+  }};
+  const border = () => {{
+    const y = yenPerMedal();
+    const l = lend();
+    if (y == null || l == null) return null;
+    return (l / y) * 100;
+  }};
+  const bet = () => {{
+    const v = num(betEl);
+    return v != null && v > 0 ? v : 3;
+  }};
+
+  const judge = (rate, line) => {{
+    if (rate == null || line == null) return '';
+    if (rate > line) return 'ボーダー超え';
+    if (rate === line) return 'ボーダーと同じ';
+    return 'ボーダー未満';
+  }};
+
+  const render = () => {{
+    const y = yenPerMedal();
+    const line = border();
+    setText('slot-yen', y == null ? '—' : (Math.round(y * 100) / 100).toLocaleString('ja-JP') + '円');
+    setText('slot-border', pct(line));
+
+    const medals = num(medalsEl);
+    const invest = num(investEl);
+    const cash = medals != null && y != null ? medals * y : null;
+    setText('slot-cash-total', yen(cash));
+    setText('slot-cash-net', invest == null || cash == null ? '—' : signed(cash - invest));
+
+    const low = num(lowEl);
+    const high = num(highEl);
+    if (noteEl) {{
+      if (line == null || (low == null && high == null)) {{
+        noteEl.textContent = '機種を選ぶと公表幅が入る。幅のどこが何設定かは入っていない。';
+      }} else {{
+        const parts = [];
+        if (low != null) parts.push('最低 ' + pct(low) + ' は' + judge(low, line));
+        if (high != null) parts.push('最高 ' + pct(high) + ' は' + judge(high, line));
+        parts.push('何設定が何%かはこの幅だけでは分からない。');
+        noteEl.textContent = parts.join('。').replace('。。', '。');
+      }}
+    }}
+
+    const games = num(gamesEl);
+    const payout = num(payoutEl);
+    const b = bet();
+    const l = lend();
+    if (games != null && payout != null && l != null && y != null && b > 0) {{
+      const inMedals = games * b;
+      const outMedals = inMedals * (payout / 100);
+      setText('slot-ev-medals', medalsText(outMedals - inMedals));
+      setText('slot-ev-invest', yen(inMedals * l));
+      setText('slot-ev-net', signed(outMedals * y - inMedals * l));
+    }} else {{
+      setText('slot-ev-medals', '—');
+      setText('slot-ev-invest', '—');
+      setText('slot-ev-net', '—');
+    }}
+
+    const now = num(nowEl);
+    const ceil = num(ceilEl);
+    const remain = now != null && ceil != null ? ceil - now : null;
+    setText('slot-remain', remain == null ? '—' : Math.max(0, Math.round(remain)).toLocaleString('ja-JP') + 'G');
+    if (remain != null && remain > 0 && l != null) {{
+      const cap = remain * b * l;
+      setText('slot-ceil-invest', yen(cap));
+      const bonus = num(ceilMedalsEl);
+      setText('slot-ceil-net', bonus == null || y == null ? '—' : signed(bonus * y - cap));
+    }} else if (remain != null && remain <= 0) {{
+      setText('slot-ceil-invest', '天井到達済み');
+      setText('slot-ceil-net', '—');
+    }} else {{
+      setText('slot-ceil-invest', '—');
+      setText('slot-ceil-net', '—');
+    }}
+  }};
+
+  if (machineEl) {{
+    machineEl.addEventListener('change', () => {{
+      const opt = machineEl.selectedOptions[0];
+      if (!opt || !opt.value) return;
+      if (lowEl && opt.dataset.low) lowEl.value = opt.dataset.low;
+      if (highEl && opt.dataset.high) highEl.value = opt.dataset.high;
+      if (payoutEl && opt.dataset.high && payoutEl.value.trim() === '') {{
+        payoutEl.value = opt.dataset.high;
+      }}
+      render();
+    }});
+  }}
+  document.querySelectorAll('[data-slot-ex]').forEach((btn) => {{
+    btn.addEventListener('click', () => {{
+      exEl.value = btn.dataset.slotEx;
+      render();
+    }});
+  }});
+  [lendEl, exEl, medalsEl, investEl, lowEl, highEl, gamesEl, payoutEl, betEl, nowEl, ceilEl, ceilMedalsEl]
+    .filter(Boolean)
+    .forEach((el) => el.addEventListener('input', render));
+  render();
+}})();
+</script>
+"""
+
+
 def build_tools_page(
     machines: list[dict[str, object]] | None = None,
     stores: list[dict[str, object]] | None = None,
@@ -2993,10 +3328,14 @@ def build_tools_page(
         crumb(dest, [("Top", OUT / "index.html", ""), ("計算ツール", None)]),
         f"""
 <h1>計算ツール</h1>
-<p class="intro">換金額・回転率の実測・4パチ交換率ごとの期待収支を出します。店舗ごとの単価と機種名検索が使えます。</p>
+<p class="intro">パチンコは換金額・回転率・交換率ごとの期待収支。スマスロは枚数の換金・機械割のボーダー・期待差枚・天井までの投資。入力は分けています。</p>
+<h2 id="pachinko-tools">パチンコ</h2>
 {cashout_markup(stores, compact=False)}
 {rotation_calc_markup(compact=False)}
 {exchange_profit_markup(machines, stores, compact=False)}
+<h2>スマスロ</h2>
+<p class="intro">20円貸し・5.6枚交換が初期値。機種の機械割は公表の最低〜最高で、設定ごとの表ではありません。</p>
+{slot_tools_markup(compact=False)}
 """,
         wide=True,
     )
@@ -3075,6 +3414,17 @@ def discover_child_pages(from_file: Path) -> list[tuple[str, Path]]:
     except ValueError:
         rel = None
 
+    if rel is not None and rel.parts and rel.parts[0] == "スマスロ":
+        add("一覧", OUT / "スマスロ" / "index.html")
+        if SLOT_DIR.is_dir():
+            for md in sorted(SLOT_DIR.glob("*.md")):
+                if md.stem == "index":
+                    continue
+                add(md.stem, OUT / "スマスロ" / f"{site_name(md.stem)}.html")
+        if len(items) > 80:
+            return []
+        return items
+
     # トップは公開セクションだけ（リポジトリ直下の md/tools は出さない）
     if from_file == OUT / "index.html":
         for name in sorted(_TOP_SIDE_FILES):
@@ -3104,7 +3454,7 @@ def discover_child_pages(from_file: Path) -> list[tuple[str, Path]]:
     if rel is not None and len(rel.parts) > 1:
         src_dir = ROOT.joinpath(*rel.parts[:-1])
         # docs 配下の専用ツリー（店舗/・攻略情報/ など）は OUT 側だけ見る
-        if rel.parts[0] in {"店舗", "tools", "プレイ結果", "攻略情報", "解説"}:
+        if rel.parts[0] in {"店舗", "tools", "プレイ結果", "攻略情報", "解説", "スマスロ"}:
             src_dir = None
 
     if from_file.name == "index.html":
@@ -3181,6 +3531,7 @@ def sidemenu_html(from_file: Path) -> str:
             ("店舗", "#stores"),
             ("解説", "#explain"),
             ("攻略情報", "#guide"),
+            ("スマスロ", "#slot"),
         ):
             links.append(f'<a href="{anchor}">{escape(label)}</a>')
 
@@ -3243,6 +3594,7 @@ def shell(from_file: Path, title: str, crumb: str, body: str, wide: bool = False
         ("日付", OUT / "index.html", "#dates"),
         ("結果", OUT / "プレイ結果" / "index.html", ""),
         ("攻略", OUT / "index.html", "#guide"),
+        ("スマスロ", OUT / "index.html", "#slot"),
     ]
     nav = "".join(
         f'<a href="{href(from_file, path, anchor)}">{label}</a>'
@@ -3461,7 +3813,9 @@ def machine_label_variants(name: str) -> list[str]:
     return list(dict.fromkeys(labels))
 
 
-def build_machine_guide_map(dest: Path, guides: dict[str, Path]) -> dict[str, str]:
+def build_machine_guide_map(
+    dest: Path, guides: dict[str, Path], source_dir: Path | None = None
+) -> dict[str, str]:
     """表示名 → 攻略HTML相対パス。同一機種の表記ゆれは1本にまとめる。"""
     # canon → 代表ガイドキー
     canon_to_key: dict[str, str] = {}
@@ -3473,7 +3827,7 @@ def build_machine_guide_map(dest: Path, guides: dict[str, Path]) -> dict[str, st
             canon_to_key[canon] = key
 
     owners: dict[str, set[str]] = {}
-    guide_dir = ROOT / "攻略情報"
+    guide_dir = source_dir or (ROOT / "攻略情報")
     for md in sorted(guide_dir.glob("*.md")) if guide_dir.is_dir() else []:
         key = site_name(md.stem)
         if key not in guides:
@@ -3772,11 +4126,16 @@ def build_markdown(
     guides: dict[str, Path],
     specs: dict[str, Path],
     units_by_machine: dict[str, list[tuple[str, Path]]],
+    guide_source: Path | None = None,
 ) -> None:
     text = source.read_text(encoding="utf-8")
     title = title_of(text, source.stem)
     fragment = markdown.markdown(text, extensions=["tables", "sane_lists"])
-    fragment = re.sub(r'href="([^"]+?)\.md"', lambda match: f'href="{url_path(match.group(1))}.html"', fragment)
+    fragment = re.sub(
+        r'href="([^"]+?)\.md"',
+        lambda match: f'href="{url_path(unquote(match.group(1)))}.html"',
+        fragment,
+    )
 
     def encode_img_src(match: re.Match[str]) -> str:
         alt = match.group(1)
@@ -3807,7 +4166,9 @@ def build_markdown(
     fragment = re.sub(r"<table>.*?</table>", mark_dense, fragment, flags=re.S)
     fragment = decorate_tables(fragment)
     # 機種名→攻略を先に（長い名前優先）。台番号リンクはその後。
-    fragment = link_machines(fragment, build_machine_guide_map(dest, guides))
+    fragment = link_machines(
+        fragment, build_machine_guide_map(dest, guides, guide_source)
+    )
     fragment = link_units(fragment, unit_map)
     extra = related_links(dest, source.stem, guides, specs, units_by_machine)
     source_rel = escape(str(source.relative_to(ROOT)))
@@ -5023,6 +5384,7 @@ def build_index(
     store_hub_cards: list[tuple[str, str, Path, str, str, int]] | None = None,
     store_regions: dict[str, str] | None = None,
     store_stations: dict[str, str] | None = None,
+    slot_cards: list[tuple[str, str, Path, str]] | None = None,
 ) -> None:
     """store_cards: (day, store, summary, store_page, when)
     store_hub_cards: (store, summary, hub_page, region, station, count)
@@ -5033,6 +5395,7 @@ def build_index(
     stations = store_stations or {}
     explain_cards = explain_cards or []
     store_hub_cards = store_hub_cards or []
+    slot_cards = slot_cards or []
 
     explain_html = []
     for title, summary, page in explain_cards:
@@ -5180,6 +5543,7 @@ def build_index(
         ("stores", "store-cards"),
         ("dates", "date-cards"),
         ("guide", "guide-cards"),
+        ("slot", "slot-cards"),
     ]
     if play_html:
         search_pairs.insert(2, ("plays", "play-cards"))
@@ -5204,6 +5568,27 @@ def build_index(
     )
 
     tool_page = OUT / "tools" / "index.html"
+    slot_html = []
+    for title, summary, page, kicker in slot_cards:
+        slot_html.append(
+            f'<a class="card" data-find="{escape(kicker)} {escape(title)} {escape(summary)}" '
+            f'href="{href(dest, page)}">'
+            f'<span class="kicker">{escape(kicker)}</span><h3>{escape(title)}</h3>'
+            f"<p>{escape(summary)}</p></a>"
+        )
+    slot_home = OUT / "スマスロ" / "index.html"
+    slot_block = ""
+    if slot_html:
+        slot_block = (
+            '<div class="section-head" id="slot">'
+            '<p class="section-label">スマスロ</p>'
+            "</div>"
+            '<p class="intro">パチンコの攻略・台分析とは別枠。選び方、用語、人気機種。'
+            "計算は枚数と機械割で、玉の回転率は使わない。</p>"
+            f'<div class="cards" id="slot-cards">{"".join(slot_html)}</div>'
+            f'<p class="related"><a href="{href(dest, slot_home)}">スマスロのページ一覧</a></p>'
+            f"{slot_tools_markup(compact=True, more_href=href(dest, tool_page, '#slot-ev'))}"
+        )
     machines = load_machine_borders()
     stores = load_store_exchanges()
     tools_block = (
@@ -5221,6 +5606,7 @@ def build_index(
         ("分析日", "#dates"),
         *( [("プレイ結果", href(dest, play_page))] if plays_block else [] ),
         ("攻略情報", "#guide"),
+        ("スマスロ", "#slot"),
     ]
     toc_nav = "".join(
         f'<a href="{anchor}">{escape(label)}</a>' for label, anchor in toc_links
@@ -5236,7 +5622,8 @@ def build_index(
 <p class="intro">店舗または日付から詳細へ進みます。攻略（スペック込み）は店舗共通です。</p>
 {index_toc}
 {tools_block}
-<input class="search" id="q" type="search" placeholder="日付、店舗、地域、駅、機種名（町田駅、中山、なのは）" autocomplete="off">
+{slot_block}
+<input class="search" id="q" type="search" placeholder="日付、店舗、地域、駅、機種名（町田駅、中山、なのは、獣王）" autocomplete="off">
 <p id="empty" class="empty" hidden>一致するページがありません。</p>
 {explain_block}
 {store_block}
@@ -5290,6 +5677,7 @@ def main() -> None:
         path.unlink()
 
     guide_sources = sorted((ROOT / "攻略情報").glob("*.md"))
+    slot_sources = sorted(SLOT_DIR.glob("*.md")) if SLOT_DIR.is_dir() else []
     explain_dir = ROOT / "解説"
     explain_sources = sorted(explain_dir.glob("*.md")) if explain_dir.is_dir() else []
     day_stores = discover_day_stores()
@@ -5303,6 +5691,9 @@ def main() -> None:
     }
     explain_out = {
         site_name(path.stem): OUT / "解説" / f"{site_name(path.stem)}.html" for path in explain_sources
+    }
+    slot_out = {
+        site_name(path.stem): OUT / "スマスロ" / f"{site_name(path.stem)}.html" for path in slot_sources
     }
     # スペックは攻略へ統合済み。互換のため空マップを渡す。
     spec_out: dict[str, Path] = {}
@@ -5412,6 +5803,19 @@ def main() -> None:
             guide_out,
             spec_out,
             all_units_by_machine,
+        )
+    slot_home = OUT / "スマスロ" / "index.html"
+    for source in slot_sources:
+        dest = slot_out[site_name(source.stem)]
+        build_markdown(
+            source,
+            dest,
+            [("Top", OUT / "index.html", ""), ("スマスロ", slot_home, "")],
+            {},
+            slot_out,
+            {},
+            {},
+            guide_source=SLOT_DIR,
         )
 
     stores_by_day: dict[str, list[tuple[str, str, Path]]] = {}
@@ -5612,6 +6016,32 @@ def main() -> None:
     # 件数の多い店を先に（目次の初期並び）
     store_hub_cards.sort(key=lambda row: (-row[5], row[0]))
 
+    slot_rows: list[tuple[int, str, str, Path, str]] = []
+    for source in slot_sources:
+        text = source.read_text(encoding="utf-8")
+        title = title_of(text, source.stem)
+        page = slot_out[site_name(source.stem)]
+        if source.stem == "選び方":
+            kicker, order = "選び方", 0
+        elif source.stem == "用語一覧":
+            kicker, order = "用語", 1
+        elif source.stem == "index":
+            kicker, order = "一覧", 2
+        else:
+            rank_m = re.search(r"人気順\s*\|\s*(\d+)", text)
+            rank = int(rank_m.group(1)) if rank_m else 99
+            kicker, order = f"人気{rank}位", 10 + rank
+        maker_m = re.search(r"^\|\s*メーカー\s*\|\s*([^|]+)\|", text, re.M)
+        maker = maker_m.group(1).strip() if maker_m else ""
+        summary = blurb(text)
+        if maker and maker not in summary:
+            summary = f"{maker}。{summary}"
+        slot_rows.append((order, title, summary, page, kicker))
+    slot_cards_sorted = [
+        (title, summary, page, kicker)
+        for _order, title, summary, page, kicker in sorted(slot_rows, key=lambda row: row[0])
+    ]
+
     build_index(
         index_store_cards,
         guide_cards,
@@ -5620,6 +6050,7 @@ def main() -> None:
         store_hub_cards,
         regions,
         stations,
+        slot_cards_sorted,
     )
     build_specs_list_page(guide_out)
     # 攻略情報の盤面図解など、Markdown から参照する静的画像を docs へコピーする。

@@ -9,7 +9,7 @@
 <body class="wide">
 <header class="top">
   <a class="brand" href="../index.html">wop</a>
-  <nav><a href="../index.html">Top</a><a href="../index.html#tools">ツール</a><a href="../index.html#stores">店舗</a><a href="../index.html#dates">日付</a><a href="../%E3%83%97%E3%83%AC%E3%82%A4%E7%B5%90%E6%9E%9C/index.html">結果</a><a href="../index.html#guide">攻略</a></nav>
+  <nav><a href="../index.html">Top</a><a href="../index.html#tools">ツール</a><a href="../index.html#stores">店舗</a><a href="../index.html#dates">日付</a><a href="../%E3%83%97%E3%83%AC%E3%82%A4%E7%B5%90%E6%9E%9C/index.html">結果</a><a href="../index.html#guide">攻略</a><a href="../index.html#slot">スマスロ</a></nav>
 </header>
 
 <main>
@@ -17,7 +17,8 @@
   <p class="crumb"><a href="../index.html">Top</a> / 計算ツール</p>
   
 <h1>計算ツール</h1>
-<p class="intro">換金額・回転率の実測・4パチ交換率ごとの期待収支を出します。店舗ごとの単価と機種名検索が使えます。</p>
+<p class="intro">パチンコは換金額・回転率・交換率ごとの期待収支。スマスロは枚数の換金・機械割のボーダー・期待差枚・天井までの投資。入力は分けています。</p>
+<h2 id="pachinko-tools">パチンコ</h2>
 
 <section class="calc" id="cashout-calc" aria-labelledby="cashout-title">
   <div class="calc-head">
@@ -894,6 +895,290 @@
       render();
     }
   }));
+  render();
+})();
+</script>
+
+<h2>スマスロ</h2>
+<p class="intro">20円貸し・5.6枚交換が初期値。機種の機械割は公表の最低〜最高で、設定ごとの表ではありません。</p>
+
+<div id="slot-tools">
+<section class="calc" id="slot-rate" aria-labelledby="slot-rate-title">
+  <div class="calc-head">
+    <h2 id="slot-rate-title">貸出と交換</h2>
+    <p class="calc-formula"><code>ボーダー(%) = 貸出円/枚 × 100円あたりの交換枚数</code></p>
+  </div>
+  <div class="calc-grid">
+    <label class="calc-field">
+      <span>貸出（円/枚）</span>
+      <input id="slot-lend" type="number" inputmode="decimal" step="0.1" min="0.1" value="20" autocomplete="off">
+    </label>
+    <label class="calc-field">
+      <span>交換（枚/100円）</span>
+      <input id="slot-ex" type="number" inputmode="decimal" step="0.1" min="0.1" value="5.6" autocomplete="off">
+    </label>
+    <div class="calc-field">
+      <span>クイック</span>
+      <div class="calc-row">
+        <button type="button" class="calc-btn" data-slot-ex="5">等価 5.0</button>
+        <button type="button" class="calc-btn" data-slot-ex="5.5">5.5枚</button>
+        <button type="button" class="calc-btn" data-slot-ex="5.6">5.6枚</button>
+        <button type="button" class="calc-btn" data-slot-ex="6">6.0枚</button>
+      </div>
+    </div>
+  </div>
+  <div class="calc-result" aria-live="polite">
+    <div class="stat"><b id="slot-yen">—</b><span>1枚の交換価値</span></div>
+    <div class="stat"><b id="slot-border">—</b><span>ボーダー機械割</span></div>
+  </div>
+</section>
+<section class="calc" id="slot-cash" aria-labelledby="slot-cash-title">
+  <div class="calc-head">
+    <h2 id="slot-cash-title">枚数の換金</h2>
+    <p class="calc-formula"><code>換金額 = 枚数 × (100 ÷ 交換枚数)</code></p>
+  </div>
+  <div class="calc-grid">
+    <label class="calc-field">
+      <span>枚数</span>
+      <input id="slot-medals" type="number" inputmode="numeric" step="1" min="0" placeholder="例 5000" autocomplete="off">
+    </label>
+    <label class="calc-field">
+      <span>投資額（任意・円）</span>
+      <input id="slot-invest" type="number" inputmode="numeric" step="100" min="0" placeholder="例 10000" autocomplete="off">
+    </label>
+  </div>
+  <div class="calc-result" aria-live="polite">
+    <div class="stat"><b id="slot-cash-total">—</b><span>換金額</span></div>
+    <div class="stat"><b id="slot-cash-net">—</b><span>収支（換金−投資）</span></div>
+  </div>
+  <p class="calc-note">上の交換枚数を使う。パチンコの円/発とは別の入力。</p>
+</section>
+<section class="calc" id="slot-border-machine" aria-labelledby="slot-border-title">
+  <div class="calc-head">
+    <h2 id="slot-border-title">機種の機械割とボーダー</h2>
+    <p class="calc-formula">公表の最低〜最高が、いまの交換でボーダーを超えるか</p>
+  </div>
+  <div class="calc-grid">
+    <label class="calc-field">
+      <span>機種（任意）</span>
+      <select id="slot-machine"><option value="">機種を選ぶ（任意）</option><option value="Lパチスロ ゴジラ対エヴァンゲリオン 2" data-low="97.7" data-high="114.9">1. Lパチスロ ゴジラ対エヴァンゲリオン 2（97.7〜114.9%）</option><option value="L 東京喰種" data-low="97.5" data-high="114.9">2. L 東京喰種（97.5〜114.9%）</option><option value="スマスロ リコリス・リコイル" data-low="97.9" data-high="114.6">3. スマスロ リコリス・リコイル（97.9〜114.6%）</option><option value="スロット ソードアート・オンラインⅡ" data-low="97.6" data-high="114.9">4. スロット ソードアート・オンラインⅡ（97.6〜114.9%）</option><option value="L ソードアート・オンライン オルタナティブ ガンゲイル・オンライン" data-low="97.9" data-high="114.5">5. L ソードアート・オンライン オルタナティブ ガンゲイル・オンライン（97.9〜114.5%）</option><option value="スマスロ 獣王" data-low="97.8" data-high="114.3">6. スマスロ 獣王（97.8〜114.3%）</option><option value="スマスロ モンスターハンターライズ：サンブレイク" data-low="97.5" data-high="112.4">7. スマスロ モンスターハンターライズ：サンブレイク（97.5〜112.4%）</option><option value="L戦国乙女5 業火を穿つ宿焔の双刃" data-low="97.9" data-high="114.9">8. L戦国乙女5 業火を穿つ宿焔の双刃（97.9〜114.9%）</option><option value="L聖闘士星矢 黄金十二宮" data-low="97.5" data-high="114.9">9. L聖闘士星矢 黄金十二宮（97.5〜114.9%）</option><option value="スマスロ 甲鉄城のカバネリ 海門決戦" data-low="97.5" data-high="114.9">10. スマスロ 甲鉄城のカバネリ 海門決戦（97.5〜114.9%）</option></select>
+    </label>
+    <label class="calc-field">
+      <span>機械割 最低（%）</span>
+      <input id="slot-low" type="number" inputmode="decimal" step="0.1" min="0" placeholder="例 97.5" autocomplete="off">
+    </label>
+    <label class="calc-field">
+      <span>機械割 最高（%）</span>
+      <input id="slot-high" type="number" inputmode="decimal" step="0.1" min="0" placeholder="例 114.9" autocomplete="off">
+    </label>
+  </div>
+  <p class="calc-note" id="slot-border-note">機種を選ぶと公表幅が入る。幅のどこが何設定かは入っていない。</p>
+</section>
+
+<section class="calc" id="slot-ev" aria-labelledby="slot-ev-title">
+  <div class="calc-head">
+    <h2 id="slot-ev-title">期待差枚</h2>
+    <p class="calc-formula"><code>期待差枚 = ゲーム数 × 掛け枚数 × (機械割 − 1)</code></p>
+  </div>
+  <div class="calc-grid">
+    <label class="calc-field">
+      <span>ゲーム数</span>
+      <input id="slot-games" type="number" inputmode="numeric" step="1" min="0" placeholder="例 500" autocomplete="off">
+    </label>
+    <label class="calc-field">
+      <span>機械割（%）</span>
+      <input id="slot-payout" type="number" inputmode="decimal" step="0.1" min="0" placeholder="例 110" autocomplete="off">
+    </label>
+    <label class="calc-field">
+      <span>掛け枚数</span>
+      <input id="slot-bet" type="number" inputmode="decimal" step="0.1" min="0.1" value="3" autocomplete="off">
+    </label>
+  </div>
+  <div class="calc-result" aria-live="polite">
+    <div class="stat"><b id="slot-ev-medals">—</b><span>期待差枚</span></div>
+    <div class="stat"><b id="slot-ev-invest">—</b><span>投入額</span></div>
+    <div class="stat"><b id="slot-ev-net">—</b><span>期待収支</span></div>
+  </div>
+  <p class="calc-note">投入額はゲーム数×掛け枚数×貸出円。期待収支は、戻る枚数を交換単価で現金にして投入額を引いた値。ゾーンやモードは入っていない。</p>
+</section>
+<section class="calc" id="slot-ceiling" aria-labelledby="slot-ceiling-title">
+  <div class="calc-head">
+    <h2 id="slot-ceiling-title">天井までの投資</h2>
+    <p class="calc-formula"><code>残りゲーム × 掛け枚数 × 貸出円</code></p>
+  </div>
+  <div class="calc-grid">
+    <label class="calc-field">
+      <span>いまのゲーム数</span>
+      <input id="slot-now" type="number" inputmode="numeric" step="1" min="0" placeholder="例 400" autocomplete="off">
+    </label>
+    <label class="calc-field">
+      <span>天井ゲーム数</span>
+      <input id="slot-ceil" type="number" inputmode="numeric" step="1" min="0" placeholder="例 600" autocomplete="off">
+    </label>
+    <label class="calc-field">
+      <span>天井時の枚数（任意）</span>
+      <input id="slot-ceil-medals" type="number" inputmode="numeric" step="1" min="0" placeholder="例 300" autocomplete="off">
+    </label>
+  </div>
+  <div class="calc-result" aria-live="polite">
+    <div class="stat"><b id="slot-remain">—</b><span>残りゲーム</span></div>
+    <div class="stat"><b id="slot-ceil-invest">—</b><span>到達までの投入上限</span></div>
+    <div class="stat"><b id="slot-ceil-net">—</b><span>途中当選0の収支</span></div>
+  </div>
+  <p class="calc-note">途中でCZやボーナスに当たる分は含まない。天井時の枚数を空にすると、到達までに減る現金の上限だけを出す。掛け枚数は期待差枚の欄（無ければ3枚）。</p>
+</section>
+
+
+</div>
+<script>
+(() => {
+  const lendEl = document.getElementById('slot-lend');
+  const exEl = document.getElementById('slot-ex');
+  const medalsEl = document.getElementById('slot-medals');
+  const investEl = document.getElementById('slot-invest');
+  const machineEl = document.getElementById('slot-machine');
+  const lowEl = document.getElementById('slot-low');
+  const highEl = document.getElementById('slot-high');
+  const noteEl = document.getElementById('slot-border-note');
+  const gamesEl = document.getElementById('slot-games');
+  const payoutEl = document.getElementById('slot-payout');
+  const betEl = document.getElementById('slot-bet');
+  const nowEl = document.getElementById('slot-now');
+  const ceilEl = document.getElementById('slot-ceil');
+  const ceilMedalsEl = document.getElementById('slot-ceil-medals');
+  if (!lendEl || !exEl) return;
+
+  const num = (el) => {
+    if (!el) return null;
+    const v = String(el.value || '').trim();
+    if (v === '') return null;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : null;
+  };
+  const yen = (n) => Number.isFinite(n) ? Math.round(n).toLocaleString('ja-JP') + '円' : '—';
+  const signed = (n) => {
+    if (!Number.isFinite(n)) return '—';
+    const r = Math.round(n);
+    const body = Math.abs(r).toLocaleString('ja-JP') + '円';
+    if (r > 0) return '+' + body;
+    if (r < 0) return '-' + body;
+    return body;
+  };
+  const medalsText = (n) => Number.isFinite(n) ? (Math.round(n * 10) / 10).toLocaleString('ja-JP') + '枚' : '—';
+  const pct = (n) => Number.isFinite(n) ? (Math.round(n * 10) / 10).toLocaleString('ja-JP') + '%' : '—';
+  const setText = (id, value) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  };
+
+  const yenPerMedal = () => {
+    const ex = num(exEl);
+    if (ex == null || ex <= 0) return null;
+    return 100 / ex;
+  };
+  const lend = () => {
+    const v = num(lendEl);
+    return v != null && v > 0 ? v : null;
+  };
+  const border = () => {
+    const y = yenPerMedal();
+    const l = lend();
+    if (y == null || l == null) return null;
+    return (l / y) * 100;
+  };
+  const bet = () => {
+    const v = num(betEl);
+    return v != null && v > 0 ? v : 3;
+  };
+
+  const judge = (rate, line) => {
+    if (rate == null || line == null) return '';
+    if (rate > line) return 'ボーダー超え';
+    if (rate === line) return 'ボーダーと同じ';
+    return 'ボーダー未満';
+  };
+
+  const render = () => {
+    const y = yenPerMedal();
+    const line = border();
+    setText('slot-yen', y == null ? '—' : (Math.round(y * 100) / 100).toLocaleString('ja-JP') + '円');
+    setText('slot-border', pct(line));
+
+    const medals = num(medalsEl);
+    const invest = num(investEl);
+    const cash = medals != null && y != null ? medals * y : null;
+    setText('slot-cash-total', yen(cash));
+    setText('slot-cash-net', invest == null || cash == null ? '—' : signed(cash - invest));
+
+    const low = num(lowEl);
+    const high = num(highEl);
+    if (noteEl) {
+      if (line == null || (low == null && high == null)) {
+        noteEl.textContent = '機種を選ぶと公表幅が入る。幅のどこが何設定かは入っていない。';
+      } else {
+        const parts = [];
+        if (low != null) parts.push('最低 ' + pct(low) + ' は' + judge(low, line));
+        if (high != null) parts.push('最高 ' + pct(high) + ' は' + judge(high, line));
+        parts.push('何設定が何%かはこの幅だけでは分からない。');
+        noteEl.textContent = parts.join('。').replace('。。', '。');
+      }
+    }
+
+    const games = num(gamesEl);
+    const payout = num(payoutEl);
+    const b = bet();
+    const l = lend();
+    if (games != null && payout != null && l != null && y != null && b > 0) {
+      const inMedals = games * b;
+      const outMedals = inMedals * (payout / 100);
+      setText('slot-ev-medals', medalsText(outMedals - inMedals));
+      setText('slot-ev-invest', yen(inMedals * l));
+      setText('slot-ev-net', signed(outMedals * y - inMedals * l));
+    } else {
+      setText('slot-ev-medals', '—');
+      setText('slot-ev-invest', '—');
+      setText('slot-ev-net', '—');
+    }
+
+    const now = num(nowEl);
+    const ceil = num(ceilEl);
+    const remain = now != null && ceil != null ? ceil - now : null;
+    setText('slot-remain', remain == null ? '—' : Math.max(0, Math.round(remain)).toLocaleString('ja-JP') + 'G');
+    if (remain != null && remain > 0 && l != null) {
+      const cap = remain * b * l;
+      setText('slot-ceil-invest', yen(cap));
+      const bonus = num(ceilMedalsEl);
+      setText('slot-ceil-net', bonus == null || y == null ? '—' : signed(bonus * y - cap));
+    } else if (remain != null && remain <= 0) {
+      setText('slot-ceil-invest', '天井到達済み');
+      setText('slot-ceil-net', '—');
+    } else {
+      setText('slot-ceil-invest', '—');
+      setText('slot-ceil-net', '—');
+    }
+  };
+
+  if (machineEl) {
+    machineEl.addEventListener('change', () => {
+      const opt = machineEl.selectedOptions[0];
+      if (!opt || !opt.value) return;
+      if (lowEl && opt.dataset.low) lowEl.value = opt.dataset.low;
+      if (highEl && opt.dataset.high) highEl.value = opt.dataset.high;
+      if (payoutEl && opt.dataset.high && payoutEl.value.trim() === '') {
+        payoutEl.value = opt.dataset.high;
+      }
+      render();
+    });
+  }
+  document.querySelectorAll('[data-slot-ex]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      exEl.value = btn.dataset.slotEx;
+      render();
+    });
+  });
+  [lendEl, exEl, medalsEl, investEl, lowEl, highEl, gamesEl, payoutEl, betEl, nowEl, ceilEl, ceilMedalsEl]
+    .filter(Boolean)
+    .forEach((el) => el.addEventListener('input', render));
   render();
 })();
 </script>

@@ -9,7 +9,7 @@
 <body class="wide">
 <header class="top">
   <a class="brand" href="../../index.html">wop</a>
-  <nav><a href="../../index.html">Top</a><a href="../../index.html#tools">ツール</a><a href="../../index.html#stores">店舗</a><a href="../../index.html#dates">日付</a><a href="../../%E3%83%97%E3%83%AC%E3%82%A4%E7%B5%90%E6%9E%9C/index.html">結果</a><a href="../../index.html#guide">攻略</a></nav>
+  <nav><a href="../../index.html">Top</a><a href="../../index.html#tools">ツール</a><a href="../../index.html#stores">店舗</a><a href="../../index.html#dates">日付</a><a href="../../%E3%83%97%E3%83%AC%E3%82%A4%E7%B5%90%E6%9E%9C/index.html">結果</a><a href="../../index.html#guide">攻略</a><a href="../../index.html#slot">スマスロ</a></nav>
 </header>
 
 <main>
@@ -24,12 +24,56 @@
 <p id="empty" class="empty" hidden>一致するページがありません。</p>
 <p class="section-label" id="today">当日の判断（0件）</p>
 <p class="section-note">同じ日の再分析で、この欄を上書きします。</p>
-<div class="doc-grid" id="today-cards"><p>まだ当日の判断はありません。<a href="../../2026-11-28/%E6%B1%A0%E8%A2%8B%E9%A7%85%E8%BF%91%E9%9A%A3/index.html">この日の収集データ</a>を開けます。</p></div>
-<p class="section-label" id="past">過去の判断（0件）</p>
+<div class="doc-grid" id="today-cards"><p>まだ当日の判断はありません。</p></div>
+<p class="section-label" id="past">過去の判断（1件）</p>
 <p class="section-note">日付を過ぎた判断です。開くとその日のスナップショットを確認できます。</p>
-<div class="doc-grid" id="past-cards" data-collapse-limit="5"><p>過去の判断はまだありません。</p></div>
+<div class="doc-grid card-collapse" id="past-cards" data-collapse-limit="5"><a class="card" data-find="2026-11-28 11月28日 店舗情報" href="../../2026-11-28/%E6%B1%A0%E8%A2%8B%E9%A7%85%E8%BF%91%E9%9A%A3/index.html"><span class="kicker">スナップショット · 11月28日</span><h3>11月28日</h3><p>店舗情報</p></a></div>
 
 <p class="foot">分析 MD の置き場は <code>YYYY-MM-DD/池袋駅近隣/</code>。当日フォルダだけ追っかけ更新し、過去日はスナップショットです。</p>
+
+<script>
+(() => {
+  const LIMIT = 5;
+  const applyCardCollapse = () => {
+    document.querySelectorAll('.card-collapse').forEach((box) => {
+      const limit = Number(box.dataset.collapseLimit || LIMIT);
+      const cards = [...box.querySelectorAll(':scope > .card')].filter((card) => !card.hidden);
+      const expanded = box.classList.contains('is-expanded');
+      cards.forEach((card, index) => {
+        card.classList.toggle('is-collapsed', !expanded && index >= limit);
+      });
+      let btn = box.nextElementSibling;
+      if (!btn || !btn.classList.contains('card-more')) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'card-more';
+        box.insertAdjacentElement('afterend', btn);
+        btn.addEventListener('click', () => {
+          box.classList.toggle('is-expanded');
+          applyCardCollapse();
+        });
+      }
+      const extra = Math.max(0, cards.length - limit);
+      if (extra === 0) {
+        btn.hidden = true;
+        box.classList.remove('is-expanded');
+        cards.forEach((card) => card.classList.remove('is-collapsed'));
+        return;
+      }
+      btn.hidden = false;
+      const open = box.classList.contains('is-expanded');
+      btn.textContent = open ? '閉じる' : `ほか ${extra} 件を表示`;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  };
+  window.applyCardCollapse = applyCardCollapse;
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyCardCollapse);
+  } else {
+    applyCardCollapse();
+  }
+})();
+</script>
 
 
 <script>

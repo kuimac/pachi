@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs"
 STORES_FILE = ROOT / "店舗一覧.md"
 SLOT_DIR = ROOT / "スマスロ"
-SLOT_SKIP = {"index.md", "選び方.md", "用語一覧.md"}
+SLOT_SKIP = {"index.md", "選び方.md", "用語一覧.md", "遊び方.md"}
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 PROB_COLS = {"大当り確率", "初当り確率", "チャンス中大当り確率", "確率"}
@@ -5584,7 +5584,7 @@ def build_index(
             '<p class="section-label">スマスロ</p>'
             "</div>"
             '<p class="intro">パチンコの攻略・台分析とは別枠。選び方、用語、人気機種。'
-            "計算は枚数と機械割で、玉の回転率は使わない。</p>"
+            "遊び方、選び方、用語、人気機種。計算は枚数と機械割で、玉の回転率は使わない。</p>"
             f'<div class="cards" id="slot-cards">{"".join(slot_html)}</div>'
             f'<p class="related"><a href="{href(dest, slot_home)}">スマスロのページ一覧</a></p>'
             f"{slot_tools_markup(compact=True, more_href=href(dest, tool_page, '#slot-ev'))}"
@@ -6021,12 +6021,14 @@ def main() -> None:
         text = source.read_text(encoding="utf-8")
         title = title_of(text, source.stem)
         page = slot_out[site_name(source.stem)]
-        if source.stem == "選び方":
-            kicker, order = "選び方", 0
+        if source.stem == "遊び方":
+            kicker, order = "遊び方", 0
+        elif source.stem == "選び方":
+            kicker, order = "選び方", 1
         elif source.stem == "用語一覧":
-            kicker, order = "用語", 1
+            kicker, order = "用語", 2
         elif source.stem == "index":
-            kicker, order = "一覧", 2
+            kicker, order = "一覧", 3
         else:
             rank_m = re.search(r"人気順\s*\|\s*(\d+)", text)
             rank = int(rank_m.group(1)) if rank_m else 99

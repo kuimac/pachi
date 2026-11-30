@@ -54,6 +54,7 @@ def load_specs(path: Path | None = None) -> list[dict]:
                     "ceiling_g": _num(row.get("天井G") or ""),
                     "short_g": _num(row.get("短縮天井G") or ""),
                     "sit_g": _num(row.get("狙い開始G") or ""),
+                    "line": (row.get("拾い線") or "").strip(),
                     "note": (row.get("メモ") or "").strip(),
                 }
             )

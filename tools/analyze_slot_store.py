@@ -246,25 +246,28 @@ python3 tools/analyze_slot_store.py --store {store} --day {day}
     for model in sorted(by_model):
         spec = match_spec(model, specs)
         if spec:
+            line = spec.get("line") or "液晶の残りが拾い線に入ったときだけ"
             head = (
                 f"スペック登録: {spec['name']} / 機械割{fmt_pct(spec.get('low'))}〜{fmt_pct(spec.get('high'))} / "
-                f"天井{spec.get('ceiling_g') or '—'}G / 短縮{spec.get('short_g') or '—'}G。{spec.get('note') or ''}"
+                f"天井{gtext(spec.get('ceiling_g'))}G / 短縮{gtext(spec.get('short_g'))}G。拾い線: {line}"
             )
         elif is_setting_only(model):
+            line = "拾い線なし。見送り"
             head = "スペック未登録の設定狙い系。天井の座る順は出さない。見送り。"
         else:
+            line = "拾い線なし。見送り"
             head = "スペック未登録。天井条件が無いので見送り。ランキング上位ならAI依頼に回す。"
         lines = []
         for row in sorted(by_model[model], key=unit_sort):
             games = row.get("当日ゲーム数") or "—"
             lines.append(
                 f"| {row.get('台番号') or '—'} | {row.get('BB回数') or '—'} | {row.get('RB回数') or '—'} | "
-                f"{row.get('ART回数') or '—'} | {row.get('最高出玉') or '—'} | {games or '—'} |"
+                f"{row.get('ART回数') or '—'} | {row.get('最高出玉') or '—'} | {games or '—'} | {line} |"
             )
         sections.append(
             f"### {model}\n\n{head}\n\n"
-            "| 台番号 | BB | RB | ART | 最高出玉 | 当日ゲーム数 |\n"
-            "| --- | --- | --- | --- | --- | --- |\n"
+            "| 台番号 | BB | RB | ART | 最高出玉 | 当日ゲーム数 | 拾い線 |\n"
+            "| --- | --- | --- | --- | --- | --- | --- |\n"
             + "\n".join(lines)
         )
 
@@ -290,10 +293,10 @@ python3 tools/analyze_slot_store.py --store {store} --day {day}
     cond_lines = []
     for model, spec, count in spec_models:
         cond_lines.append(
-            f"| {model} | {count} | {gtext(spec.get('ceiling_g'))} | {gtext(spec.get('short_g'))} | {spec.get('note') or '—'} |"
+            f"| {model} | {count} | {spec.get('line') or '—'} |"
         )
     if not cond_lines:
-        cond_lines = ["| — | — | — | — | 登録スペックに一致する設置なし |"]
+        cond_lines = ["| — | — | 登録スペックに一致する設置なし |"]
 
     border_text = (
         f"貸出{fmt_yen(money['lend'])} / 交換{str(money['exchange']) + '枚/100円' if money['exchange'] else '未記載'} / "
@@ -337,8 +340,8 @@ python3 tools/analyze_slot_store.py --store {store} --day {day}
 
 座る順は天井ゲーム数がデータに無いので空。条件に入った台だけ現地の液晶を見る。
 
-| 機種 | 台数 | 天井G | 短縮G | 条件 |
-| --- | --- | --- | --- | --- |
+| 機種 | 台数 | 拾い線 |
+| --- | --- | --- |
 {chr(10).join(cond_lines)}
 
 ## 当日ゲーム数が多い未当り

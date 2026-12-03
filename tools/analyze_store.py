@@ -271,27 +271,75 @@ def analyze_one(store: str, day: str, mode: str) -> int:
     for model in ceiling_models:
         sit_by_model[model] = sit_criteria_for(model, model_meta[model])
 
-    # cold order: low ST, low hits, known BD（等価または28玉）
-    candidates = []
-    for r in rows:
-        st = st_of(r)
-        ht = hits_of(r)
-        meta = model_meta.get(r["model"] or "—", {})
-        if st is None:
-            continue
-        if parse_float(meta.get("bd28")) is None and parse_float(meta.get("bd_eq")) is None:
-            continue
-        if st <= 200 and (ht is None or ht <= 2):
-            candidates.append(r)
-    candidates.sort(key=lambda r: (st_of(r) or 10**9, hits_of(r) or 0, int(r["unit"]) if str(r["unit"]).isdigit() else 0))
-    order = candidates[:8]
-
-    # ranking tops as avoid / right-check
+    # ranking tops as avoid / right-check（結果台は測り順から除外）
     ranked = sorted(
         [r for r in rows if r.get("rank") is not None],
         key=lambda r: r["rank"] or 10**9,
     )
     avoid = ranked[:8]
+    avoid_units = {str(r.get("unit")) for r in avoid if r.get("unit") is not None}
+
+    def has_known_bd(r: dict) -> bool:
+        meta = model_meta.get(r["model"] or "—", {})
+        return parse_float(meta.get("bd28")) is not None or parse_float(meta.get("bd_eq")) is not None
+
+    def cold_key(r: dict) -> tuple:
+        st = st_of(r)
+        ht = hits_of(r)
+        unit = int(r["unit"]) if str(r["unit"]).isdigit() else 0
+        # ST=0 は有効な浅台。`or` だと 0 が欠落と誤扱される
+        return (st if st is not None else 10**9, ht if ht is not None else 0, unit)
+
+    # cold order: 低ST・低当り・既知BD。ST公開台を優先しつつ機種偏りを抑える
+    primary: list[dict] = []
+    secondary: list[dict] = []
+    for r in rows:
+        if str(r.get("unit")) in avoid_units:
+            continue
+        ht = hits_of(r)
+        if ht is not None and ht > 2:
+            continue
+        if not has_known_bd(r):
+            continue
+        st = st_of(r)
+        if st is not None:
+            if st <= 200:
+                primary.append(r)
+        else:
+            # ST未公開は液晶確認前提の測り候補（特定機種だけSTが出る店での偏り防止）
+            secondary.append(r)
+    def secondary_key(r: dict) -> tuple:
+        meta = model_meta.get(r["model"] or "—", {})
+        bd = parse_float(meta.get("bd_eq"))
+        if bd is None:
+            bd = parse_float(meta.get("bd28"))
+        ht = hits_of(r)
+        unit = int(r["unit"]) if str(r["unit"]).isdigit() else 0
+        return (ht if ht is not None else 0, bd if bd is not None else 10**9, unit)
+
+    primary.sort(key=cold_key)
+    secondary.sort(key=secondary_key)
+
+    order: list[dict] = []
+    per_model: dict[str, int] = defaultdict(int)
+    max_per_model = 2
+
+    def take(pool: list[dict], limit_per: int) -> None:
+        for r in pool:
+            if len(order) >= 8:
+                return
+            model = r.get("model") or "—"
+            if per_model[model] >= limit_per:
+                continue
+            order.append(r)
+            per_model[model] += 1
+
+    take(primary, max_per_model)
+    take(secondary, 1)  # 未公開STは機種あたり1台で横断
+    if len(order) < 8:
+        take(primary, 8)  # まだ枠があれば同一機種の浅台を補充
+    if len(order) < 8:
+        take(secondary, 8)
 
     def order_table(items: list[dict]) -> str:
         lines = []

@@ -4,7 +4,7 @@
   "ok": true,
   "dmm_shell_ok": true,
   "pscube_ok": false,
-  "fetched_at": "2026-12-03 10:15",
+  "fetched_at": "2026-12-03 11:41",
   "day": "2026-12-03",
   "jackpot_url": "https://p-town.dmm.com/shops/kanagawa/4564/jackpot",
   "pscube_url": "https://www.pscube.jp/dedamajyoho-P-townDMMpachi/c753211/",
@@ -14,12 +14,12 @@
   "ranking_images": [
     {
       "label": "pachi",
-      "url": "https://p-town.dmm.com/upload/shop_dedama_rankings/4564/4933.jpg?t=1796260512",
+      "url": "https://p-town.dmm.com/upload/shop_dedama_rankings/4564/4933.jpg?t=1796265695",
       "path": "中山UNO/dmm_ptown/ranking_images/2026-12-03/pachi.jpg"
     },
     {
       "label": "slot",
-      "url": "https://p-town.dmm.com/upload/shop_dedama_rankings/4564/4934.jpg?t=1796260512",
+      "url": "https://p-town.dmm.com/upload/shop_dedama_rankings/4564/4934.jpg?t=1796265695",
       "path": "中山UNO/dmm_ptown/ranking_images/2026-12-03/slot.jpg"
     }
   ],

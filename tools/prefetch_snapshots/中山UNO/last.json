@@ -5,10 +5,16 @@
   "rate_labels": [
     "4パチ"
   ],
-  "row_count": 1,
+  "row_count": 7,
   "columns_ok": true,
   "units": [
-    "293"
+    "386",
+    "96",
+    "293",
+    "238",
+    "115",
+    "108",
+    "256"
   ],
   "machines": [
     "e東京喰種",
@@ -62,7 +68,7 @@
     "PA大海物語5ブラックLT99ver.",
     "eF.機動戦士ガンダムユニコーン２ R"
   ],
-  "fetched_at": "2026-12-03 10:15",
+  "fetched_at": "2026-12-03 11:40",
   "url": "https://m.site777.jp/f/D0900.do?pmc=13003016&clc=01",
   "http_code": 200,
   "store": "中山UNO",

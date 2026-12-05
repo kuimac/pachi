@@ -158,6 +158,8 @@ def main() -> int:
             failures += 1
         else:
             analyzed = True
+        # 全台確率CSV／ランキングMDは analyze 内でも update_hit_rates 済み。
+        # collect のみのときは collect_store が update_hit_rates を呼ぶ（AI不使用）。
 
     if args.publish:
         msg = f"Run pachi {store} {day} collect={int(args.collect)} analyze={int(args.analyze)}"

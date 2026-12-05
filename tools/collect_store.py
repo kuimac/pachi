@@ -268,16 +268,15 @@ def main() -> int:
     if code:
         return code
 
-    # データ取得したら初当り／大当り確率ランキングを毎回更新
+    # データ取得したら全台確率＋店舗ランキングをスクリプトだけで毎回更新（AI不使用）
     rank = run(
         [
             sys.executable,
-            "tools/analyze_store.py",
+            "tools/update_hit_rates.py",
             "--store",
             store,
             "--day",
             day,
-            "--rankings-only",
         ]
     )
     if rank:

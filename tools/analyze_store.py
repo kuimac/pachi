@@ -15,9 +15,8 @@
     python3 tools/analyze_store.py --store "$s" --mode afternoon
   done
 
-データ取得後は初当り／大当り確率ランキングを毎回更新する。
-`--rankings-only` は既存 MD のランキング節だけ差し替える（狙い順の全文は触らない）。
-collect / run_pachi の取得成功後に自動で呼ばれる。
+データ取得後の全台確率・ランキング更新は `tools/update_hit_rates.py`（AI不使用）。
+`--rankings-only` は互換用。中身は update_hit_rates に委譲する。
 """
 
 from __future__ import annotations
@@ -474,16 +473,21 @@ def analyze_one(store: str, day: str, mode: str) -> int:
             note = "回転次第" if not meta["has_ceil"] else "遊タイム残り液晶"
             if r.get("rank") is not None:
                 note += f"／差玉順位{r['rank']}"
+            fh = first_hit_den(r)
+            jp = jackpot_den(r)
             lines.append(
                 f"| {r['unit']} | {st_disp(r)} | {hits_of(r) if hits_of(r) is not None else '—'} | "
-                f"{r['max_out'] if r.get('max_out') is not None else '—'} | — | — | {note} |"
+                f"{r['max_out'] if r.get('max_out') is not None else '—'} | "
+                f"{fmt_rate(fh) if fh is not None else '—'} | "
+                f"{fmt_rate(jp) if jp is not None else '—'} | "
+                f"— | — | {note} |"
             )
         sections.append(
             f"### {model}\n\n"
             f"天井/遊タイム: {ceil_note}（天井={g.get('ceiling') or meta['ceiling']}／"
             f"遊={g.get('yutime') or meta['yutime']}／BD {bd_pair(meta)}{sit_line}）\n\n"
-            f"| 台番号 | スタート | 大当り | 最高出玉 | 推定/250玉 | 実測/250玉 | 所見 |\n"
-            f"| --- | --- | --- | --- | --- | --- | --- |\n"
+            f"| 台番号 | スタート | 大当り | 最高出玉 | 初当り確率 | 大当り確率 | 推定/250玉 | 実測/250玉 | 所見 |\n"
+            f"| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n"
             + "\n".join(lines)
         )
 
@@ -909,8 +913,19 @@ def main() -> int:
     store = require_one_store(args.store)
     try:
         if args.rankings_only:
-            return update_rankings_only(store, day)
-        return analyze_one(store, day, mode)
+            # 全台CSV＋フルランキングMD＋上位10節更新（AI不使用）
+            from update_hit_rates import update_hit_rates
+
+            return update_hit_rates(store, day)
+        code = analyze_one(store, day, mode)
+        if code == 0:
+            # フル分析後も全台確率CSV／フルランキングMDを同期
+            from update_hit_rates import update_hit_rates
+
+            rates = update_hit_rates(store, day)
+            if rates:
+                return rates
+        return code
     except SystemExit as e:
         print(e, file=sys.stderr)
         return 1

@@ -45,6 +45,7 @@ COUNT_COLS = {
     "回数",
     "差玉",
     "順位",
+    "順",
     "設置台数",
 }
 CHART_COLS = ["スタート", "大当り回数", "初当り回数", "最高出玉"]
@@ -4498,6 +4499,9 @@ def decorate_csv_fragment(
 
 
 MACHINE_RATES_KIND = "機種別確率"
+FIRST_HIT_RANK_KIND = "初当り確率ランキング"
+JACKPOT_RANK_KIND = "大当り確率ランキング"
+UNIT_RATE_RANK_KINDS = (FIRST_HIT_RANK_KIND, JACKPOT_RANK_KIND)
 
 
 def store_data_page_paths(store: str) -> dict[str, Path]:
@@ -4506,7 +4510,133 @@ def store_data_page_paths(store: str) -> dict[str, Path]:
         ALL_UNITS_KIND: hub / "全台一覧.html",
         RANK_KIND: hub / "出玉ランキング.html",
         MACHINE_RATES_KIND: hub / "機種別確率.html",
+        FIRST_HIT_RANK_KIND: hub / "初当り確率ランキング.html",
+        JACKPOT_RANK_KIND: hub / "大当り確率ランキング.html",
     }
+
+
+def scored_unit_hit_rates(
+    rows: list[dict[str, str]],
+    *,
+    rank_rows: list[dict[str, str]] | None = None,
+    rate_key: str,
+) -> tuple[list[dict[str, str]], int]:
+    """台ごとの確率（分母）で昇順ソート。戻り値: (行, 算出可能件数)。"""
+    enriched = enrich_rows_with_hit_rates(rows, rank_rows=rank_rows)
+    scored: list[tuple[float, dict[str, str]]] = []
+    for row in enriched:
+        raw = (row.get(rate_key) or "").strip()
+        if not raw:
+            continue
+        try:
+            den = float(raw)
+        except ValueError:
+            continue
+        if den <= 0:
+            continue
+        scored.append((den, row))
+    scored.sort(
+        key=lambda item: (
+            item[0],
+            int(item[1].get("台番号") or 0)
+            if str(item[1].get("台番号") or "").isdigit()
+            else 0,
+        )
+    )
+    out_rows: list[dict[str, str]] = []
+    for i, (_den, row) in enumerate(scored, 1):
+        copied = dict(row)
+        copied["順"] = str(i)
+        out_rows.append(copied)
+    return out_rows, len(scored)
+
+
+def build_store_unit_rate_rank_page(
+    store: str,
+    kind: str,
+    *,
+    guides: dict[str, Path],
+    unit_map: dict[str, str],
+) -> Path | None:
+    """店舗の初当り／大当り確率ランキング（台単位・列ソート可）。取得のたびに publish で更新。"""
+    if kind not in UNIT_RATE_RANK_KINDS:
+        return None
+    source = find_dated_csv(store, ALL_UNITS_KIND)
+    if source is None:
+        source = find_dated_csv(store, RANK_KIND)
+    if source is None:
+        return None
+    dest = store_data_page_paths(store)[kind]
+    hub = OUT / "店舗" / store / "index.html"
+    day = csv_day_key(source)
+    _, unit_rows = read_csv(source)
+    rank_path = find_dated_csv(store, RANK_KIND, day) if day else find_dated_csv(store, RANK_KIND)
+    rank_rows: list[dict[str, str]] = []
+    if rank_path is not None and csv_kind_from_stem(source.stem) != RANK_KIND:
+        _, rank_rows = read_csv(rank_path)
+    rate_key = "初当り確率" if kind == FIRST_HIT_RANK_KIND else "大当り確率"
+    scored_rows, scored_n = scored_unit_hit_rates(
+        unit_rows, rank_rows=rank_rows or None, rate_key=rate_key
+    )
+    if kind == FIRST_HIT_RANK_KIND:
+        columns = ["順", "台番号", "機種", rate_key, "累計スタート", "初当り回数", "大当り回数"]
+    else:
+        columns = ["順", "台番号", "機種", rate_key, "累計スタート", "大当り回数", "初当り回数"]
+    available = {key for row in scored_rows for key in row}
+    columns = [c for c in columns if c in available or c in {"順", rate_key}]
+    meta = resolve_fetch_meta(
+        store, day, ALL_UNITS_KIND if find_dated_csv(store, ALL_UNITS_KIND) else RANK_KIND
+    ) if day else {"fetched_at": "", "period": "", "source": ""}
+    note = (
+        f"{rate_key}＝累計スタート÷回数（分母）。小さいほど当たりやすい。"
+        f"算出可能 {scored_n}/{len(unit_rows)}台。列見出しクリックでソート。"
+        "データ取得後の publish で毎回更新。"
+    )
+    data = (
+        f'<p class="section-note">{escape(note)}</p>'
+        + decorate_csv_fragment(
+            dest,
+            table_html(columns, scored_rows),
+            guides=guides,
+            unit_map=unit_map,
+        )
+    )
+    paths = store_data_page_paths(store)
+    links = [f'<a href="{href(dest, hub)}">店舗ページ</a>']
+    for sibling_kind, label in (
+        (ALL_UNITS_KIND, "全台一覧"),
+        (RANK_KIND, "出玉ランキング"),
+        (MACHINE_RATES_KIND, "機種別確率"),
+        (FIRST_HIT_RANK_KIND, "初当り確率ランキング"),
+        (JACKPOT_RANK_KIND, "大当り確率ランキング"),
+    ):
+        if sibling_kind == kind:
+            continue
+        sibling = paths[sibling_kind]
+        if sibling.exists() or sibling_kind in UNIT_RATE_RANK_KINDS or sibling_kind == MACHINE_RATES_KIND or find_dated_csv(
+            store, sibling_kind if sibling_kind in (ALL_UNITS_KIND, RANK_KIND) else ALL_UNITS_KIND
+        ):
+            links.append(f'<a href="{href(dest, sibling)}">{escape(label)}</a>')
+    body = (
+        f'<p class="kicker">{escape(store)}'
+        f'{f" · {escape(date_label(day))}" if day else ""}</p>'
+        f"<h1>{escape(kind)}</h1>"
+        f"{fetch_meta_html(meta, row_count=len(scored_rows))}"
+        f'<div class="related">{"".join(links)}</div>'
+        f"{data}"
+        f'<p class="foot">ソース <code>{escape(str(source.relative_to(ROOT)))}</code>'
+        f'{f" · ランク補完 <code>{escape(str(rank_path.relative_to(ROOT)))}</code>" if rank_path and rank_rows else ""}'
+        "。</p>"
+    )
+    trail = [
+        ("Top", OUT / "index.html", ""),
+        ("店舗", OUT / "index.html", "#stores"),
+        (store, hub, ""),
+        (kind, None),
+    ]
+    page = shell(dest, f"{kind} / {store}", crumb(dest, trail), body, wide=True)
+    write(dest, page)
+    return dest
 
 
 def build_store_machine_rates_page(
@@ -4589,14 +4719,17 @@ def build_store_machine_rates_page(
     for kind, label in (
         (ALL_UNITS_KIND, "全台一覧"),
         (RANK_KIND, "出玉ランキング"),
+        (FIRST_HIT_RANK_KIND, "初当り確率ランキング"),
+        (JACKPOT_RANK_KIND, "大当り確率ランキング"),
     ):
         sibling = paths[kind]
-        if sibling.exists() or find_dated_csv(store, kind):
+        if sibling.exists() or find_dated_csv(store, kind if kind in (ALL_UNITS_KIND, RANK_KIND) else ALL_UNITS_KIND):
             links.append(f'<a href="{href(dest, sibling)}">{escape(label)}</a>')
 
     note = (
         "機種ごとに Σ累計スタート ÷ Σ回数。小さいほど当たりやすい。"
         "列見出しクリックでソート。ST未公開台は出玉ランキングで補完。"
+        "データ取得後の publish で毎回更新。"
     )
     body = (
         f'<p class="kicker">{escape(store)}'
@@ -4673,6 +4806,10 @@ def build_store_data_page(
     rates_page = paths[MACHINE_RATES_KIND]
     if rates_page.exists() or find_dated_csv(store, ALL_UNITS_KIND) or find_dated_csv(store, RANK_KIND):
         links.append(f'<a href="{href(dest, rates_page)}">機種別確率</a>')
+    for rank_kind in UNIT_RATE_RANK_KINDS:
+        rank_page = paths[rank_kind]
+        if rank_page.exists() or find_dated_csv(store, ALL_UNITS_KIND) or find_dated_csv(store, RANK_KIND):
+            links.append(f'<a href="{href(dest, rank_page)}">{escape(rank_kind)}</a>')
     day_raw = OUT / day / store / f"{kind}_{day}.html" if day else None
     if day_raw and day_raw.exists():
         links.append(f'<a href="{href(dest, day_raw)}">この日のCSVページ</a>')
@@ -4715,10 +4852,18 @@ def build_store_data_pages(
     rates = build_store_machine_rates_page(store, guides=guides, unit_map=unit_map)
     if rates:
         built[MACHINE_RATES_KIND] = rates
+    for rank_kind in UNIT_RATE_RANK_KINDS:
+        rank_page = build_store_unit_rate_rank_page(
+            store, rank_kind, guides=guides, unit_map=unit_map
+        )
+        if rank_page:
+            built[rank_kind] = rank_page
     # 相互リンクを埋めるため2回目
     for kind in list(built):
         if kind == MACHINE_RATES_KIND:
             build_store_machine_rates_page(store, guides=guides, unit_map=unit_map)
+        elif kind in UNIT_RATE_RANK_KINDS:
+            build_store_unit_rate_rank_page(store, kind, guides=guides, unit_map=unit_map)
         else:
             build_store_data_page(store, kind, guides=guides, unit_map=unit_map)
     return built
@@ -4731,19 +4876,22 @@ def raw_data_nav_html(
     day: str | None = None,
     pages: dict[str, Path] | None = None,
 ) -> str:
-    """店舗ページ用の全台一覧・出玉ランキング・機種別確率リンク。"""
+    """店舗ページ用の全台一覧・出玉ランキング・確率系リンク。"""
     pages = pages or {}
     links: list[str] = []
     notes: list[str] = []
+    derived_kinds = {MACHINE_RATES_KIND, *UNIT_RATE_RANK_KINDS}
     for kind, label in (
         (ALL_UNITS_KIND, "全台一覧"),
         (RANK_KIND, "出玉ランキング"),
         (MACHINE_RATES_KIND, "機種別確率"),
+        (FIRST_HIT_RANK_KIND, "初当り確率ランキング"),
+        (JACKPOT_RANK_KIND, "大当り確率ランキング"),
     ):
         hub_page = pages.get(kind) or store_data_page_paths(store).get(kind)
         day_page = (
             OUT / day / store / f"{kind}_{day}.html"
-            if day and kind != MACHINE_RATES_KIND
+            if day and kind not in derived_kinds
             else None
         )
         target = None
@@ -4751,11 +4899,11 @@ def raw_data_nav_html(
             target = day_page
         elif hub_page and hub_page.exists():
             target = hub_page
-        elif kind == MACHINE_RATES_KIND and (
+        elif kind in derived_kinds and (
             find_dated_csv(store, ALL_UNITS_KIND) or find_dated_csv(store, RANK_KIND)
         ):
             target = hub_page
-        elif kind != MACHINE_RATES_KIND and (
+        elif kind not in derived_kinds and (
             find_dated_csv(store, kind, day) or (day is None and find_dated_csv(store, kind))
         ):
             # build 途中でまだ書いていない場合は予定パスへ
@@ -4763,7 +4911,7 @@ def raw_data_nav_html(
         if target is None:
             continue
         links.append(f'<a href="{href(dest, target)}">{escape(label)}</a>')
-        if kind == MACHINE_RATES_KIND:
+        if kind in derived_kinds:
             continue
         csv_path = find_dated_csv(store, kind, day)
         if csv_path:

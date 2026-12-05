@@ -354,14 +354,28 @@ def load_units(store: str, day: str | None) -> tuple[list[dict], str]:
         if not unit:
             continue
         rank = ranks.get(unit, {})
+        # 全台表が `--` の列は出玉ランキングで補完（ST/初当り確率算出用）
+        start = parse_int(row.get("累計スタート"))
+        hits = parse_int(row.get("大当り回数"))
+        first = parse_int(row.get("初当り回数"))
+        max_out = parse_int(row.get("最高出玉"))
+        if rank:
+            if start is None:
+                start = parse_int(rank.get("累計スタート"))
+            if hits is None:
+                hits = parse_int(rank.get("大当り回数"))
+            if first is None:
+                first = parse_int(rank.get("初当り回数"))
+            if max_out is None:
+                max_out = parse_int(rank.get("最高出玉"))
         parsed.append(
             {
                 "unit": unit,
                 "model": (row.get("機種") or rank.get("機種") or "").strip(),
-                "start": parse_int(row.get("累計スタート")),
-                "hits": parse_int(row.get("大当り回数")),
-                "first": parse_int(row.get("初当り回数")),
-                "max_out": parse_int(row.get("最高出玉")),
+                "start": start,
+                "hits": hits,
+                "first": first,
+                "max_out": max_out,
                 "diff": parse_int(rank.get("差玉") if rank else row.get("差玉")),
                 "rank": parse_int(rank.get("順位") if rank else row.get("順位")),
                 "folder": unit_dirs.get(unit),

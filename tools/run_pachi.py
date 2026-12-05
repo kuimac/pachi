@@ -158,21 +158,8 @@ def main() -> int:
             failures += 1
         else:
             analyzed = True
-    elif collected:
-        # 取得したら初当り／大当り確率ランキングは毎回更新（狙い順の全文は触らない）
-        code = run(
-            [
-                sys.executable,
-                "tools/analyze_store.py",
-                "--store",
-                store,
-                "--day",
-                day,
-                "--rankings-only",
-            ]
-        )
-        if code:
-            failures += 1
+        # 全台確率CSV／ランキングMDは analyze 内でも update_hit_rates 済み。
+        # collect のみのときは collect_store が update_hit_rates を呼ぶ（AI不使用）。
 
     if args.publish:
         msg = f"Run pachi {store} {day} collect={int(args.collect)} analyze={int(args.analyze)}"

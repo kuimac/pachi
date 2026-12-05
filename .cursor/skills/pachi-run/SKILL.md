@@ -230,7 +230,21 @@ python3 tools/analyze_store.py --store <店> --mode afternoon
 | 大当り確率ランキング | `docs/店舗/<店名>/大当り確率ランキング.html` | 台単位・累計ST÷大当り。取得後の publish で毎回更新 |
 | 天井・遊タイム機 | `docs/店舗/<店名>/index.html` の `#ceiling` | 最新 `全台データ_*.csv` ∩ 攻略の天井／遊タイム |
 
-**初当り／大当り確率ランキングはデータ取得のたびに更新する。** `collect_store` / `run_pachi --collect` 成功後に `analyze_store.py --rankings-only` が既存 MD のランキング節を差し替え、`publish.sh` が Pages を再生成する。フル再分析（`--analyze`）でも同節は書き直される。時間次更新でも取得したらランキングは更新する（狙い順の全文は触らない）。
+**初当り／大当り確率はデータ取得のたびにスクリプトだけで更新する（AI不使用・トークン節約）。**
+
+```bash
+# collect 成功後に自動実行される。単体でも可:
+python3 tools/update_hit_rates.py --store <正規店名> --day YYYY-MM-DD
+```
+
+| 出力 | 場所 | 内容 |
+| --- | --- | --- |
+| `台確率_YYYY-MM-DD.csv` | 店フォルダ＋`YYYY-MM-DD/<店>/` | **全台**の大当り／初当り確率（分母。算出不可は空） |
+| `初当り確率ランキング.md` | `YYYY-MM-DD/<店>/` | 算出可能台を分母昇順（**全件**） |
+| `大当り確率ランキング.md` | `YYYY-MM-DD/<店>/` | 同上 |
+| 判断 MD 上位10節 | 台分析／期待値／重要ポイント | 既存ファイルがあれば差し替えのみ |
+
+`collect_store` / `run_pachi --collect` 成功後に自動。`--analyze` 後も同期。`publish.sh` で Pages（全台一覧・機種別確率・初当り／大当り確率ランキング）を再生成。時間次更新でも取得したら確率・ランキングは更新する（狙い順の全文は触らない）。エージェントは確率計算やランキング並べ替えを手でやらず、このスクリプト結果を読む。
 
 - **取得日時**は `tools/prefetch_snapshots/<店>/` の `fetched_at`、または当日の `生データ取得結果.md` の取得日時（Asia/Tokyo）。ファイル mtime は使わない。
 - ランキングの **ホール集計期間**（snapshot の `period` / メモの集計期間）があれば併記。

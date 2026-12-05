@@ -223,8 +223,9 @@ python3 tools/analyze_store.py --store <店> --mode afternoon
 
 | ページ | 生成先 | ソース |
 | --- | --- | --- |
-| 全台一覧 | `docs/店舗/<店名>/全台一覧.html` | `全台データ_YYYY-MM-DD.csv`（店フォルダ優先） |
+| 全台一覧 | `docs/店舗/<店名>/全台一覧.html` | `全台データ_YYYY-MM-DD.csv`（店フォルダ優先）。大当り／初当り確率列あり。列ヘッダクリックでソート |
 | 出玉ランキング | `docs/店舗/<店名>/出玉ランキング.html` | `出玉ランキング_YYYY-MM-DD.csv` |
+| 機種別確率 | `docs/店舗/<店名>/機種別確率.html` | 最新全台 CSV を機種集計（ΣST÷Σ大当り／Σ初当り）。列ヘッダクリックでソート |
 | 天井・遊タイム機 | `docs/店舗/<店名>/index.html` の `#ceiling` | 最新 `全台データ_*.csv` ∩ 攻略の天井／遊タイム |
 
 - **取得日時**は `tools/prefetch_snapshots/<店>/` の `fetched_at`、または当日の `生データ取得結果.md` の取得日時（Asia/Tokyo）。ファイル mtime は使わない。
@@ -243,6 +244,7 @@ python3 tools/analyze_store.py --store <店> --mode afternoon
 
 - https://kuimac.github.io/pachi/%E5%BA%97%E8%88%97/%E6%A5%BD%E5%9C%92%E7%94%BA%E7%94%B0%E5%BA%97/%E5%85%A8%E5%8F%B0%E4%B8%80%E8%A6%A7.html
 - https://kuimac.github.io/pachi/%E5%BA%97%E8%88%97/%E6%A5%BD%E5%9C%92%E7%94%BA%E7%94%B0%E5%BA%97/%E5%87%BA%E7%8E%89%E3%83%A9%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0.html
+- https://kuimac.github.io/pachi/%E5%BA%97%E8%88%97/%E6%A5%BD%E5%9C%92%E7%94%BA%E7%94%B0%E5%BA%97/%E6%A9%9F%E7%A8%AE%E5%88%A5%E7%A2%BA%E7%8E%87.html
 - https://kuimac.github.io/pachi/%E5%BA%97%E8%88%97/%E6%A5%BD%E5%9C%92%E7%94%BA%E7%94%B0%E5%BA%97/#ceiling
 
 ### 5. Remote / Cloud / Actions（Mac 落ち時フォールバック）

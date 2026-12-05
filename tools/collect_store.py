@@ -268,6 +268,21 @@ def main() -> int:
     if code:
         return code
 
+    # データ取得したら初当り／大当り確率ランキングを毎回更新
+    rank = run(
+        [
+            sys.executable,
+            "tools/analyze_store.py",
+            "--store",
+            store,
+            "--day",
+            day,
+            "--rankings-only",
+        ]
+    )
+    if rank:
+        return rank
+
     if args.publish:
         msg = f"Collect {store} {day} ({args.mode})"
         pub = run(["./tools/publish.sh", msg])

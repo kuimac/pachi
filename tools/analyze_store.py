@@ -211,11 +211,32 @@ def hits_of(row: dict) -> int | None:
     return row.get("hits")
 
 
+def first_of(row: dict) -> int | None:
+    return row.get("first")
+
+
+def first_hit_den(row: dict) -> float | None:
+    """初当り確率の分母（累計ST÷初当り）。小さいほど当たりやすい。"""
+    st = st_of(row)
+    first = first_of(row)
+    if st is None or first is None or first <= 0 or st < 0:
+        return None
+    return st / first
+
+
 def st_disp(row: dict) -> str:
     v = st_of(row)
     if v is not None:
         return str(v)
     return "—（全台表未公開・液晶確認）"
+
+
+def fmt_first_hit(den: float) -> str:
+    if den >= 100:
+        return f"1/{den:.0f}"
+    if den >= 10:
+        return f"1/{den:.1f}"
+    return f"1/{den:.2f}"
 
 
 def analyze_one(store: str, day: str, mode: str) -> int:
@@ -428,6 +449,41 @@ def analyze_one(store: str, day: str, mode: str) -> int:
     if not line_rows:
         line_rows = ["| — | — | — | 線入り候補なし（ST未公開多） | 液晶巡回 |"]
 
+    # 初当り確率上位10（分母小さい＝当たりやすい）
+    first_hit_scored: list[tuple[float, dict]] = []
+    for r in rows:
+        den = first_hit_den(r)
+        if den is None:
+            continue
+        first_hit_scored.append((den, r))
+    first_hit_scored.sort(key=lambda x: (x[0], int(x[1]["unit"]) if str(x[1]["unit"]).isdigit() else 0))
+    first_hit_top = first_hit_scored[:10]
+    first_hit_note = (
+        f"算出可能 {len(first_hit_scored)}/{len(rows)}台"
+        "（累計ST÷初当り。全台表未公開は出玉ランキングで補完。初当り0は除外）"
+    )
+    first_hit_full_rows: list[str] = []
+    first_hit_mini_rows: list[str] = []
+    for i, (den, r) in enumerate(first_hit_top, 1):
+        first_n = first_of(r)
+        st_n = st_of(r)
+        hits_n = hits_of(r)
+        rank_n = r.get("rank")
+        first_hit_full_rows.append(
+            f"| {i} | {r['unit']} | {r['model']} | {fmt_first_hit(den)} | "
+            f"{st_n if st_n is not None else '—'} | {first_n if first_n is not None else '—'} | "
+            f"{hits_n if hits_n is not None else '—'} | {rank_n if rank_n is not None else '—'} |"
+        )
+        first_hit_mini_rows.append(
+            f"| {i} | {r['unit']} | {r['model']} | {fmt_first_hit(den)} | "
+            f"{st_n if st_n is not None else '—'} | {first_n if first_n is not None else '—'} |"
+        )
+    if not first_hit_full_rows:
+        first_hit_full_rows = ["| — | — | — | 算出不可 | — | — | — | — |"]
+        first_hit_mini_rows = ["| — | — | — | 算出不可 | — | — |"]
+    first_hit_full_table = "\n".join(first_hit_full_rows)
+    first_hit_mini_table = "\n".join(first_hit_mini_rows)
+
     pick_name = "朝イチ狙い目.md" if mode == "morning" else "午後狙い目.md"
     pick_title = "朝イチ狙い目" if mode == "morning" else "午後狙い目"
 
@@ -497,6 +553,14 @@ BDは等価/28玉併記。線外は本命にしない。
 | --- | --- | --- | --- | --- |
 {chr(10).join(upper) if upper else '| — | — | — | 候補なし | — |'}
 
+## 初当り確率ランキング（上位10）
+
+{first_hit_note}。詳細は [台分析](台分析.md)。
+
+| 順 | 台番号 | 機種 | 初当り確率 | 累計ST | 初当り |
+| --- | --- | --- | --- | --- | --- |
+{first_hit_mini_table}
+
 ## 天井ある台
 
 全表は [天井ある台](天井ある台.md)。
@@ -509,6 +573,7 @@ BDは等価/28玉併記。線外は本命にしない。
 
 - おすすめ・狙い目は先入観なく（特定機種・甘寄り・エヴァ等への偏りや除外前提なし。データ・期待値・スペック根拠）。
 - 通常測りは浅台・低当り優先。差玉上位は結果台として通常では座らない（結果扱いであり先入観ではない）。
+- 初当り確率上位は当たりやすさの参考（結果台も含む。通常測り順とは別）。
 - 天井／遊タイム機は全台掲載。線入り＋座る基準のみ割り込み。液晶必須。
 - BDは等価と28玉を併記。推定/実測が無い台は 1000円実測で切る（250玉交換基準）。
 """
@@ -565,6 +630,14 @@ BDは等価/28玉併記。線外は本命にしない。
 | --- | --- | --- | --- | --- |
 {order_table(order)}
 
+## 初当り確率ランキング（上位10）
+
+{first_hit_note}。
+
+| 順 | 台番号 | 機種 | 初当り確率 | 累計ST | 初当り |
+| --- | --- | --- | --- | --- | --- |
+{first_hit_mini_table}
+
 ## 天井ある台
 
 | 台番号 | 機種 | 天井/遊タイム | スタート | BD（等価/28玉） | 座る基準 |
@@ -585,6 +658,14 @@ BDは等価/28玉併記。線外は本命にしない。
 対象: **{len(rows)}台 / {len(by_model)}機種**。ソース `{source}`。  
 **天井・遊タイムの有無を問わず4円全台。** 推定/実測は未整備なら `—`。  
 換金: {rate_note}。BDは等価/28玉併記。自動生成（`tools/analyze_store.py`）。
+
+## 初当り確率ランキング（上位10）
+
+{first_hit_note}。小さいほど初当りしやすい。結果台も含む（通常測り順とは別）。
+
+| 順 | 台番号 | 機種 | 初当り確率 | 累計ST | 初当り | 大当り | 差玉順位 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+{first_hit_full_table}
 
 ## 機種別
 
@@ -608,6 +689,7 @@ BDは等価/28玉併記。線外は本命にしない。
 ## 総評
 
 - 通常測り候補: {', '.join(f"{r['unit']}" for r in order[:4]) or 'なし'}。
+- 初当り確率上位: {', '.join(f"{r['unit']}" for _, r in first_hit_top[:4]) or '算出不可'}（{first_hit_note}）。
 - 天井／遊タイム全台: {len(ceiling_units)}台（座る基準付き）。
 """
 
@@ -616,7 +698,8 @@ BDは等価/28玉併記。線外は本命にしない。
         print(f"[ok] {store}: {out / name}")
 
     print(
-        f"[done] {store} units={len(rows)} ceiling={len(ceiling_units)} order={len(order)} mode={mode}"
+        f"[done] {store} units={len(rows)} ceiling={len(ceiling_units)} "
+        f"order={len(order)} first_hit_top={len(first_hit_top)} mode={mode}"
     )
     return 0
 

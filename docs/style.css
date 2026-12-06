@@ -439,7 +439,8 @@ a.unit-link:hover { text-decoration: underline; }
 .play-result.lose .play-profit,
 .play-totals.lose .play-profit { color: #a3262c; }
 .play-totals .play-roi,
-.play-profit-cell .play-profit-meta {
+.play-profit-cell .play-profit-meta,
+.store-pnl-metric-wide .play-roi {
   display: block;
   margin-top: 4px;
   font-size: 0.78rem;
@@ -449,9 +450,11 @@ a.unit-link:hover { text-decoration: underline; }
   line-height: 1.35;
 }
 .play-totals.win .play-roi,
-.play-profit-cell.pos .play-profit-meta { color: color-mix(in srgb, var(--good) 72%, var(--muted)); }
+.play-profit-cell.pos .play-profit-meta,
+.store-pnl-card.win .store-pnl-metric-wide .play-roi { color: color-mix(in srgb, var(--good) 72%, var(--muted)); }
 .play-totals.lose .play-roi,
-.play-profit-cell.neg .play-profit-meta { color: color-mix(in srgb, var(--bad) 72%, var(--muted)); }
+.play-profit-cell.neg .play-profit-meta,
+.store-pnl-card.lose .store-pnl-metric-wide .play-roi { color: color-mix(in srgb, var(--bad) 72%, var(--muted)); }
 .play-profit-cell .play-profit-main {
   display: block;
   font-weight: 700;
@@ -467,6 +470,66 @@ a.unit-link:hover { text-decoration: underline; }
 }
 .play-day-table tr.play-total-row td:first-child {
   text-align: left;
+}
+
+.store-pnl-grid-wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 8px 0 18px;
+}
+.store-pnl-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px 10px;
+  box-shadow: var(--shadow);
+}
+.store-pnl-card header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.store-pnl-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.store-pnl-card .store-pnl-total {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.store-pnl-card.win .play-profit { color: var(--good); }
+.store-pnl-card.lose .play-profit { color: var(--bad); }
+.store-pnl-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+}
+.store-pnl-metric {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.store-pnl-metric span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.store-pnl-metric b {
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+.store-pnl-metric-wide {
+  grid-column: 1 / -1;
+}
+@media (max-width: 640px) {
+  .store-pnl-grid-wrap { grid-template-columns: 1fr; }
 }
 
 .stats {

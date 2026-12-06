@@ -438,9 +438,35 @@ a.unit-link:hover { text-decoration: underline; }
 .play-totals.win .play-profit { color: #1b6b43; }
 .play-result.lose .play-profit,
 .play-totals.lose .play-profit { color: #a3262c; }
+.play-totals .play-roi,
+.play-profit-cell .play-profit-meta {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+.play-totals.win .play-roi,
+.play-profit-cell.pos .play-profit-meta { color: color-mix(in srgb, var(--good) 72%, var(--muted)); }
+.play-totals.lose .play-roi,
+.play-profit-cell.neg .play-profit-meta { color: color-mix(in srgb, var(--bad) 72%, var(--muted)); }
+.play-profit-cell .play-profit-main {
+  display: block;
+  font-weight: 700;
+}
 .play-day-table td:nth-child(n+2) {
   font-variant-numeric: tabular-nums;
   text-align: right;
+}
+.play-day-table tfoot td {
+  border-top: 2px solid var(--line);
+  background: #f7f1e7;
+  font-weight: 700;
+}
+.play-day-table tr.play-total-row td:first-child {
+  text-align: left;
 }
 
 .stats {

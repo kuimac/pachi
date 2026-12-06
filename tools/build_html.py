@@ -331,6 +331,27 @@ def fmt_signed_yen(value: int | None) -> str:
     return f"{sign}{value:,}円"
 
 
+def fmt_roi_pct(profit: int, invest: int) -> str:
+    """収支 ÷ 投資。投資0は —。"""
+    if invest <= 0:
+        return "—"
+    pct = profit * 100 / invest
+    sign = "+" if pct > 0 else ""
+    return f"{sign}{pct:.1f}%"
+
+
+def play_profit_total_html(profit: int, invest: int) -> str:
+    """収支合計セル。累計投資と収支率%を併記。"""
+    cls = "pos" if profit > 0 else "neg" if profit < 0 else ""
+    roi = fmt_roi_pct(profit, invest)
+    return (
+        f'<td class="{cls} play-profit-cell">'
+        f'<span class="play-profit-main">{escape(fmt_signed_yen(profit))}</span>'
+        f'<span class="play-profit-meta">投資 {invest:,}円 · {escape(roi)}</span>'
+        f"</td>"
+    )
+
+
 def play_result_rows() -> list[dict[str, object]]:
     """収支または投資がある行を明細対象にする。累計収支は収支がある行だけ。"""
     return [
@@ -363,11 +384,14 @@ def play_totals(rows: list[dict[str, object]] | None = None) -> dict[str, int]:
 
 def play_totals_html(totals: dict[str, int]) -> str:
     profit = totals["profit"]
+    invest = totals["invest"]
     cls = " win" if profit > 0 else " lose" if profit < 0 else ""
+    roi = fmt_roi_pct(profit, invest)
     return (
         f'<div class="stats play-totals{cls}">'
-        f'<div class="stat"><span>累計収支</span><b class="play-profit">{escape(fmt_signed_yen(profit))}</b></div>'
-        f'<div class="stat"><span>累計投資</span><b>{totals["invest"]:,}円</b></div>'
+        f'<div class="stat"><span>累計収支</span><b class="play-profit">{escape(fmt_signed_yen(profit))}</b>'
+        f'<small class="play-roi">投資 {invest:,}円 · {escape(roi)}</small></div>'
+        f'<div class="stat"><span>累計投資</span><b>{invest:,}円</b></div>'
         f'<div class="stat"><span>累計換金</span><b>{totals["cashout"]:,}円</b></div>'
         f'<div class="stat"><span>件数</span><b>{totals["count"]}回'
         f'（収支判明 {totals.get("scored", totals["wins"] + totals["losses"] + totals["even"])} · '
@@ -452,13 +476,21 @@ def play_group_totals(
 
 
 def play_group_table_html(
-    title: str, table_id: str, rows: list[tuple[str, dict[str, int]]], label_header: str
+    title: str,
+    table_id: str,
+    rows: list[tuple[str, dict[str, int]]],
+    label_header: str,
+    *,
+    with_total: bool = False,
 ) -> str:
     if not rows:
         return ""
     body_rows = []
+    sum_count = sum_invest = sum_cashout = sum_profit = 0
     for label, total in rows:
         cls = "pos" if total["profit"] > 0 else "neg" if total["profit"] < 0 else ""
+        roi = fmt_roi_pct(total["profit"], total["invest"])
+        roi_cls = "pos" if total["profit"] > 0 else "neg" if total["profit"] < 0 else ""
         body_rows.append(
             "<tr>"
             f"<td>{escape(label)}</td>"
@@ -466,14 +498,32 @@ def play_group_table_html(
             f"<td>{total['invest']:,}</td>"
             f"<td>{total['cashout']:,}</td>"
             f'<td class="{cls}">{escape(fmt_signed_yen(total["profit"]))}</td>'
+            f'<td class="num {roi_cls}">{escape(roi)}</td>'
             "</tr>"
+        )
+        sum_count += total["count"]
+        sum_invest += total["invest"]
+        sum_cashout += total["cashout"]
+        sum_profit += total["profit"]
+    foot = ""
+    if with_total:
+        foot = (
+            "<tfoot><tr class=\"play-total-row\">"
+            "<td>合計</td>"
+            f"<td>{sum_count}</td>"
+            f"<td>{sum_invest:,}</td>"
+            f"<td>{sum_cashout:,}</td>"
+            f"{play_profit_total_html(sum_profit, sum_invest)}"
+            f'<td class="num {"pos" if sum_profit > 0 else "neg" if sum_profit < 0 else ""}">'
+            f"{escape(fmt_roi_pct(sum_profit, sum_invest))}</td>"
+            "</tr></tfoot>"
         )
     return (
         f'<p class="section-label">{escape(title)}</p>'
         f'<div class="table-wrap"><table class="data play-day-table" id="{escape(table_id)}">'
         f"<thead><tr><th>{escape(label_header)}</th><th>件数</th><th>投資</th>"
-        "<th>換金</th><th>収支</th></tr></thead>"
-        f"<tbody>{''.join(body_rows)}</tbody></table></div>"
+        "<th>換金</th><th>収支</th><th>収支率</th></tr></thead>"
+        f"<tbody>{''.join(body_rows)}</tbody>{foot}</table></div>"
     )
 
 
@@ -495,6 +545,12 @@ def play_filter_script() -> str:
     const sign = n > 0 ? '+' : '';
     return sign + n.toLocaleString('ja-JP') + '円';
   };
+  const roiPct = (profit, invest) => {
+    if (!invest || invest <= 0) return '—';
+    const pct = profit * 100 / invest;
+    const sign = pct > 0 ? '+' : '';
+    return `${sign}${pct.toFixed(1)}%`;
+  };
   const dateLabel = (iso) => {
     const m = String(iso).match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);
     if (!m) return iso;
@@ -502,23 +558,34 @@ def play_filter_script() -> str:
   };
   const cards = () => [...cardsRoot.querySelectorAll('.play-result')];
 
-  const visibleCards = () => {
-    const store = storeEl.value;
-    const machine = machineEl.value;
-    return cards().filter((card) => {
-      const okStore = store === 'all' || card.dataset.store === store;
-      const okMachine = machine === 'all' || card.dataset.machine === machine;
-      return okStore && okMachine;
-    });
-  };
-
-  const fillTable = (tbody, groups, labelFn) => {
+  const fillTable = (tbody, groups, labelFn, { withTotal = false } = {}) => {
     if (!tbody) return;
+    const table = tbody.closest('table');
     const entries = Object.entries(groups).sort((a, b) => b[1].profit - a[1].profit || a[0].localeCompare(b[0], 'ja'));
+    let sumCount = 0, sumInvest = 0, sumCashout = 0, sumProfit = 0;
     tbody.innerHTML = entries.map(([label, g]) => {
       const cls = g.profit > 0 ? 'pos' : g.profit < 0 ? 'neg' : '';
-      return `<tr><td>${labelFn(label)}</td><td>${g.count}</td><td>${g.invest.toLocaleString('ja-JP')}</td><td>${g.cashout.toLocaleString('ja-JP')}</td><td class="${cls}">${yen(g.profit)}</td></tr>`;
+      const roi = roiPct(g.profit, g.invest);
+      sumCount += g.count;
+      sumInvest += g.invest;
+      sumCashout += g.cashout;
+      sumProfit += g.profit;
+      return `<tr><td>${labelFn(label)}</td><td>${g.count}</td><td>${g.invest.toLocaleString('ja-JP')}</td><td>${g.cashout.toLocaleString('ja-JP')}</td><td class="${cls}">${yen(g.profit)}</td><td class="num ${cls}">${roi}</td></tr>`;
     }).join('');
+    if (table) {
+      let foot = table.querySelector('tfoot');
+      if (withTotal) {
+        if (!foot) {
+          foot = document.createElement('tfoot');
+          table.appendChild(foot);
+        }
+        const cls = sumProfit > 0 ? 'pos' : sumProfit < 0 ? 'neg' : '';
+        const roi = roiPct(sumProfit, sumInvest);
+        foot.innerHTML = `<tr class="play-total-row"><td>合計</td><td>${sumCount}</td><td>${sumInvest.toLocaleString('ja-JP')}</td><td>${sumCashout.toLocaleString('ja-JP')}</td><td class="${cls} play-profit-cell"><span class="play-profit-main">${yen(sumProfit)}</span><span class="play-profit-meta">投資 ${sumInvest.toLocaleString('ja-JP')}円 · ${roi}</span></td><td class="num ${cls}">${roi}</td></tr>`;
+      } else if (foot) {
+        foot.remove();
+      }
+    }
   };
 
   const apply = () => {
@@ -566,15 +633,16 @@ def play_filter_script() -> str:
     });
 
     const cls = profit > 0 ? 'win' : profit < 0 ? 'lose' : '';
+    const roi = roiPct(profit, invest);
     totalsRoot.className = `stats play-totals ${cls}`.trim();
     totalsRoot.innerHTML = `
-      <div class="stat"><span>累計収支</span><b class="play-profit">${yen(profit)}</b></div>
+      <div class="stat"><span>累計収支</span><b class="play-profit">${yen(profit)}</b><small class="play-roi">投資 ${invest.toLocaleString('ja-JP')}円 · ${roi}</small></div>
       <div class="stat"><span>累計投資</span><b>${invest.toLocaleString('ja-JP')}円</b></div>
       <div class="stat"><span>累計換金</span><b>${cashout.toLocaleString('ja-JP')}円</b></div>
       <div class="stat"><span>件数</span><b>${count}回（収支判明 ${scored} · 勝${wins} / 負${losses}）</b></div>`;
 
     fillTable(dayBody, dayGroups, dateLabel);
-    fillTable(storeBody, storeGroups, (v) => v);
+    fillTable(storeBody, storeGroups, (v) => v, { withTotal: true });
     fillTable(machineBody, machineGroups, (v) => v);
     if (empty) empty.hidden = shown > 0;
   };
@@ -609,6 +677,7 @@ def build_plays_page() -> Path:
     day_rows = []
     for day, day_total in play_day_totals(rows):
         cls = "pos" if day_total["profit"] > 0 else "neg" if day_total["profit"] < 0 else ""
+        roi = fmt_roi_pct(day_total["profit"], day_total["invest"])
         day_rows.append(
             "<tr>"
             f"<td>{escape(date_label(day))}</td>"
@@ -616,6 +685,7 @@ def build_plays_page() -> Path:
             f"<td>{day_total['invest']:,}</td>"
             f"<td>{day_total['cashout']:,}</td>"
             f'<td class="{cls}">{escape(fmt_signed_yen(day_total["profit"]))}</td>'
+            f'<td class="num {cls}">{escape(roi)}</td>'
             "</tr>"
         )
     day_table = ""
@@ -623,11 +693,15 @@ def build_plays_page() -> Path:
         day_table = (
             '<p class="section-label">日別収支</p>'
             '<div class="table-wrap"><table class="data play-day-table" id="play-day-table">'
-            "<thead><tr><th>日付</th><th>件数</th><th>投資</th><th>換金</th><th>収支</th></tr></thead>"
+            "<thead><tr><th>日付</th><th>件数</th><th>投資</th><th>換金</th><th>収支</th><th>収支率</th></tr></thead>"
             f"<tbody>{''.join(day_rows)}</tbody></table></div>"
         )
     store_table = play_group_table_html(
-        "店舗別収支", "play-store-table", play_group_totals(rows, "store"), "店舗"
+        "店舗別収支",
+        "play-store-table",
+        play_group_totals(rows, "store"),
+        "店舗",
+        with_total=True,
     )
     machine_table = play_group_table_html(
         "機種別収支", "play-machine-table", play_group_totals(rows, "machine"), "機種"

@@ -2413,11 +2413,11 @@ def cashout_markup(
     note = (
         '<p class="calc-note">換金額 = 弾数 × 円/発。'
         "店舗を選ぶと単価が入る（あとから手で変えられる）。"
-        "楽園町田店はユーザー指定の <strong>3.75円/発</strong>。"
+        "楽園町田は <strong>4パチ28玉・3.75円/発</strong>、中山UNOは <strong>4パチ25玉・4円/発</strong>。"
         "他店は記載が無ければ <code>100÷交換玉数</code>。"
         "投資額を入れると収支も出す。</p>"
         if not compact
-        else '<p class="calc-note">店舗で単価自動。楽園町田は3.75円/発。投資額は任意。</p>'
+        else '<p class="calc-note">店舗で単価自動（町田28玉・3.75円 / UNO25玉）。投資額は任意。</p>'
     )
     return f"""
 <section class="calc" id="cashout-calc" aria-labelledby="cashout-title">
@@ -2451,7 +2451,8 @@ def cashout_markup(
     <div class="calc-field">
       <span>クイック</span>
       <div class="calc-row">
-        <button type="button" class="calc-btn" data-cashout-store="楽園町田店">楽園町田</button>
+        <button type="button" class="calc-btn" data-cashout-store="楽園町田店">楽園町田（28玉）</button>
+        <button type="button" class="calc-btn" data-cashout-store="中山UNO">中山UNO（25玉）</button>
         <button type="button" class="calc-btn" data-set-cashout-yen="3.75">3.75円</button>
       </div>
     </div>
@@ -3302,7 +3303,8 @@ def slot_tools_markup(compact: bool = False, more_href: str = "") -> str:
     <div class="calc-field">
       <span>クイック</span>
       <div class="calc-row">
-        <button type="button" class="calc-btn" data-slot-ex="5">等価 5.0</button>
+        <button type="button" class="calc-btn" data-slot-ex="5">5.0（UNO）</button>
+        <button type="button" class="calc-btn" data-slot-ex="5.2">5.2（町田）</button>
         <button type="button" class="calc-btn" data-slot-ex="5.5">5.5枚</button>
         <button type="button" class="calc-btn" data-slot-ex="5.6">5.6枚</button>
         <button type="button" class="calc-btn" data-slot-ex="6">6.0枚</button>

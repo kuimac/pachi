@@ -477,6 +477,246 @@ def play_group_table_html(
     )
 
 
+# 家計簿アプリの「店舗未登録」と履歴の「店舗不明」を同一バケットにする
+_UNKNOWN_STORE_NAMES = {"", "店舗不明", "店舗未登録", "未登録", "不明", "—", "-"}
+_STORE_DISPLAY_NAMES = {
+    "店舗不明": "店舗未登録",
+    "店舗未登録": "店舗未登録",
+    "未登録": "店舗未登録",
+}
+
+
+def normalize_play_store(store: str | None) -> str:
+    text = str(store or "").strip()
+    if text in _UNKNOWN_STORE_NAMES:
+        return "店舗不明"
+    return text
+
+
+def play_store_display_name(store: str | None) -> str:
+    key = normalize_play_store(store)
+    return _STORE_DISPLAY_NAMES.get(key, key)
+
+
+def parse_play_hours(text: str | None) -> float | None:
+    """メモや日次サマリの時間表記から時間(h)を取る。無ければ None。"""
+    if not text:
+        return None
+    raw = str(text).strip()
+    if not raw or raw in {"—", "-", "－"}:
+        return None
+    m = re.search(r"(\d+(?:\.\d+)?)\s*h\b", raw, re.I)
+    if m:
+        return float(m.group(1))
+    m = re.search(
+        r"(\d{1,2})\s*[:：]\s*(\d{2})\s*[–\-〜~－]\s*(\d{1,2})\s*[:：]\s*(\d{2})",
+        raw,
+    )
+    if m:
+        h1, m1, h2, m2 = (int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4)))
+        mins = (h2 * 60 + m2) - (h1 * 60 + m1)
+        if mins < 0:
+            mins += 24 * 60
+        if mins <= 0:
+            return None
+        return round(mins / 60.0, 2)
+    return None
+
+
+def load_day_store_hours() -> dict[tuple[str, str], float]:
+    """日次サマリの『時間』行を (日付, 正規店舗) → 時間(h) で返す。"""
+    out: dict[tuple[str, str], float] = {}
+    if not PLAY_FILE.exists():
+        return out
+    text = PLAY_FILE.read_text(encoding="utf-8")
+    for match in re.finditer(
+        r"##\s*日次サマリ（(\d{4}-\d{2}-\d{2})\s+([^）]+)）([\s\S]*?)(?=\n##\s|\n\| 日付 \|)",
+        text,
+    ):
+        day = match.group(1)
+        store = normalize_play_store(match.group(2))
+        body = match.group(3)
+        time_m = re.search(r"\|\s*時間\s*\|\s*([^|]+)\|", body)
+        if not time_m:
+            continue
+        hours = parse_play_hours(time_m.group(1))
+        if hours is not None:
+            out[(day, store)] = hours
+    return out
+
+
+def play_day_store_sessions(
+    rows: list[dict[str, object]] | None = None,
+) -> list[dict[str, object]]:
+    """カレンダー日 × 店舗を1セッションとする。勝敗はセッション収支の符号。"""
+    rows = rows if rows is not None else play_result_rows()
+    day_hours = load_day_store_hours()
+    buckets: dict[tuple[str, str], dict[str, object]] = {}
+    for row in rows:
+        day = str(row["date"])
+        store = normalize_play_store(str(row.get("store") or ""))
+        key = (day, store)
+        bucket = buckets.get(key)
+        if bucket is None:
+            bucket = {
+                "date": day,
+                "store": store,
+                "display_store": play_store_display_name(store),
+                "invest": 0,
+                "cashout": 0,
+                "profit": 0,
+                "has_profit": False,
+                "hours": None,
+                "machine_hours": 0.0,
+            }
+            buckets[key] = bucket
+        if isinstance((v := row.get("invest")), int):
+            bucket["invest"] = int(bucket["invest"]) + v
+        if isinstance((v := row.get("cashout")), int):
+            bucket["cashout"] = int(bucket["cashout"]) + v
+        if isinstance((v := row.get("profit")), int):
+            bucket["profit"] = int(bucket["profit"]) + v
+            bucket["has_profit"] = True
+        note_hours = parse_play_hours(str(row.get("note") or ""))
+        if note_hours is not None:
+            bucket["machine_hours"] = float(bucket["machine_hours"]) + note_hours
+
+    sessions: list[dict[str, object]] = []
+    for (day, store), bucket in buckets.items():
+        hours = day_hours.get((day, store))
+        if hours is None:
+            mh = float(bucket["machine_hours"])
+            hours = mh if mh > 0 else None
+        sessions.append(
+            {
+                "date": day,
+                "store": store,
+                "display_store": bucket["display_store"],
+                "invest": int(bucket["invest"]),
+                "cashout": int(bucket["cashout"]),
+                "profit": int(bucket["profit"]) if bucket["has_profit"] else None,
+                "hours": hours,
+            }
+        )
+    sessions.sort(key=lambda s: (str(s["date"]), str(s["store"])), reverse=True)
+    return sessions
+
+
+def play_store_session_summaries(
+    rows: list[dict[str, object]] | None = None,
+) -> list[dict[str, object]]:
+    """店舗ごとのセッション集計（家計簿アプリの店舗カード相当）。"""
+    sessions = play_day_store_sessions(rows)
+    by_store: dict[str, list[dict[str, object]]] = {}
+    for session in sessions:
+        by_store.setdefault(str(session["store"]), []).append(session)
+
+    summaries: list[dict[str, object]] = []
+    for store, items in by_store.items():
+        scored = [s for s in items if isinstance(s.get("profit"), int)]
+        wins = sum(1 for s in scored if int(s["profit"]) > 0)
+        losses = sum(1 for s in scored if int(s["profit"]) < 0)
+        draws = sum(1 for s in scored if int(s["profit"]) == 0)
+        invest = sum(int(s["invest"]) for s in items)
+        cashout = sum(int(s["cashout"]) for s in items)
+        profit = sum(int(s["profit"]) for s in scored)
+        max_invest = max((int(s["invest"]) for s in items), default=0)
+        max_cashout = max((int(s["cashout"]) for s in items), default=0)
+        timed = [s for s in items if isinstance(s.get("hours"), (int, float))]
+        hours = sum(float(s["hours"]) for s in timed) if timed else None
+        wage = None
+        if hours and hours > 0 and scored:
+            wage = int(round(profit / hours))
+        avg = int(round(profit / len(scored))) if scored else None
+        rate = None
+        decided = wins + losses + draws
+        if decided:
+            rate = round(100.0 * wins / decided, 1)
+        summaries.append(
+            {
+                "store": store,
+                "display_store": play_store_display_name(store),
+                "sessions": len(items),
+                "wins": wins,
+                "losses": losses,
+                "draws": draws,
+                "win_rate": rate,
+                "hours": round(hours, 2) if hours is not None else None,
+                "invest": invest,
+                "cashout": cashout,
+                "avg": avg,
+                "max_invest": max_invest,
+                "max_cashout": max_cashout,
+                "wage": wage,
+                "profit": profit,
+            }
+        )
+    summaries.sort(key=lambda s: (-int(s["profit"]), str(s["display_store"])))
+    return summaries
+
+
+def _fmt_hours(value: float | None) -> str:
+    if value is None:
+        return "—"
+    text = f"{value:.2f}".rstrip("0").rstrip(".")
+    return f"{text}h"
+
+
+def _fmt_plain_yen(value: int | None) -> str:
+    if value is None:
+        return "—"
+    return f"{value:,}円"
+
+
+def play_store_pnl_cards_html(summaries: list[dict[str, object]] | None = None) -> str:
+    summaries = summaries if summaries is not None else play_store_session_summaries()
+    if not summaries:
+        return ""
+    cards: list[str] = []
+    for row in summaries:
+        profit = int(row["profit"])
+        cls = "win" if profit > 0 else "lose" if profit < 0 else ""
+        rate = row.get("win_rate")
+        rate_text = f"{rate}%" if isinstance(rate, (int, float)) else "—"
+        hours = row.get("hours")
+        wage = row.get("wage")
+        # 時間が無い店は家計簿アプリ同様に時間・時給を出さない
+        time_block = ""
+        if isinstance(hours, (int, float)):
+            wage_text = f"{int(wage):+,}/h" if isinstance(wage, int) else "—"
+            time_block = (
+                f'<div class="store-pnl-metric"><span>時間</span><b>{escape(_fmt_hours(float(hours)))}</b></div>'
+                f'<div class="store-pnl-metric"><span>時給</span><b class="play-profit">{escape(wage_text)}</b></div>'
+            )
+        cards.append(
+            f'<article class="store-pnl-card {cls}" data-store="{escape(str(row["store"]))}">'
+            f'<header><h3>{escape(str(row["display_store"]))}</h3>'
+            f'<p class="play-profit store-pnl-total">{escape(fmt_signed_yen(profit))}</p></header>'
+            f'<div class="store-pnl-grid">'
+            f'<div class="store-pnl-metric"><span>回数</span><b>{int(row["sessions"])}</b></div>'
+            f'<div class="store-pnl-metric"><span>勝数</span><b>{int(row["wins"])}</b></div>'
+            f'<div class="store-pnl-metric"><span>負数</span><b>{int(row["losses"])}</b></div>'
+            f'<div class="store-pnl-metric"><span>引分</span><b>{int(row["draws"])}</b></div>'
+            f'<div class="store-pnl-metric"><span>勝率</span><b>{escape(rate_text)}</b></div>'
+            f"{time_block}"
+            f'<div class="store-pnl-metric"><span>投資合計</span><b>{escape(_fmt_plain_yen(int(row["invest"])))}</b></div>'
+            f'<div class="store-pnl-metric"><span>回収合計</span><b>{escape(_fmt_plain_yen(int(row["cashout"])))}</b></div>'
+            f'<div class="store-pnl-metric"><span>平均額</span><b class="play-profit">{escape(fmt_signed_yen(row.get("avg") if isinstance(row.get("avg"), int) else None))}</b></div>'
+            f'<div class="store-pnl-metric"><span>最高投資</span><b>{escape(_fmt_plain_yen(int(row["max_invest"])))}</b></div>'
+            f'<div class="store-pnl-metric"><span>最高回収</span><b>{escape(_fmt_plain_yen(int(row["max_cashout"])))}</b></div>'
+            f'<div class="store-pnl-metric store-pnl-metric-wide"><span>収支合計</span>'
+            f'<b class="play-profit">{escape(fmt_signed_yen(profit))}</b></div>'
+            f"</div></article>"
+        )
+    return (
+        '<p class="section-label">店舗別収支</p>'
+        '<p class="section-note">セッションは <strong>カレンダー日 × 店舗</strong>。'
+        "勝敗はその日その店の収支符号。時間・時給は記録がある店だけ表示。"
+        "店舗不明は「店舗未登録」として合算。元データは <code>プレイ履歴.md</code> の現金投資・回収（換金率で再計算しない）。</p>"
+        f'<div class="store-pnl-grid-wrap" id="store-pnl-cards">{"".join(cards)}</div>'
+    )
+
+
 def play_filter_script() -> str:
     return """
 <script>
@@ -589,6 +829,37 @@ def play_filter_script() -> str:
 """
 
 
+def build_store_pnl_page() -> Path:
+    """家計簿アプリ風の店舗別収支サマリ専用ページ。"""
+    dest = OUT / "店舗別収支" / "index.html"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    summaries = play_store_session_summaries()
+    cards = play_store_pnl_cards_html(summaries)
+    play_page = OUT / "プレイ結果" / "index.html"
+    if not cards:
+        cards = (
+            '<p class="intro">店舗別の収支はまだありません。'
+            '<code>プレイ履歴.md</code> に追記するとここに出ます。</p>'
+        )
+    body = f"""
+<h1>店舗別収支</h1>
+<p class="intro">家計簿アプリの店舗カードに合わせた集計です。セッションはカレンダー日×店舗。
+現金の投資・回収をそのまま合算し、交換率では再計算しません。明細は
+<a href="{href(dest, play_page)}">プレイ結果</a> を参照。</p>
+{cards}
+<p class="foot">表示を作り直すときは <code>python3 tools/build_html.py</code></p>
+"""
+    page = shell(
+        dest,
+        "店舗別収支",
+        crumb(dest, [("Top", OUT / "index.html", ""), ("店舗別収支", None)]),
+        body,
+        wide=True,
+    )
+    write(dest, page)
+    return dest
+
+
 def build_plays_page() -> Path:
     dest = OUT / "プレイ結果" / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -626,8 +897,10 @@ def build_plays_page() -> Path:
             "<thead><tr><th>日付</th><th>件数</th><th>投資</th><th>換金</th><th>収支</th></tr></thead>"
             f"<tbody>{''.join(day_rows)}</tbody></table></div>"
         )
+    store_cards = play_store_pnl_cards_html(play_store_session_summaries(rows))
+    # 絞り込み用の簡易店舗表は残す（件数は台明細ベース）
     store_table = play_group_table_html(
-        "店舗別収支", "play-store-table", play_group_totals(rows, "store"), "店舗"
+        "店舗別（台明細件数）", "play-store-table", play_group_totals(rows, "store"), "店舗"
     )
     machine_table = play_group_table_html(
         "機種別収支", "play-machine-table", play_group_totals(rows, "machine"), "機種"
@@ -655,11 +928,13 @@ def build_plays_page() -> Path:
     totals_block = play_totals_html(totals).replace(
         'class="stats play-totals', 'id="play-totals" class="stats play-totals', 1
     )
+    store_pnl_page = OUT / "店舗別収支" / "index.html"
     body = f"""
 <h1>プレイ結果</h1>
-<p class="intro">自分が打った台の収支一覧と累計です。店舗・機種で絞り込めます。初期表示は全店舗・全機種。元データは <code>プレイ履歴.md</code>。</p>
+<p class="intro">自分が打った台の収支一覧と累計です。店舗・機種で絞り込めます。初期表示は全店舗・全機種。元データは <code>プレイ履歴.md</code>。店舗カードだけ見る場合は <a href="{href(dest, store_pnl_page)}">店舗別収支</a>。</p>
 {filter_bar}
 {totals_block}
+{store_cards}
 {day_table}
 {store_table}
 {machine_table}
@@ -3536,6 +3811,7 @@ _TOP_SIDE_DIRS = {
     "tools",
     "店舗",
     "プレイ結果",
+    "店舗別収支",
     "攻略情報",
     "解説",
 }
@@ -3607,7 +3883,7 @@ def discover_child_pages(from_file: Path) -> list[tuple[str, Path]]:
     if rel is not None and len(rel.parts) > 1:
         src_dir = ROOT.joinpath(*rel.parts[:-1])
         # docs 配下の専用ツリー（店舗/・攻略情報/ など）は OUT 側だけ見る
-        if rel.parts[0] in {"店舗", "tools", "プレイ結果", "攻略情報", "解説", "スマスロ"}:
+        if rel.parts[0] in {"店舗", "tools", "プレイ結果", "店舗別収支", "攻略情報", "解説", "スマスロ"}:
             src_dir = None
 
     if from_file.name == "index.html":
@@ -3746,6 +4022,7 @@ def shell(from_file: Path, title: str, crumb: str, body: str, wide: bool = False
         ("店舗", OUT / "index.html", "#stores"),
         ("日付", OUT / "index.html", "#dates"),
         ("結果", OUT / "プレイ結果" / "index.html", ""),
+        ("店別", OUT / "店舗別収支" / "index.html", ""),
         ("攻略", OUT / "index.html", "#guide"),
         ("スマスロ", OUT / "index.html", "#slot"),
     ]
@@ -6611,6 +6888,7 @@ def main() -> None:
     stores = load_store_exchanges()
     build_tools_page(machines, stores)
     build_plays_page()
+    build_store_pnl_page()
 
     regions = load_store_regions()
     stations = load_store_stations()

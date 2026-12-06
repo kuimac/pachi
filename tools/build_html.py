@@ -34,6 +34,9 @@ STORES_FILE = ROOT / "店舗一覧.md"
 SLOT_DIR = ROOT / "スマスロ"
 SLOT_SKIP = {"index.md", "選び方.md", "用語一覧.md", "遊び方.md"}
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
+TZ_TOKYO = ZoneInfo("Asia/Tokyo")
+# build_html 1回分の最終更新（navbar 表示）。main() 開始時に更新する。
+PAGES_BUILT_AT = datetime.now(TZ_TOKYO).strftime("%Y-%m-%d %H:%M")
 
 PROB_COLS = {"大当り確率", "初当り確率", "チャンス中大当り確率", "確率"}
 COUNT_COLS = {
@@ -1225,7 +1228,14 @@ def date_label(iso: str) -> str:
 
 
 def today_iso() -> str:
-    return datetime.now(ZoneInfo("Asia/Tokyo")).strftime("%Y-%m-%d")
+    return datetime.now(TZ_TOKYO).strftime("%Y-%m-%d")
+
+
+def refresh_pages_built_at() -> str:
+    """Pages 再生成時刻を JST で固定（この build 内の全ページ共通）。"""
+    global PAGES_BUILT_AT
+    PAGES_BUILT_AT = datetime.now(TZ_TOKYO).strftime("%Y-%m-%d %H:%M")
+    return PAGES_BUILT_AT
 
 
 def judgment_labels(summary: str) -> list[str]:
@@ -3763,6 +3773,11 @@ def shell(from_file: Path, title: str, crumb: str, body: str, wide: bool = False
 <main>
 {main_inner}
 </main>"""
+    updated = (
+        f'<time class="updated-at" datetime="{escape(PAGES_BUILT_AT)}">'
+        f"最終更新 {escape(PAGES_BUILT_AT)}（JST）"
+        f"</time>"
+    )
     return f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -3775,6 +3790,7 @@ def shell(from_file: Path, title: str, crumb: str, body: str, wide: bool = False
 <header class="top">
   <a class="brand" href="{href(from_file, OUT / 'index.html')}">wop</a>
   <nav>{nav}</nav>
+  {updated}
 </header>
 {layout}
 {table_sort_script()}
@@ -6300,6 +6316,8 @@ def main() -> None:
     global _PLAY_CACHE, _GUIDE_META_CACHE
     _PLAY_CACHE = None
     _GUIDE_META_CACHE = None
+    built_at = refresh_pages_built_at()
+    print(f"pages built_at={built_at}（JST）")
     for path in OUT.rglob("*.html"):
         path.unlink()
 

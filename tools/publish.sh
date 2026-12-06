@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# 分析結果を docs に反映し、main へ push して GitHub Pages を更新する。
+# 分析結果を docs に反映し、現在ブランチへ push して GitHub Pages を更新する。
 # build_html.py が店舗下層の全台一覧・出玉ランキングも最新 CSV で再生成する。
 # 攻略の設置店舗は全台CSVから更新してから HTML 化する。
+# navbar の「最終更新 YYYY-MM-DD HH:MM（JST）」は build_html 実行時刻で全ページ共通更新。
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

@@ -217,6 +217,8 @@ python3 tools/analyze_store.py --store <店> --mode afternoon
 
 日付がある UI はすべて **新しいものを上**（降順）。日付フォルダ一覧・日次インデックス・大当り履歴・台の日次表など。棒グラフだけ左→右の時系列（右端＝当日）。
 
+**navbar 最終更新:** `build_html.py` / `publish.sh` で HTML を再生成したとき、全ページ共通のヘッダ右に `最終更新 YYYY-MM-DD HH:MM（JST）` を載せる（`Asia/Tokyo`・分まで）。エージェントが手書きしない。Pages に何か反映するたびに publish すれば自動更新される。
+
 ### 4.2 全台一覧・出玉ランキング Pages（店舗下層）
 
 `build_html.py` が、全台 CSV がある店だけ店舗ハブ下層へ最新ページを出す。`publish.sh` は先に `update_guide_installs.py` で攻略の **設置店舗**（取得日時付き）を更新する。

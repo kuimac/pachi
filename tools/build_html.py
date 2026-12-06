@@ -738,7 +738,7 @@ def play_filter_script() -> str:
   const dateLabel = (iso) => {
     const m = String(iso).match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);
     if (!m) return iso;
-    return `${Number(m[2])}/${Number(m[3])}`;
+    return `${m[1].slice(2)}-${m[2]}-${m[3]}`;
   };
   const cards = () => [...cardsRoot.querySelectorAll('.play-result')];
 
@@ -752,9 +752,15 @@ def play_filter_script() -> str:
     });
   };
 
-  const fillTable = (tbody, groups, labelFn) => {
+  // day: ISO日付の新しい順。store/machine: 収支の高い順
+  const fillTable = (tbody, groups, labelFn, sortMode = 'profit') => {
     if (!tbody) return;
-    const entries = Object.entries(groups).sort((a, b) => b[1].profit - a[1].profit || a[0].localeCompare(b[0], 'ja'));
+    const entries = Object.entries(groups).sort((a, b) => {
+      if (sortMode === 'date') {
+        return b[0].localeCompare(a[0]);
+      }
+      return b[1].profit - a[1].profit || a[0].localeCompare(b[0], 'ja');
+    });
     tbody.innerHTML = entries.map(([label, g]) => {
       const cls = g.profit > 0 ? 'pos' : g.profit < 0 ? 'neg' : '';
       return `<tr><td>${labelFn(label)}</td><td>${g.count}</td><td>${g.invest.toLocaleString('ja-JP')}</td><td>${g.cashout.toLocaleString('ja-JP')}</td><td class="${cls}">${yen(g.profit)}</td></tr>`;
@@ -813,9 +819,9 @@ def play_filter_script() -> str:
       <div class="stat"><span>累計換金</span><b>${cashout.toLocaleString('ja-JP')}円</b></div>
       <div class="stat"><span>件数</span><b>${count}回（収支判明 ${scored} · 勝${wins} / 負${losses}）</b></div>`;
 
-    fillTable(dayBody, dayGroups, dateLabel);
-    fillTable(storeBody, storeGroups, (v) => v);
-    fillTable(machineBody, machineGroups, (v) => v);
+    fillTable(dayBody, dayGroups, dateLabel, 'date');
+    fillTable(storeBody, storeGroups, (v) => v, 'profit');
+    fillTable(machineBody, machineGroups, (v) => v, 'profit');
     if (empty) empty.hidden = shown > 0;
   };
 
@@ -1496,10 +1502,11 @@ def load_store_exchanges() -> list[dict[str, object]]:
 
 
 def date_label(iso: str) -> str:
+    """表示用日付。年またぎ集計向けに YY-MM-DD（例: 26-12-06）。"""
     match = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", iso)
     if not match:
         return iso
-    return f"{int(match.group(2))}月{int(match.group(3))}日"
+    return f"{match.group(1)[2:]}-{match.group(2)}-{match.group(3)}"
 
 
 def today_iso() -> str:
@@ -1530,13 +1537,13 @@ def analysis_time_label(text: str, day: str) -> str:
     """カード等に出す日時。分析日時があればそれを使い、なければ日付だけ。"""
     stamped = analysis_datetime(text)
     if stamped:
-        # 「2026-11-07 01:33（Asia/Tokyo）」→「11月7日 01:33」
+        # 「2026-11-07 01:33（Asia/Tokyo）」→「26-11-07 01:33」
         match = re.match(
             r"(\d{4})-(\d{2})-(\d{2})\s+(\d{1,2}:\d{2})",
             stamped,
         )
         if match:
-            return f"{int(match.group(2))}月{int(match.group(3))}日 {match.group(4)}"
+            return f"{match.group(1)[2:]}-{match.group(2)}-{match.group(3)} {match.group(4)}"
         return stamped
     return date_label(day)
 

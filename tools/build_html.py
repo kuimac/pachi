@@ -46,6 +46,9 @@ COUNT_COLS = {
     "差玉",
     "順位",
     "順",
+    "おすすめ順",
+    "期待値順",
+    "期待出玉",
     "設置台数",
 }
 CHART_COLS = ["スタート", "大当り回数", "初当り回数", "最高出玉"]
@@ -4146,7 +4149,9 @@ def table_html(fieldnames: list[str], rows: list[dict[str, str]]) -> str:
         sort_pref = ""
         if name in PROB_COLS:
             sort_pref = ' data-sort-pref="asc"'
-        elif name in {"差玉", "最高出玉", "大当り回数", "初当り回数", "累計スタート", "順位"}:
+        elif name in {"おすすめ順", "期待値順", "順"}:
+            sort_pref = ' data-sort-pref="asc"'
+        elif name in {"差玉", "最高出玉", "大当り回数", "初当り回数", "累計スタート", "順位", "期待出玉"}:
             sort_pref = ' data-sort-pref="desc"'
         heads.append(f"<th{cls}{sort_pref}>{escape(name)}</th>")
     body = []
@@ -4501,7 +4506,10 @@ def decorate_csv_fragment(
 MACHINE_RATES_KIND = "機種別確率"
 FIRST_HIT_RANK_KIND = "初当り確率ランキング"
 JACKPOT_RANK_KIND = "大当り確率ランキング"
+AMADIG_KIND = "甘デジ台一覧"
+LIGHT_KIND = "ライト機台一覧"
 UNIT_RATE_RANK_KINDS = (FIRST_HIT_RANK_KIND, JACKPOT_RANK_KIND)
+BAND_LIST_KINDS = (AMADIG_KIND, LIGHT_KIND)
 
 
 def store_data_page_paths(store: str) -> dict[str, Path]:
@@ -4512,7 +4520,148 @@ def store_data_page_paths(store: str) -> dict[str, Path]:
         MACHINE_RATES_KIND: hub / "機種別確率.html",
         FIRST_HIT_RANK_KIND: hub / "初当り確率ランキング.html",
         JACKPOT_RANK_KIND: hub / "大当り確率ランキング.html",
+        AMADIG_KIND: hub / "甘デジ台一覧.html",
+        LIGHT_KIND: hub / "ライト機台一覧.html",
     }
+
+
+def find_band_list_csv(store: str, kind: str, day: str | None = None) -> Path | None:
+    """甘デジ台一覧_YYYY-MM-DD.csv / ライト機台一覧_*.csv を店フォルダ優先で探す。"""
+    prefix = kind  # 甘デジ台一覧 / ライト機台一覧
+    candidates: list[Path] = []
+    store_dir = ROOT / store
+    if store_dir.is_dir():
+        candidates.extend(sorted(store_dir.glob(f"{prefix}_*.csv"), reverse=True))
+    if day:
+        day_dir = ROOT / day / store
+        if day_dir.is_dir():
+            p = day_dir / f"{prefix}_{day}.csv"
+            if p.is_file():
+                return p
+    for path in candidates:
+        if path.is_file():
+            return path
+    # 日付フォルダを新しい順に
+    day_dirs = sorted(
+        [p for p in ROOT.glob("????-??-??") if p.is_dir()],
+        reverse=True,
+    )
+    for d in day_dirs:
+        folder = d / store
+        if not folder.is_dir():
+            continue
+        matches = sorted(folder.glob(f"{prefix}_*.csv"), reverse=True)
+        if matches:
+            return matches[0]
+    return None
+
+
+def build_store_band_list_page(
+    store: str,
+    kind: str,
+    *,
+    guides: dict[str, Path],
+    unit_map: dict[str, str],
+) -> Path | None:
+    """甘デジ／ライト機の全台一覧（おすすめ順・期待値順・列ソート可）。"""
+    if kind not in BAND_LIST_KINDS:
+        return None
+    source = find_band_list_csv(store, kind)
+    if source is None:
+        return None
+    dest = store_data_page_paths(store)[kind]
+    hub = OUT / "店舗" / store / "index.html"
+    day = csv_day_key(source)
+    fieldnames, rows = read_csv(source)
+    # おすすめ順が付いている行を上に（空は末尾）。初期表示用。ソートで変更可。
+    def sort_key(row: dict[str, str]) -> tuple:
+        rec = to_int(row.get("おすすめ順"))
+        unit = to_int(row.get("台番号")) or 0
+        return (0 if rec is not None else 1, rec or 0, unit)
+
+    rows = sorted(rows, key=sort_key)
+    columns = [
+        c
+        for c in (
+            "おすすめ順",
+            "期待値順",
+            "台番号",
+            "機種",
+            "タイプ",
+            "累計スタート",
+            "大当り回数",
+            "初当り回数",
+            "大当り確率",
+            "初当り確率",
+            "差玉順位",
+            "期待出玉",
+            "BD等価",
+            "BD28玉",
+            "天井",
+            "遊タイム",
+        )
+        if c in fieldnames
+    ]
+    meta = (
+        resolve_fetch_meta(store, day, ALL_UNITS_KIND)
+        if day and find_dated_csv(store, ALL_UNITS_KIND)
+        else {"fetched_at": "", "period": "", "source": ""}
+    )
+    note = (
+        f"{kind}（攻略タイプで抽出）。おすすめ順＝通常測り候補、期待値順＝攻略期待出玉。"
+        "列見出しクリックでソート。4パチ全台分析とは別一覧。"
+    )
+    data = (
+        f'<p class="section-note">{escape(note)}</p>'
+        + decorate_csv_fragment(
+            dest,
+            table_html(columns, rows),
+            guides=guides,
+            unit_map=unit_map,
+        )
+    )
+    paths = store_data_page_paths(store)
+    links = [f'<a href="{href(dest, hub)}">店舗ページ</a>']
+    for sibling_kind, label in (
+        (ALL_UNITS_KIND, "全台一覧"),
+        (AMADIG_KIND, "甘デジ台一覧"),
+        (LIGHT_KIND, "ライト機台一覧"),
+        (FIRST_HIT_RANK_KIND, "初当り確率ランキング"),
+        (JACKPOT_RANK_KIND, "大当り確率ランキング"),
+    ):
+        if sibling_kind == kind:
+            continue
+        sibling = paths.get(sibling_kind)
+        if sibling is None:
+            continue
+        if sibling_kind in BAND_LIST_KINDS:
+            if find_band_list_csv(store, sibling_kind) or sibling.exists():
+                links.append(f'<a href="{href(dest, sibling)}">{escape(label)}</a>')
+        elif sibling.exists() or find_dated_csv(store, sibling_kind if sibling_kind in (ALL_UNITS_KIND, RANK_KIND) else ALL_UNITS_KIND):
+            links.append(f'<a href="{href(dest, sibling)}">{escape(label)}</a>')
+    md_name = "甘デジ台分析.md" if kind == AMADIG_KIND else "ライト機台分析.md"
+    day_md = OUT / day / store / md_name.replace(".md", ".html") if day else None
+    if day_md and day_md.exists():
+        links.append(f'<a href="{href(dest, day_md)}">この日の分析</a>')
+    body = (
+        f'<p class="kicker">{escape(store)}'
+        f'{f" · {escape(date_label(day))}" if day else ""}</p>'
+        f"<h1>{escape(kind)}</h1>"
+        f"{fetch_meta_html(meta, row_count=len(rows))}"
+        f'<div class="related">{"".join(links)}</div>'
+        f"{data}"
+        f'<p class="foot">ソース <code>{escape(str(source.relative_to(ROOT)))}</code>。'
+        "データ取得・分析後に <code>python3 tools/analyze_amadig_light.py</code> と publish で更新。</p>"
+    )
+    trail = [
+        ("Top", OUT / "index.html", ""),
+        ("店舗", OUT / "index.html", "#stores"),
+        (store, hub, ""),
+        (kind, None),
+    ]
+    page = shell(dest, f"{kind} / {store}", crumb(dest, trail), body, wide=True)
+    write(dest, page)
+    return dest
 
 
 def scored_unit_hit_rates(
@@ -4858,12 +5007,20 @@ def build_store_data_pages(
         )
         if rank_page:
             built[rank_kind] = rank_page
+    for band_kind in BAND_LIST_KINDS:
+        band_page = build_store_band_list_page(
+            store, band_kind, guides=guides, unit_map=unit_map
+        )
+        if band_page:
+            built[band_kind] = band_page
     # 相互リンクを埋めるため2回目
     for kind in list(built):
         if kind == MACHINE_RATES_KIND:
             build_store_machine_rates_page(store, guides=guides, unit_map=unit_map)
         elif kind in UNIT_RATE_RANK_KINDS:
             build_store_unit_rate_rank_page(store, kind, guides=guides, unit_map=unit_map)
+        elif kind in BAND_LIST_KINDS:
+            build_store_band_list_page(store, kind, guides=guides, unit_map=unit_map)
         else:
             build_store_data_page(store, kind, guides=guides, unit_map=unit_map)
     return built
@@ -4880,13 +5037,15 @@ def raw_data_nav_html(
     pages = pages or {}
     links: list[str] = []
     notes: list[str] = []
-    derived_kinds = {MACHINE_RATES_KIND, *UNIT_RATE_RANK_KINDS}
+    derived_kinds = {MACHINE_RATES_KIND, *UNIT_RATE_RANK_KINDS, *BAND_LIST_KINDS}
     for kind, label in (
         (ALL_UNITS_KIND, "全台一覧"),
         (RANK_KIND, "出玉ランキング"),
         (MACHINE_RATES_KIND, "機種別確率"),
         (FIRST_HIT_RANK_KIND, "初当り確率ランキング"),
         (JACKPOT_RANK_KIND, "大当り確率ランキング"),
+        (AMADIG_KIND, "甘デジ台一覧"),
+        (LIGHT_KIND, "ライト機台一覧"),
     ):
         hub_page = pages.get(kind) or store_data_page_paths(store).get(kind)
         day_page = (
@@ -4899,7 +5058,9 @@ def raw_data_nav_html(
             target = day_page
         elif hub_page and hub_page.exists():
             target = hub_page
-        elif kind in derived_kinds and (
+        elif kind in BAND_LIST_KINDS and find_band_list_csv(store, kind):
+            target = hub_page
+        elif kind in derived_kinds and kind not in BAND_LIST_KINDS and (
             find_dated_csv(store, ALL_UNITS_KIND) or find_dated_csv(store, RANK_KIND)
         ):
             target = hub_page

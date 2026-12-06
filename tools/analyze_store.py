@@ -792,7 +792,8 @@ def _upsert_rankings_stamp(text: str, stamp: str) -> str:
 def _replace_summary_bullet(text: str, label: str, value: str) -> str:
     pattern = re.compile(rf"(^- {re.escape(label)}: ).*$", re.M)
     if pattern.search(text):
-        return pattern.sub(rf"\1{value}", text, count=1)
+        # value が数字始まりでも \1 と結合して壊さない
+        return pattern.sub(lambda m: m.group(1) + value, text, count=1)
     return text
 
 
@@ -925,6 +926,11 @@ def main() -> int:
             rates = update_hit_rates(store, day)
             if rates:
                 return rates
+            from analyze_amadig_light import analyze_bands
+
+            band = analyze_bands(store, day)
+            if band:
+                return band
         return code
     except SystemExit as e:
         print(e, file=sys.stderr)

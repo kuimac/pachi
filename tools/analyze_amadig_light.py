@@ -141,15 +141,20 @@ def recommend_order(rows: list[dict], model_meta: dict[str, dict]) -> list[dict]
     secondary.sort(key=secondary_key)
     order: list[dict] = []
     per_model: dict[str, int] = defaultdict(int)
+    seen_units: set[str] = set()
 
     def take(pool: list[dict], limit_per: int) -> None:
         for r in pool:
             if len(order) >= 12:
                 return
+            unit = str(r.get("unit") or "")
+            if unit in seen_units:
+                continue
             model = r.get("model") or "—"
             if per_model[model] >= limit_per:
                 continue
             order.append(r)
+            seen_units.add(unit)
             per_model[model] += 1
 
     take(primary, 2)

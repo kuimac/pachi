@@ -10,7 +10,7 @@
 <header class="top">
   <a class="brand" href="index.html">wop</a>
   <nav><a href="index.html">Top</a><a href="index.html#tools">ツール</a><a href="index.html#stores">店舗</a><a href="index.html#dates">日付</a><a href="%E3%83%97%E3%83%AC%E3%82%A4%E7%B5%90%E6%9E%9C/index.html">結果</a><a href="index.html#guide">攻略</a><a href="index.html#slot">スマスロ</a></nav>
-  <time class="updated-at" datetime="2026-12-06 14:42">最終更新 2026-12-06 14:42（JST）</time>
+  <time class="updated-at" datetime="2026-12-06 14:53">最終更新 2026-12-06 14:53（JST）</time>
 </header>
 
 <div class="layout">
@@ -430,8 +430,8 @@
       <span>店舗（任意）</span>
       <select id="profit-store"><option value="">店舗を選ぶ（任意）</option><option value="PIA町田" data-balls="28" data-lend="4.0" data-lend-label="100円/25玉" data-yen="3.5714">PIA町田（交換28玉・貸出100円/25玉）</option><option value="やすだ西池袋６号店" data-balls="28" data-lend="4.0" data-lend-label="100円/25玉" data-yen="3.5714">やすだ西池袋６号店（交換28玉・貸出100円/25玉）</option><option value="エスパス日拓新宿歌舞伎町店" data-balls="28" data-lend="4.0" data-lend-label="100円/25玉" data-yen="3.5714">エスパス日拓新宿歌舞伎町店（交換28玉・貸出100円/25玉）</option><option value="エスパス日拓渋谷駅前新館" data-balls="28" data-lend="4.0" data-lend-label="100円/25玉" data-yen="3.5714">エスパス日拓渋谷駅前新館（交換28玉・貸出100円/25玉）</option><option value="エスパス日拓西武新宿駅前店" data-balls="28" data-lend="4.0" data-lend-label="100円/25玉" data-yen="3.5714">エスパス日拓西武新宿駅前店（交換28玉・貸出100円/25玉）</option><option value="カレイド新宿店" data-balls="28" data-lend="4.0" data-lend-label="100円/25玉" data-yen="3.5714">カレイド新宿店（交換28玉・貸出100円/25玉）</option><option value="プレゴ池袋南口店" data-balls="25" data-lend="4.386" data-lend-label="500円/114玉" data-yen="3.91">プレゴ池袋南口店（交換25玉・貸出500円/114玉）</option><option value="マルハン新宿東宝ビル店" data-balls="28" data-lend="4.0" data-lend-label="100円/25玉" data-yen="3.5714">マルハン新宿東宝ビル店（交換28玉・貸出100円/25玉）</option><option value="マルハン池袋店" data-balls="28" data-lend="4.0" data-lend-label="100円/25玉" data-yen="3.5714">マルハン池袋店（交換28玉・貸出100円/25玉）</option><option value="中山UNO" data-balls="25" data-lend="4.0" data-lend-label="100円/25玉" data-yen="4.0">中山UNO（交換25玉・貸出100円/25玉）</option><option value="中山ZoRoN" data-balls="25" data-lend="4.3478" data-lend-label="500円/115玉" data-yen="4.0">中山ZoRoN（交換25玉・貸出500円/115玉）</option><option value="楽園池袋店" data-balls="28" data-lend="4.0" data-lend-label="100円/25玉" data-yen="3.5714">楽園池袋店（交換28玉・貸出100円/25玉）</option><option value="楽園池袋店グリーンサイド" data-balls="28" data-lend="4.0" data-lend-label="100円/25玉" data-yen="3.5714">楽園池袋店グリーンサイド（交換28玉・貸出100円/25玉）</option><option value="楽園渋谷道玄坂店" data-balls="28" data-lend="4.0" data-lend-label="100円/25玉" data-yen="3.5714">楽園渋谷道玄坂店（交換28玉・貸出100円/25玉）</option><option value="楽園渋谷駅前店" data-balls="28" data-lend="4.0" data-lend-label="100円/25玉" data-yen="3.5714">楽園渋谷駅前店（交換28玉・貸出100円/25玉）</option><option value="楽園町田店" data-balls="28" data-lend="4.0" data-lend-label="100円/25玉" data-yen="3.75">楽園町田店（交換28玉・貸出100円/25玉）</option></select>
     </label>
-    <label class="calc-field">
-      <span>この店の交換率</span>
+    <label class="calc-field" id="profit-exchange-field">
+      <span>この店の交換率 <small id="profit-exchange-hint" class="calc-hint" hidden></small></span>
       <select id="profit-exchange">
         <option value="40">40玉（2.5円）</option>
         <option value="33">33玉（約3.03円）</option>
@@ -506,7 +506,7 @@
     </table>
   </div>
   <p class="calc-caption" id="profit-caption">通常時の期待収支一覧（単位: 玉 / 下段は円）</p>
-  <p class="calc-note">店舗で交換率・貸出が入り、貸出選択時は貸出価格込み。機種名検索可。</p>
+  <p class="calc-note">店舗で交換率・貸出が自動反映。色付き列＝交換率、強調行＝実測回転率。</p>
 </section>
 <script>
 (() => {
@@ -531,6 +531,8 @@
   const caption = document.getElementById('profit-caption');
   const formulaEl = document.getElementById('profit-formula');
   const table = document.getElementById('profit-table');
+  const exchangeField = document.getElementById('profit-exchange-field');
+  const exchangeHint = document.getElementById('profit-exchange-hint');
   if (!borderEl || !rateEl || !spinsEl || !body || !exchangeEl) return;
 
   const EXCHANGES = [
@@ -665,6 +667,24 @@
     });
   };
 
+  const pulseExchangeField = () => {
+    if (!exchangeField) return;
+    exchangeField.classList.remove('is-auto-flash');
+    void exchangeField.offsetWidth;
+    exchangeField.classList.add('is-auto-flash');
+  };
+
+  const setExchangeHint = (storeName, balls) => {
+    if (!exchangeHint) return;
+    if (!storeName) {
+      exchangeHint.hidden = true;
+      exchangeHint.textContent = '';
+      return;
+    }
+    exchangeHint.hidden = false;
+    exchangeHint.textContent = `← ${storeName} で ${balls}玉`;
+  };
+
   const render = () => {
     const borderEq = num(borderEl);
     const rate = num(rateEl);
@@ -733,14 +753,21 @@
       rows.sort((a, b) => a - b);
     }
 
+    let hitRow = null;
     for (const r of rows) {
       const tr = document.createElement('tr');
       const isHit = highlight != null && Math.abs(r - highlight) < 0.05;
-      if (isHit) tr.classList.add('is-today');
+      if (isHit) {
+        tr.classList.add('is-rate-hit');
+        tr.setAttribute('aria-current', 'true');
+        hitRow = tr;
+      }
       const th = document.createElement('th');
       th.scope = 'row';
-      th.textContent = Number.isInteger(r) ? String(r) : r.toFixed(1);
-      if (isHit) th.textContent += ' ←実測';
+      const rateLabel = Number.isInteger(r) ? String(r) : r.toFixed(1);
+      th.innerHTML = isHit
+        ? `<span class="rate-hit-label">${rateLabel}</span><span class="rate-hit-badge">実測</span>`
+        : rateLabel;
       tr.appendChild(th);
       for (const ex of EXCHANGES) {
         const yen = yenOf(ex.balls);
@@ -759,6 +786,11 @@
         tr.appendChild(td);
       }
       body.appendChild(tr);
+    }
+    if (hitRow) {
+      requestAnimationFrame(() => {
+        try { hitRow.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (_) {}
+      });
     }
   };
 
@@ -824,11 +856,18 @@
     } catch (_) {}
   };
 
-  const applyStoreDefaults = () => {
-    if (!storeEl) return;
+  const applyStoreDefaults = ({ pulse = false } = {}) => {
+    if (!storeEl) return false;
     const opt = storeEl.selectedOptions[0];
-    if (!opt || !opt.value) return;
-    if (opt.dataset.balls) exchangeEl.value = opt.dataset.balls;
+    if (!opt || !opt.value) {
+      setExchangeHint('', null);
+      return false;
+    }
+    if (opt.dataset.balls) {
+      exchangeEl.value = opt.dataset.balls;
+      setExchangeHint(opt.value, opt.dataset.balls);
+      if (pulse) pulseExchangeField();
+    }
     if (lendEl && opt.dataset.lend) {
       const lend = String(opt.dataset.lend);
       const match = [...lendEl.options].find((o) => {
@@ -849,16 +888,22 @@
         lendEl.value = lend;
       }
     }
+    return true;
   };
 
   if (storeEl) {
     storeEl.addEventListener('change', () => {
-      applyStoreDefaults();
+      // 店舗を選んだら必ずその店の交換率・貸出を反映（手入力の記憶より優先）
+      applyStoreDefaults({ pulse: true });
       persist();
       render();
     });
   }
   exchangeEl.addEventListener('change', () => {
+    // 手で交換率を変えたらヒントは残しつつ flash は消す
+    if (exchangeField) exchangeField.classList.remove('is-auto-flash');
+    if (storeEl && storeEl.value) setExchangeHint(storeEl.value, exchangeEl.value);
+    else setExchangeHint('', null);
     persist();
     render();
   });
@@ -875,14 +920,15 @@
       const exists = [...storeEl.options].some((o) => o.value === saved.store);
       if (exists) storeEl.value = saved.store;
     }
-    if (storeEl && storeEl.value) applyStoreDefaults();
-    if (saved && saved.balls) exchangeEl.value = String(saved.balls);
-    if (saved && saved.lend != null && lendEl) {
+    if (storeEl && storeEl.value) {
+      // 店舗があるときは店舗の交換率を優先（古い localStorage の玉数で上書きしない）
+      applyStoreDefaults();
+    } else if (saved && saved.balls) {
+      exchangeEl.value = String(saved.balls);
+    }
+    if (saved && saved.lend != null && lendEl && !(storeEl && storeEl.value)) {
       const existsLend = [...lendEl.options].some((o) => o.value === String(saved.lend));
       if (existsLend) lendEl.value = String(saved.lend);
-      else if (saved.lend !== '') {
-        applyStoreDefaults();
-      }
     }
   } catch (_) {}
 

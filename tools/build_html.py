@@ -2662,13 +2662,14 @@ def exchange_profit_markup(
             f"{escape(name)}（交換{balls}玉・貸出{lend_label}）</option>"
         )
     note = (
-        "<p class=\"calc-note\">店舗を選ぶと交換率と貸出価格が入る（手で変えられる）。"
+        "<p class=\"calc-note\">店舗を選ぶと <strong>この店の交換率</strong> と貸出価格が自動で入る（あとから手で変えられる）。"
+        "表の色付き列＝選択中の交換率、強調行＝実測回転率。"
         "貸出価格を選んでいるときは <strong>貸出価格込み</strong> で計算する。"
         "ボーダーは <code>等価ボーダー × √(貸出単価 ÷ 交換単価)</code>。"
         "期待差玉は <code>回転数 × (1000÷貸出単価) × (1/ボーダー − 1/回転率)</code>。"
         "機種名で検索すると攻略情報の等価ボーダーが入る。</p>"
         if not compact
-        else "<p class=\"calc-note\">店舗で交換率・貸出が入り、貸出選択時は貸出価格込み。機種名検索可。</p>"
+        else "<p class=\"calc-note\">店舗で交換率・貸出が自動反映。色付き列＝交換率、強調行＝実測回転率。</p>"
     )
     spins_ui = ""
     if not compact:
@@ -2688,8 +2689,8 @@ def exchange_profit_markup(
       <span>店舗（任意）</span>
       <select id="profit-store">{"".join(store_options)}</select>
     </label>
-    <label class="calc-field">
-      <span>この店の交換率</span>
+    <label class="calc-field" id="profit-exchange-field">
+      <span>この店の交換率 <small id="profit-exchange-hint" class="calc-hint" hidden></small></span>
       <select id="profit-exchange">
         <option value="40">40玉（2.5円）</option>
         <option value="33">33玉（約3.03円）</option>
@@ -2789,6 +2790,8 @@ def exchange_profit_markup(
   const caption = document.getElementById('profit-caption');
   const formulaEl = document.getElementById('profit-formula');
   const table = document.getElementById('profit-table');
+  const exchangeField = document.getElementById('profit-exchange-field');
+  const exchangeHint = document.getElementById('profit-exchange-hint');
   if (!borderEl || !rateEl || !spinsEl || !body || !exchangeEl) return;
 
   const EXCHANGES = [
@@ -2923,6 +2926,24 @@ def exchange_profit_markup(
     }});
   }};
 
+  const pulseExchangeField = () => {{
+    if (!exchangeField) return;
+    exchangeField.classList.remove('is-auto-flash');
+    void exchangeField.offsetWidth;
+    exchangeField.classList.add('is-auto-flash');
+  }};
+
+  const setExchangeHint = (storeName, balls) => {{
+    if (!exchangeHint) return;
+    if (!storeName) {{
+      exchangeHint.hidden = true;
+      exchangeHint.textContent = '';
+      return;
+    }}
+    exchangeHint.hidden = false;
+    exchangeHint.textContent = `← ${{storeName}} で ${{balls}}玉`;
+  }};
+
   const render = () => {{
     const borderEq = num(borderEl);
     const rate = num(rateEl);
@@ -2991,14 +3012,21 @@ def exchange_profit_markup(
       rows.sort((a, b) => a - b);
     }}
 
+    let hitRow = null;
     for (const r of rows) {{
       const tr = document.createElement('tr');
       const isHit = highlight != null && Math.abs(r - highlight) < 0.05;
-      if (isHit) tr.classList.add('is-today');
+      if (isHit) {{
+        tr.classList.add('is-rate-hit');
+        tr.setAttribute('aria-current', 'true');
+        hitRow = tr;
+      }}
       const th = document.createElement('th');
       th.scope = 'row';
-      th.textContent = Number.isInteger(r) ? String(r) : r.toFixed(1);
-      if (isHit) th.textContent += ' ←実測';
+      const rateLabel = Number.isInteger(r) ? String(r) : r.toFixed(1);
+      th.innerHTML = isHit
+        ? `<span class="rate-hit-label">${{rateLabel}}</span><span class="rate-hit-badge">実測</span>`
+        : rateLabel;
       tr.appendChild(th);
       for (const ex of EXCHANGES) {{
         const yen = yenOf(ex.balls);
@@ -3017,6 +3045,11 @@ def exchange_profit_markup(
         tr.appendChild(td);
       }}
       body.appendChild(tr);
+    }}
+    if (hitRow) {{
+      requestAnimationFrame(() => {{
+        try {{ hitRow.scrollIntoView({{ block: 'nearest', behavior: 'smooth' }}); }} catch (_) {{}}
+      }});
     }}
   }};
 
@@ -3082,11 +3115,18 @@ def exchange_profit_markup(
     }} catch (_) {{}}
   }};
 
-  const applyStoreDefaults = () => {{
-    if (!storeEl) return;
+  const applyStoreDefaults = ({{ pulse = false }} = {{}}) => {{
+    if (!storeEl) return false;
     const opt = storeEl.selectedOptions[0];
-    if (!opt || !opt.value) return;
-    if (opt.dataset.balls) exchangeEl.value = opt.dataset.balls;
+    if (!opt || !opt.value) {{
+      setExchangeHint('', null);
+      return false;
+    }}
+    if (opt.dataset.balls) {{
+      exchangeEl.value = opt.dataset.balls;
+      setExchangeHint(opt.value, opt.dataset.balls);
+      if (pulse) pulseExchangeField();
+    }}
     if (lendEl && opt.dataset.lend) {{
       const lend = String(opt.dataset.lend);
       const match = [...lendEl.options].find((o) => {{
@@ -3107,16 +3147,22 @@ def exchange_profit_markup(
         lendEl.value = lend;
       }}
     }}
+    return true;
   }};
 
   if (storeEl) {{
     storeEl.addEventListener('change', () => {{
-      applyStoreDefaults();
+      // 店舗を選んだら必ずその店の交換率・貸出を反映（手入力の記憶より優先）
+      applyStoreDefaults({{ pulse: true }});
       persist();
       render();
     }});
   }}
   exchangeEl.addEventListener('change', () => {{
+    // 手で交換率を変えたらヒントは残しつつ flash は消す
+    if (exchangeField) exchangeField.classList.remove('is-auto-flash');
+    if (storeEl && storeEl.value) setExchangeHint(storeEl.value, exchangeEl.value);
+    else setExchangeHint('', null);
     persist();
     render();
   }});
@@ -3133,14 +3179,15 @@ def exchange_profit_markup(
       const exists = [...storeEl.options].some((o) => o.value === saved.store);
       if (exists) storeEl.value = saved.store;
     }}
-    if (storeEl && storeEl.value) applyStoreDefaults();
-    if (saved && saved.balls) exchangeEl.value = String(saved.balls);
-    if (saved && saved.lend != null && lendEl) {{
+    if (storeEl && storeEl.value) {{
+      // 店舗があるときは店舗の交換率を優先（古い localStorage の玉数で上書きしない）
+      applyStoreDefaults();
+    }} else if (saved && saved.balls) {{
+      exchangeEl.value = String(saved.balls);
+    }}
+    if (saved && saved.lend != null && lendEl && !(storeEl && storeEl.value)) {{
       const existsLend = [...lendEl.options].some((o) => o.value === String(saved.lend));
       if (existsLend) lendEl.value = String(saved.lend);
-      else if (saved.lend !== '') {{
-        applyStoreDefaults();
-      }}
     }}
   }} catch (_) {{}}
 

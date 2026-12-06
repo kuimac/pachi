@@ -9,10 +9,14 @@
 例:
   python3 tools/analyze_store.py --store 楽園池袋店
   python3 tools/analyze_store.py --store 楽園町田店 --mode afternoon
+  python3 tools/analyze_store.py --store 楽園町田店 --rankings-only
   # 複数店は店ごとに叩く
   for s in 楽園池袋店 楽園町田店; do
     python3 tools/analyze_store.py --store "$s" --mode afternoon
   done
+
+データ取得後の全台確率・ランキング更新は `tools/update_hit_rates.py`（AI不使用）。
+`--rankings-only` は互換用。中身は update_hit_rates に委譲する。
 """
 
 from __future__ import annotations
@@ -469,16 +473,21 @@ def analyze_one(store: str, day: str, mode: str) -> int:
             note = "回転次第" if not meta["has_ceil"] else "遊タイム残り液晶"
             if r.get("rank") is not None:
                 note += f"／差玉順位{r['rank']}"
+            fh = first_hit_den(r)
+            jp = jackpot_den(r)
             lines.append(
                 f"| {r['unit']} | {st_disp(r)} | {hits_of(r) if hits_of(r) is not None else '—'} | "
-                f"{r['max_out'] if r.get('max_out') is not None else '—'} | — | — | {note} |"
+                f"{r['max_out'] if r.get('max_out') is not None else '—'} | "
+                f"{fmt_rate(fh) if fh is not None else '—'} | "
+                f"{fmt_rate(jp) if jp is not None else '—'} | "
+                f"— | — | {note} |"
             )
         sections.append(
             f"### {model}\n\n"
             f"天井/遊タイム: {ceil_note}（天井={g.get('ceiling') or meta['ceiling']}／"
             f"遊={g.get('yutime') or meta['yutime']}／BD {bd_pair(meta)}{sit_line}）\n\n"
-            f"| 台番号 | スタート | 大当り | 最高出玉 | 推定/250玉 | 実測/250玉 | 所見 |\n"
-            f"| --- | --- | --- | --- | --- | --- | --- |\n"
+            f"| 台番号 | スタート | 大当り | 最高出玉 | 初当り確率 | 大当り確率 | 推定/250玉 | 実測/250玉 | 所見 |\n"
+            f"| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n"
             + "\n".join(lines)
         )
 
@@ -759,17 +768,170 @@ BDは等価/28玉併記。線外は本命にしない。
     return 0
 
 
+def _replace_heading_section(text: str, heading: str, body: str) -> str:
+    """`## heading` から次の `## ` 直前までを body で置換。無ければ末尾に追加。"""
+    pattern = re.compile(
+        rf"(^## {re.escape(heading)}\n)(.*?)(?=^## |\Z)",
+        re.M | re.S,
+    )
+    block = f"## {heading}\n{body.rstrip()}\n\n"
+    if pattern.search(text):
+        return pattern.sub(lambda _m: block, text, count=1)
+    return text.rstrip() + "\n\n" + block
+
+
+def _upsert_rankings_stamp(text: str, stamp: str) -> str:
+    line = f"確率ランキング更新: {stamp}（Asia/Tokyo）"
+    if re.search(r"^確率ランキング更新:", text, re.M):
+        return re.sub(r"^確率ランキング更新:.*$", line, text, count=1, flags=re.M)
+    if re.search(r"^分析日時:", text, re.M):
+        return re.sub(r"(^分析日時:.*$)", rf"\1\n{line}", text, count=1, flags=re.M)
+    return line + "\n\n" + text
+
+
+def _replace_summary_bullet(text: str, label: str, value: str) -> str:
+    pattern = re.compile(rf"(^- {re.escape(label)}: ).*$", re.M)
+    if pattern.search(text):
+        # value が数字始まりでも \1 と結合して壊さない
+        return pattern.sub(lambda m: m.group(1) + value, text, count=1)
+    return text
+
+
+def update_rankings_only(store: str, day: str) -> int:
+    """既存判断 MD の初当り／大当り確率ランキングだけを最新 CSV で差し替える。"""
+    now = now_tokyo().strftime("%Y-%m-%d %H:%M")
+    out = ROOT / day / store
+    if not out.is_dir():
+        print(f"[skip] {store}: 当日フォルダなし（先に analyze）-> {out}")
+        return 0
+    try:
+        rows, source = brief.load_units(store, day)
+    except SystemExit as e:
+        print(f"[skip] {store}: {e}")
+        return 0 if not can_collect(store) else 1
+    if not rows:
+        print(f"[skip] {store}: 台行0（{source}）")
+        return 0 if not can_collect(store) else 1
+
+    first_hit_top, first_hit_note, first_hit_full_table, first_hit_mini_table = build_rate_rank(
+        rows, first_hit_den, first_of, label="初当り"
+    )
+    jackpot_top, jackpot_note, jackpot_full_table, jackpot_mini_table = build_rate_rank(
+        rows, jackpot_den, hits_of, label="大当り"
+    )
+
+    first_full = (
+        f"\n{first_hit_note}。小さいほど初当りしやすい。結果台も含む（通常測り順とは別）。\n\n"
+        f"| 順 | 台番号 | 機種 | 初当り確率 | 累計ST | 初当り | 大当り | 差玉順位 |\n"
+        f"| --- | --- | --- | --- | --- | --- | --- | --- |\n"
+        f"{first_hit_full_table}\n"
+    )
+    jackpot_full = (
+        f"\n{jackpot_note}。小さいほど大当りしやすい（連チャン含む）。結果台も含む（通常測り順とは別）。\n\n"
+        f"| 順 | 台番号 | 機種 | 大当り確率 | 累計ST | 初当り | 大当り | 差玉順位 |\n"
+        f"| --- | --- | --- | --- | --- | --- | --- | --- |\n"
+        f"{jackpot_full_table}\n"
+    )
+    first_mini = (
+        f"\n{first_hit_note}。詳細は [台分析](台分析.md)。\n\n"
+        f"| 順 | 台番号 | 機種 | 初当り確率 | 累計ST | 初当り |\n"
+        f"| --- | --- | --- | --- | --- | --- |\n"
+        f"{first_hit_mini_table}\n"
+    )
+    jackpot_mini = (
+        f"\n{jackpot_note}。詳細は [台分析](台分析.md)。\n\n"
+        f"| 順 | 台番号 | 機種 | 大当り確率 | 累計ST | 大当り |\n"
+        f"| --- | --- | --- | --- | --- | --- |\n"
+        f"{jackpot_mini_table}\n"
+    )
+    first_mini_plain = (
+        f"\n{first_hit_note}。\n\n"
+        f"| 順 | 台番号 | 機種 | 初当り確率 | 累計ST | 初当り |\n"
+        f"| --- | --- | --- | --- | --- | --- |\n"
+        f"{first_hit_mini_table}\n"
+    )
+    jackpot_mini_plain = (
+        f"\n{jackpot_note}。\n\n"
+        f"| 順 | 台番号 | 機種 | 大当り確率 | 累計ST | 大当り |\n"
+        f"| --- | --- | --- | --- | --- | --- |\n"
+        f"{jackpot_mini_table}\n"
+    )
+
+    targets = {
+        "台分析.md": (first_full, jackpot_full),
+        "期待値が高い台.md": (first_mini, jackpot_mini),
+        "重要ポイント.md": (first_mini_plain, jackpot_mini_plain),
+    }
+    updated = 0
+    for name, (first_body, jackpot_body) in targets.items():
+        path = out / name
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8")
+        text = _upsert_rankings_stamp(text, now)
+        text = _replace_heading_section(text, "初当り確率ランキング（上位10）", first_body)
+        text = _replace_heading_section(text, "大当り確率ランキング（上位10）", jackpot_body)
+        if name == "台分析.md":
+            first_units = ", ".join(str(r["unit"]) for _, r in first_hit_top[:4]) or "算出不可"
+            jackpot_units = ", ".join(str(r["unit"]) for _, r in jackpot_top[:4]) or "算出不可"
+            text = _replace_summary_bullet(
+                text,
+                "初当り確率上位",
+                f"{first_units}（{first_hit_note}）。",
+            )
+            text = _replace_summary_bullet(
+                text,
+                "大当り確率上位",
+                f"{jackpot_units}（{jackpot_note}）。",
+            )
+        path.write_text(text, encoding="utf-8")
+        print(f"[ok] {store}: rankings -> {path}")
+        updated += 1
+
+    if updated == 0:
+        print(f"[skip] {store}: 更新対象 MD なし（先に analyze） source={source}")
+        return 0
+    print(
+        f"[done] {store} rankings-only units={len(rows)} "
+        f"first_hit_top={len(first_hit_top)} jackpot_top={len(jackpot_top)} source={source}"
+    )
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--store", required=True, help="正規店名（1店のみ。複数店はスクリプトを複数回叩く）")
     ap.add_argument("--day", default="")
     ap.add_argument("--mode", choices=["morning", "afternoon", "adhoc"], default="adhoc")
+    ap.add_argument(
+        "--rankings-only",
+        action="store_true",
+        help="初当り／大当り確率ランキング節だけを最新データで差し替え",
+    )
     args = ap.parse_args()
     day = args.day or default_day()
     mode = "morning" if args.mode == "morning" else "afternoon"
     store = require_one_store(args.store)
     try:
-        return analyze_one(store, day, mode)
+        if args.rankings_only:
+            # 全台CSV＋フルランキングMD＋上位10節更新（AI不使用）
+            from update_hit_rates import update_hit_rates
+
+            return update_hit_rates(store, day)
+        code = analyze_one(store, day, mode)
+        if code == 0:
+            # フル分析後も全台確率CSV／フルランキングMDを同期
+            from update_hit_rates import update_hit_rates
+
+            rates = update_hit_rates(store, day)
+            if rates:
+                return rates
+            from analyze_amadig_light import analyze_bands
+
+            band = analyze_bands(store, day)
+            if band:
+                return band
+        return code
     except SystemExit as e:
         print(e, file=sys.stderr)
         return 1

@@ -268,6 +268,20 @@ def main() -> int:
     if code:
         return code
 
+    # データ取得したら全台確率＋店舗ランキングをスクリプトだけで毎回更新（AI不使用）
+    rank = run(
+        [
+            sys.executable,
+            "tools/update_hit_rates.py",
+            "--store",
+            store,
+            "--day",
+            day,
+        ]
+    )
+    if rank:
+        return rank
+
     if args.publish:
         msg = f"Collect {store} {day} ({args.mode})"
         pub = run(["./tools/publish.sh", msg])

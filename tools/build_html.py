@@ -331,6 +331,51 @@ def fmt_signed_yen(value: int | None) -> str:
     return f"{sign}{value:,}円"
 
 
+def play_roi_placeholder(pnl: int, invest: int) -> str:
+    """収支率の置き場。%本体は HTML/JS が累計損益÷投資で埋める（ビルド時は計算しない）。"""
+    return (
+        f'<span data-roi data-pnl="{int(pnl)}" data-invest="{int(invest)}">—</span>'
+    )
+
+
+def play_profit_total_html(profit: int, invest: int) -> str:
+    """収支合計セル。累計投資を出し、%はフロントが累計損益から計算。"""
+    cls = "pos" if profit > 0 else "neg" if profit < 0 else ""
+    return (
+        f'<td class="{cls} play-profit-cell">'
+        f'<span class="play-profit-main">{escape(fmt_signed_yen(profit))}</span>'
+        f'<span class="play-profit-meta">投資 {invest:,}円 · {play_roi_placeholder(profit, invest)}</span>'
+        f"</td>"
+    )
+
+
+def play_roi_script() -> str:
+    """累計損益÷累計投資の%をフロントだけで埋める。"""
+    return """
+<script>
+(() => {
+  // 収支率% = 累計損益 ÷ 累計投資（フロントのみ）
+  const fmtRoiFromPnl = (pnl, invest) => {
+    const p = Number(pnl);
+    const inv = Number(invest);
+    if (!Number.isFinite(p) || !Number.isFinite(inv) || inv <= 0) return '—';
+    const pct = p * 100 / inv;
+    const sign = pct > 0 ? '+' : '';
+    return `${sign}${pct.toFixed(1)}%`;
+  };
+  const fillPlayRoi = (root) => {
+    (root || document).querySelectorAll('[data-roi][data-pnl][data-invest]').forEach((el) => {
+      el.textContent = fmtRoiFromPnl(el.dataset.pnl, el.dataset.invest);
+    });
+  };
+  fillPlayRoi();
+  window.__pachiFmtPlayRoi = fmtRoiFromPnl;
+  window.__pachiFillPlayRoi = fillPlayRoi;
+})();
+</script>
+"""
+
+
 def play_result_rows() -> list[dict[str, object]]:
     """収支または投資がある行を明細対象にする。累計収支は収支がある行だけ。"""
     return [
@@ -363,11 +408,13 @@ def play_totals(rows: list[dict[str, object]] | None = None) -> dict[str, int]:
 
 def play_totals_html(totals: dict[str, int]) -> str:
     profit = totals["profit"]
+    invest = totals["invest"]
     cls = " win" if profit > 0 else " lose" if profit < 0 else ""
     return (
-        f'<div class="stats play-totals{cls}">'
-        f'<div class="stat"><span>累計収支</span><b class="play-profit">{escape(fmt_signed_yen(profit))}</b></div>'
-        f'<div class="stat"><span>累計投資</span><b>{totals["invest"]:,}円</b></div>'
+        f'<div class="stats play-totals{cls}" data-pnl="{profit}" data-invest="{invest}">'
+        f'<div class="stat"><span>累計収支</span><b class="play-profit">{escape(fmt_signed_yen(profit))}</b>'
+        f'<small class="play-roi">投資 {invest:,}円 · {play_roi_placeholder(profit, invest)}</small></div>'
+        f'<div class="stat"><span>累計投資</span><b>{invest:,}円</b></div>'
         f'<div class="stat"><span>累計換金</span><b>{totals["cashout"]:,}円</b></div>'
         f'<div class="stat"><span>件数</span><b>{totals["count"]}回'
         f'（収支判明 {totals.get("scored", totals["wins"] + totals["losses"] + totals["even"])} · '
@@ -452,11 +499,17 @@ def play_group_totals(
 
 
 def play_group_table_html(
-    title: str, table_id: str, rows: list[tuple[str, dict[str, int]]], label_header: str
+    title: str,
+    table_id: str,
+    rows: list[tuple[str, dict[str, int]]],
+    label_header: str,
+    *,
+    with_total: bool = False,
 ) -> str:
     if not rows:
         return ""
     body_rows = []
+    sum_count = sum_invest = sum_cashout = sum_profit = 0
     for label, total in rows:
         cls = "pos" if total["profit"] > 0 else "neg" if total["profit"] < 0 else ""
         body_rows.append(
@@ -466,14 +519,32 @@ def play_group_table_html(
             f"<td>{total['invest']:,}</td>"
             f"<td>{total['cashout']:,}</td>"
             f'<td class="{cls}">{escape(fmt_signed_yen(total["profit"]))}</td>'
+            f'<td class="num {cls}">{play_roi_placeholder(total["profit"], total["invest"])}</td>'
             "</tr>"
+        )
+        sum_count += total["count"]
+        sum_invest += total["invest"]
+        sum_cashout += total["cashout"]
+        sum_profit += total["profit"]
+    foot = ""
+    if with_total:
+        foot_cls = "pos" if sum_profit > 0 else "neg" if sum_profit < 0 else ""
+        foot = (
+            "<tfoot><tr class=\"play-total-row\">"
+            "<td>合計</td>"
+            f"<td>{sum_count}</td>"
+            f"<td>{sum_invest:,}</td>"
+            f"<td>{sum_cashout:,}</td>"
+            f"{play_profit_total_html(sum_profit, sum_invest)}"
+            f'<td class="num {foot_cls}">{play_roi_placeholder(sum_profit, sum_invest)}</td>'
+            "</tr></tfoot>"
         )
     return (
         f'<p class="section-label">{escape(title)}</p>'
         f'<div class="table-wrap"><table class="data play-day-table" id="{escape(table_id)}">'
         f"<thead><tr><th>{escape(label_header)}</th><th>件数</th><th>投資</th>"
-        "<th>換金</th><th>収支</th></tr></thead>"
-        f"<tbody>{''.join(body_rows)}</tbody></table></div>"
+        "<th>換金</th><th>収支</th><th>収支率</th></tr></thead>"
+        f"<tbody>{''.join(body_rows)}</tbody>{foot}</table></div>"
     )
 
 
@@ -704,16 +775,21 @@ def play_store_pnl_cards_html(summaries: list[dict[str, object]] | None = None) 
             f'<div class="store-pnl-metric"><span>平均額</span><b class="play-profit">{escape(fmt_signed_yen(row.get("avg") if isinstance(row.get("avg"), int) else None))}</b></div>'
             f'<div class="store-pnl-metric"><span>最高投資</span><b>{escape(_fmt_plain_yen(int(row["max_invest"])))}</b></div>'
             f'<div class="store-pnl-metric"><span>最高回収</span><b>{escape(_fmt_plain_yen(int(row["max_cashout"])))}</b></div>'
-            f'<div class="store-pnl-metric store-pnl-metric-wide"><span>収支合計</span>'
-            f'<b class="play-profit">{escape(fmt_signed_yen(profit))}</b></div>'
+            f'<div class="store-pnl-metric store-pnl-metric-wide" data-pnl="{profit}" data-invest="{int(row["invest"])}">'
+            f'<span>収支合計</span>'
+            f'<b class="play-profit">{escape(fmt_signed_yen(profit))}</b>'
+            f'<small class="play-roi">投資 {int(row["invest"]):,}円 · {play_roi_placeholder(profit, int(row["invest"]))}</small>'
+            f"</div>"
             f"</div></article>"
         )
     return (
         '<p class="section-label">店舗別収支</p>'
         '<p class="section-note">セッションは <strong>カレンダー日 × 店舗</strong>。'
         "勝敗はその日その店の収支符号。時間・時給は記録がある店だけ表示。"
+        "収支合計の%は画面側で累計損益÷投資から計算。"
         "店舗不明は「店舗未登録」として合算。元データは <code>プレイ履歴.md</code> の現金投資・回収（換金率で再計算しない）。</p>"
         f'<div class="store-pnl-grid-wrap" id="store-pnl-cards">{"".join(cards)}</div>'
+        f"{play_roi_script()}"
     )
 
 
@@ -735,6 +811,20 @@ def play_filter_script() -> str:
     const sign = n > 0 ? '+' : '';
     return sign + n.toLocaleString('ja-JP') + '円';
   };
+  // 収支率% = 累計損益 ÷ 累計投資（フロントのみ。ビルド／AIでは算出しない）
+  const roiFromPnl = (pnl, invest) => {
+    if (typeof window.__pachiFmtPlayRoi === 'function') {
+      return window.__pachiFmtPlayRoi(pnl, invest);
+    }
+    const p = Number(pnl);
+    const inv = Number(invest);
+    if (!Number.isFinite(p) || !Number.isFinite(inv) || inv <= 0) return '—';
+    const pct = p * 100 / inv;
+    const sign = pct > 0 ? '+' : '';
+    return `${sign}${pct.toFixed(1)}%`;
+  };
+  const roiCell = (pnl, invest, cls) =>
+    `<td class="num ${cls}"><span data-roi data-pnl="${pnl}" data-invest="${invest}">${roiFromPnl(pnl, invest)}</span></td>`;
   const dateLabel = (iso) => {
     const m = String(iso).match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);
     if (!m) return iso;
@@ -742,29 +832,39 @@ def play_filter_script() -> str:
   };
   const cards = () => [...cardsRoot.querySelectorAll('.play-result')];
 
-  const visibleCards = () => {
-    const store = storeEl.value;
-    const machine = machineEl.value;
-    return cards().filter((card) => {
-      const okStore = store === 'all' || card.dataset.store === store;
-      const okMachine = machine === 'all' || card.dataset.machine === machine;
-      return okStore && okMachine;
-    });
-  };
-
   // day: ISO日付の新しい順。store/machine: 収支の高い順
-  const fillTable = (tbody, groups, labelFn, sortMode = 'profit') => {
+  const fillTable = (tbody, groups, labelFn, { sortMode = 'profit', withTotal = false } = {}) => {
     if (!tbody) return;
+    const table = tbody.closest('table');
     const entries = Object.entries(groups).sort((a, b) => {
       if (sortMode === 'date') {
         return b[0].localeCompare(a[0]);
       }
       return b[1].profit - a[1].profit || a[0].localeCompare(b[0], 'ja');
     });
+    let sumCount = 0, sumInvest = 0, sumCashout = 0, sumPnl = 0;
     tbody.innerHTML = entries.map(([label, g]) => {
       const cls = g.profit > 0 ? 'pos' : g.profit < 0 ? 'neg' : '';
-      return `<tr><td>${labelFn(label)}</td><td>${g.count}</td><td>${g.invest.toLocaleString('ja-JP')}</td><td>${g.cashout.toLocaleString('ja-JP')}</td><td class="${cls}">${yen(g.profit)}</td></tr>`;
+      sumCount += g.count;
+      sumInvest += g.invest;
+      sumCashout += g.cashout;
+      sumPnl += g.profit;
+      return `<tr><td>${labelFn(label)}</td><td>${g.count}</td><td>${g.invest.toLocaleString('ja-JP')}</td><td>${g.cashout.toLocaleString('ja-JP')}</td><td class="${cls}">${yen(g.profit)}</td>${roiCell(g.profit, g.invest, cls)}</tr>`;
     }).join('');
+    if (table) {
+      let foot = table.querySelector('tfoot');
+      if (withTotal) {
+        if (!foot) {
+          foot = document.createElement('tfoot');
+          table.appendChild(foot);
+        }
+        const cls = sumPnl > 0 ? 'pos' : sumPnl < 0 ? 'neg' : '';
+        const roi = roiFromPnl(sumPnl, sumInvest);
+        foot.innerHTML = `<tr class="play-total-row"><td>合計</td><td>${sumCount}</td><td>${sumInvest.toLocaleString('ja-JP')}</td><td>${sumCashout.toLocaleString('ja-JP')}</td><td class="${cls} play-profit-cell"><span class="play-profit-main">${yen(sumPnl)}</span><span class="play-profit-meta">投資 ${sumInvest.toLocaleString('ja-JP')}円 · <span data-roi data-pnl="${sumPnl}" data-invest="${sumInvest}">${roi}</span></span></td>${roiCell(sumPnl, sumInvest, cls)}</tr>`;
+      } else if (foot) {
+        foot.remove();
+      }
+    }
   };
 
   const apply = () => {
@@ -775,7 +875,7 @@ def play_filter_script() -> str:
     const dayGroups = {};
     const storeGroups = {};
     const machineGroups = {};
-    let invest = 0, cashout = 0, profit = 0, wins = 0, losses = 0, count = 0, scored = 0;
+    let invest = 0, cashout = 0, pnl = 0, wins = 0, losses = 0, count = 0, scored = 0;
 
     cards().forEach((card) => {
       const okStore = store === 'all' || card.dataset.store === store;
@@ -791,7 +891,7 @@ def play_filter_script() -> str:
       const inv = Number(card.dataset.invest || 0);
       const cas = Number(card.dataset.cashout || 0);
       if (hasProfit) {
-        profit += p;
+        pnl += p;
         scored += 1;
         if (p > 0) wins += 1;
         if (p < 0) losses += 1;
@@ -811,17 +911,22 @@ def play_filter_script() -> str:
       }
     });
 
-    const cls = profit > 0 ? 'win' : profit < 0 ? 'lose' : '';
+    // 累計損益（表示中カードの収支合計）から%をフロント計算
+    const cumulativePnl = pnl;
+    const cls = cumulativePnl > 0 ? 'win' : cumulativePnl < 0 ? 'lose' : '';
+    const roi = roiFromPnl(cumulativePnl, invest);
     totalsRoot.className = `stats play-totals ${cls}`.trim();
+    totalsRoot.dataset.pnl = String(cumulativePnl);
+    totalsRoot.dataset.invest = String(invest);
     totalsRoot.innerHTML = `
-      <div class="stat"><span>累計収支</span><b class="play-profit">${yen(profit)}</b></div>
+      <div class="stat"><span>累計収支</span><b class="play-profit">${yen(cumulativePnl)}</b><small class="play-roi">投資 ${invest.toLocaleString('ja-JP')}円 · <span data-roi data-pnl="${cumulativePnl}" data-invest="${invest}">${roi}</span></small></div>
       <div class="stat"><span>累計投資</span><b>${invest.toLocaleString('ja-JP')}円</b></div>
       <div class="stat"><span>累計換金</span><b>${cashout.toLocaleString('ja-JP')}円</b></div>
       <div class="stat"><span>件数</span><b>${count}回（収支判明 ${scored} · 勝${wins} / 負${losses}）</b></div>`;
 
-    fillTable(dayBody, dayGroups, dateLabel, 'date');
-    fillTable(storeBody, storeGroups, (v) => v, 'profit');
-    fillTable(machineBody, machineGroups, (v) => v, 'profit');
+    fillTable(dayBody, dayGroups, dateLabel, { sortMode: 'date' });
+    fillTable(storeBody, storeGroups, (v) => v, { sortMode: 'profit', withTotal: true });
+    fillTable(machineBody, machineGroups, (v) => v, { sortMode: 'profit' });
     if (empty) empty.hidden = shown > 0;
   };
 
@@ -893,6 +998,7 @@ def build_plays_page() -> Path:
             f"<td>{day_total['invest']:,}</td>"
             f"<td>{day_total['cashout']:,}</td>"
             f'<td class="{cls}">{escape(fmt_signed_yen(day_total["profit"]))}</td>'
+            f'<td class="num {cls}">{play_roi_placeholder(day_total["profit"], day_total["invest"])}</td>'
             "</tr>"
         )
     day_table = ""
@@ -900,13 +1006,17 @@ def build_plays_page() -> Path:
         day_table = (
             '<p class="section-label">日別収支</p>'
             '<div class="table-wrap"><table class="data play-day-table" id="play-day-table">'
-            "<thead><tr><th>日付</th><th>件数</th><th>投資</th><th>換金</th><th>収支</th></tr></thead>"
+            "<thead><tr><th>日付</th><th>件数</th><th>投資</th><th>換金</th><th>収支</th><th>収支率</th></tr></thead>"
             f"<tbody>{''.join(day_rows)}</tbody></table></div>"
         )
     store_cards = play_store_pnl_cards_html(play_store_session_summaries(rows))
     # 絞り込み用の簡易店舗表は残す（件数は台明細ベース）
     store_table = play_group_table_html(
-        "店舗別（台明細件数）", "play-store-table", play_group_totals(rows, "store"), "店舗"
+        "店舗別（台明細件数）",
+        "play-store-table",
+        play_group_totals(rows, "store"),
+        "店舗",
+        with_total=True,
     )
     machine_table = play_group_table_html(
         "機種別収支", "play-machine-table", play_group_totals(rows, "machine"), "機種"
@@ -924,13 +1034,13 @@ def build_plays_page() -> Path:
             '<p class="section-label">明細</p>'
             f'<div class="doc-grid" id="play-cards">{cards}</div>'
         )
-        scripts = play_filter_script()
+        scripts = play_roi_script() + play_filter_script()
     else:
         list_block = (
             '<p class="intro">収支が入ったプレイはまだありません。'
             '<code>プレイ履歴.md</code> に追記するとここに出ます。</p>'
         )
-        scripts = ""
+        scripts = play_roi_script()
     totals_block = play_totals_html(totals).replace(
         'class="stats play-totals', 'id="play-totals" class="stats play-totals', 1
     )
@@ -2695,11 +2805,11 @@ def cashout_markup(
     note = (
         '<p class="calc-note">換金額 = 弾数 × 円/発。'
         "店舗を選ぶと単価が入る（あとから手で変えられる）。"
-        "楽園町田店はユーザー指定の <strong>3.75円/発</strong>。"
+        "楽園町田は <strong>4パチ28玉・3.75円/発</strong>、中山UNOは <strong>4パチ25玉・4円/発</strong>。"
         "他店は記載が無ければ <code>100÷交換玉数</code>。"
         "投資額を入れると収支も出す。</p>"
         if not compact
-        else '<p class="calc-note">店舗で単価自動。楽園町田は3.75円/発。投資額は任意。</p>'
+        else '<p class="calc-note">店舗で単価自動（町田28玉・3.75円 / UNO25玉）。投資額は任意。</p>'
     )
     return f"""
 <section class="calc" id="cashout-calc" aria-labelledby="cashout-title">
@@ -2733,7 +2843,8 @@ def cashout_markup(
     <div class="calc-field">
       <span>クイック</span>
       <div class="calc-row">
-        <button type="button" class="calc-btn" data-cashout-store="楽園町田店">楽園町田</button>
+        <button type="button" class="calc-btn" data-cashout-store="楽園町田店">楽園町田（28玉）</button>
+        <button type="button" class="calc-btn" data-cashout-store="中山UNO">中山UNO（25玉）</button>
         <button type="button" class="calc-btn" data-set-cashout-yen="3.75">3.75円</button>
       </div>
     </div>
@@ -2944,13 +3055,14 @@ def exchange_profit_markup(
             f"{escape(name)}（交換{balls}玉・貸出{lend_label}）</option>"
         )
     note = (
-        "<p class=\"calc-note\">店舗を選ぶと交換率と貸出価格が入る（手で変えられる）。"
+        "<p class=\"calc-note\">店舗を選ぶと <strong>この店の交換率</strong> と貸出価格が自動で入る（あとから手で変えられる）。"
+        "表の色付き列＝選択中の交換率、強調行＝実測回転率。"
         "貸出価格を選んでいるときは <strong>貸出価格込み</strong> で計算する。"
         "ボーダーは <code>等価ボーダー × √(貸出単価 ÷ 交換単価)</code>。"
         "期待差玉は <code>回転数 × (1000÷貸出単価) × (1/ボーダー − 1/回転率)</code>。"
         "機種名で検索すると攻略情報の等価ボーダーが入る。</p>"
         if not compact
-        else "<p class=\"calc-note\">店舗で交換率・貸出が入り、貸出選択時は貸出価格込み。機種名検索可。</p>"
+        else "<p class=\"calc-note\">店舗で交換率・貸出が自動反映。色付き列＝交換率、強調行＝実測回転率。</p>"
     )
     spins_ui = ""
     if not compact:
@@ -2970,8 +3082,8 @@ def exchange_profit_markup(
       <span>店舗（任意）</span>
       <select id="profit-store">{"".join(store_options)}</select>
     </label>
-    <label class="calc-field">
-      <span>この店の交換率</span>
+    <label class="calc-field" id="profit-exchange-field">
+      <span>この店の交換率 <small id="profit-exchange-hint" class="calc-hint" hidden></small></span>
       <select id="profit-exchange">
         <option value="40">40玉（2.5円）</option>
         <option value="33">33玉（約3.03円）</option>
@@ -3071,6 +3183,8 @@ def exchange_profit_markup(
   const caption = document.getElementById('profit-caption');
   const formulaEl = document.getElementById('profit-formula');
   const table = document.getElementById('profit-table');
+  const exchangeField = document.getElementById('profit-exchange-field');
+  const exchangeHint = document.getElementById('profit-exchange-hint');
   if (!borderEl || !rateEl || !spinsEl || !body || !exchangeEl) return;
 
   const EXCHANGES = [
@@ -3205,6 +3319,24 @@ def exchange_profit_markup(
     }});
   }};
 
+  const pulseExchangeField = () => {{
+    if (!exchangeField) return;
+    exchangeField.classList.remove('is-auto-flash');
+    void exchangeField.offsetWidth;
+    exchangeField.classList.add('is-auto-flash');
+  }};
+
+  const setExchangeHint = (storeName, balls) => {{
+    if (!exchangeHint) return;
+    if (!storeName) {{
+      exchangeHint.hidden = true;
+      exchangeHint.textContent = '';
+      return;
+    }}
+    exchangeHint.hidden = false;
+    exchangeHint.textContent = `← ${{storeName}} で ${{balls}}玉`;
+  }};
+
   const render = () => {{
     const borderEq = num(borderEl);
     const rate = num(rateEl);
@@ -3273,14 +3405,21 @@ def exchange_profit_markup(
       rows.sort((a, b) => a - b);
     }}
 
+    let hitRow = null;
     for (const r of rows) {{
       const tr = document.createElement('tr');
       const isHit = highlight != null && Math.abs(r - highlight) < 0.05;
-      if (isHit) tr.classList.add('is-today');
+      if (isHit) {{
+        tr.classList.add('is-rate-hit');
+        tr.setAttribute('aria-current', 'true');
+        hitRow = tr;
+      }}
       const th = document.createElement('th');
       th.scope = 'row';
-      th.textContent = Number.isInteger(r) ? String(r) : r.toFixed(1);
-      if (isHit) th.textContent += ' ←実測';
+      const rateLabel = Number.isInteger(r) ? String(r) : r.toFixed(1);
+      th.innerHTML = isHit
+        ? `<span class="rate-hit-label">${{rateLabel}}</span><span class="rate-hit-badge">実測</span>`
+        : rateLabel;
       tr.appendChild(th);
       for (const ex of EXCHANGES) {{
         const yen = yenOf(ex.balls);
@@ -3299,6 +3438,11 @@ def exchange_profit_markup(
         tr.appendChild(td);
       }}
       body.appendChild(tr);
+    }}
+    if (hitRow) {{
+      requestAnimationFrame(() => {{
+        try {{ hitRow.scrollIntoView({{ block: 'nearest', behavior: 'smooth' }}); }} catch (_) {{}}
+      }});
     }}
   }};
 
@@ -3364,11 +3508,18 @@ def exchange_profit_markup(
     }} catch (_) {{}}
   }};
 
-  const applyStoreDefaults = () => {{
-    if (!storeEl) return;
+  const applyStoreDefaults = ({{ pulse = false }} = {{}}) => {{
+    if (!storeEl) return false;
     const opt = storeEl.selectedOptions[0];
-    if (!opt || !opt.value) return;
-    if (opt.dataset.balls) exchangeEl.value = opt.dataset.balls;
+    if (!opt || !opt.value) {{
+      setExchangeHint('', null);
+      return false;
+    }}
+    if (opt.dataset.balls) {{
+      exchangeEl.value = opt.dataset.balls;
+      setExchangeHint(opt.value, opt.dataset.balls);
+      if (pulse) pulseExchangeField();
+    }}
     if (lendEl && opt.dataset.lend) {{
       const lend = String(opt.dataset.lend);
       const match = [...lendEl.options].find((o) => {{
@@ -3389,16 +3540,22 @@ def exchange_profit_markup(
         lendEl.value = lend;
       }}
     }}
+    return true;
   }};
 
   if (storeEl) {{
     storeEl.addEventListener('change', () => {{
-      applyStoreDefaults();
+      // 店舗を選んだら必ずその店の交換率・貸出を反映（手入力の記憶より優先）
+      applyStoreDefaults({{ pulse: true }});
       persist();
       render();
     }});
   }}
   exchangeEl.addEventListener('change', () => {{
+    // 手で交換率を変えたらヒントは残しつつ flash は消す
+    if (exchangeField) exchangeField.classList.remove('is-auto-flash');
+    if (storeEl && storeEl.value) setExchangeHint(storeEl.value, exchangeEl.value);
+    else setExchangeHint('', null);
     persist();
     render();
   }});
@@ -3415,14 +3572,15 @@ def exchange_profit_markup(
       const exists = [...storeEl.options].some((o) => o.value === saved.store);
       if (exists) storeEl.value = saved.store;
     }}
-    if (storeEl && storeEl.value) applyStoreDefaults();
-    if (saved && saved.balls) exchangeEl.value = String(saved.balls);
-    if (saved && saved.lend != null && lendEl) {{
+    if (storeEl && storeEl.value) {{
+      // 店舗があるときは店舗の交換率を優先（古い localStorage の玉数で上書きしない）
+      applyStoreDefaults();
+    }} else if (saved && saved.balls) {{
+      exchangeEl.value = String(saved.balls);
+    }}
+    if (saved && saved.lend != null && lendEl && !(storeEl && storeEl.value)) {{
       const existsLend = [...lendEl.options].some((o) => o.value === String(saved.lend));
       if (existsLend) lendEl.value = String(saved.lend);
-      else if (saved.lend !== '') {{
-        applyStoreDefaults();
-      }}
     }}
   }} catch (_) {{}}
 
@@ -3537,7 +3695,8 @@ def slot_tools_markup(compact: bool = False, more_href: str = "") -> str:
     <div class="calc-field">
       <span>クイック</span>
       <div class="calc-row">
-        <button type="button" class="calc-btn" data-slot-ex="5">等価 5.0</button>
+        <button type="button" class="calc-btn" data-slot-ex="5">5.0（UNO）</button>
+        <button type="button" class="calc-btn" data-slot-ex="5.2">5.2（町田）</button>
         <button type="button" class="calc-btn" data-slot-ex="5.5">5.5枚</button>
         <button type="button" class="calc-btn" data-slot-ex="5.6">5.6枚</button>
         <button type="button" class="calc-btn" data-slot-ex="6">6.0枚</button>
@@ -6453,6 +6612,7 @@ def build_index(
                 "</div>"
                 f"{play_totals_html(totals)}"
                 f'<div class="doc-grid card-collapse" id="play-cards" data-collapse-limit="3">{"".join(play_html)}</div>'
+                f"{play_roi_script()}"
                 f"{more}"
             )
         else:

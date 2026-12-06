@@ -438,9 +438,38 @@ a.unit-link:hover { text-decoration: underline; }
 .play-totals.win .play-profit { color: #1b6b43; }
 .play-result.lose .play-profit,
 .play-totals.lose .play-profit { color: #a3262c; }
+.play-totals .play-roi,
+.play-profit-cell .play-profit-meta,
+.store-pnl-metric-wide .play-roi {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+.play-totals.win .play-roi,
+.play-profit-cell.pos .play-profit-meta,
+.store-pnl-card.win .store-pnl-metric-wide .play-roi { color: color-mix(in srgb, var(--good) 72%, var(--muted)); }
+.play-totals.lose .play-roi,
+.play-profit-cell.neg .play-profit-meta,
+.store-pnl-card.lose .store-pnl-metric-wide .play-roi { color: color-mix(in srgb, var(--bad) 72%, var(--muted)); }
+.play-profit-cell .play-profit-main {
+  display: block;
+  font-weight: 700;
+}
 .play-day-table td:nth-child(n+2) {
   font-variant-numeric: tabular-nums;
   text-align: right;
+}
+.play-day-table tfoot td {
+  border-top: 2px solid var(--line);
+  background: #f7f1e7;
+  font-weight: 700;
+}
+.play-day-table tr.play-total-row td:first-child {
+  text-align: left;
 }
 
 .store-pnl-grid-wrap {
@@ -799,6 +828,51 @@ summary::-webkit-details-marker { color: var(--accent); }
 .profit-table td.is-focus {
   background: #fff3cc;
   box-shadow: inset 0 0 0 1px #e2c56a;
+}
+.calc-hint {
+  margin-left: 0.35em;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.85em;
+}
+#profit-exchange-field.is-auto-flash select {
+  animation: profit-exchange-flash 0.9s ease;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+@keyframes profit-exchange-flash {
+  0% { background: #ffe8d6; }
+  100% { background: #fff; }
+}
+.profit-table tr.is-rate-hit > th,
+.profit-table tr.is-rate-hit > td {
+  background: color-mix(in srgb, var(--accent) 14%, #fff8e8);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.profit-table tr.is-rate-hit > th {
+  position: relative;
+  font-weight: 800;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.profit-table tr.is-rate-hit > td.is-focus {
+  background: color-mix(in srgb, var(--accent) 18%, #fff3cc);
+  box-shadow: inset 3px 0 0 var(--accent), inset 0 0 0 1px #e2c56a;
+}
+.profit-table .rate-hit-label {
+  margin-right: 0.35em;
+}
+.profit-table .rate-hit-badge {
+  display: inline-block;
+  padding: 0.12em 0.45em;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fffdf8;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+  line-height: 1.2;
 }
 .calc-machine {
   margin: 0 0 12px;

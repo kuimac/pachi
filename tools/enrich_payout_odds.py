@@ -23,7 +23,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 GUIDE_DIR = ROOT / "攻略情報"
 OUT_CSV = ROOT / ".cache" / "payout_odds_summary.csv"
-SECTION = "## 出玉確率／期待出玉"
+SECTION = "## 出玉確率"
+SECTION_EXPECT = "## 期待出玉"
+SECTION_LEGACY = "## 出玉確率／期待出玉"
 SKIP_NAMES = {
     "パチンコ用語一覧.md",
     "オカルトパチンコ動作一覧.md",
@@ -235,7 +237,8 @@ def calc_reach(p_rush: float, c: float, avg: float, threshold: float) -> float:
 
 
 def build_section(o: Odds) -> str:
-    lines = [
+    """出玉確率＋期待出玉の2セクションを返す。"""
+    odds = [
         SECTION,
         "",
         "初当り1回あたりの目安（スペックからの**近似**）。連チャン数は継続率の幾何分布、総出玉は「連チャン数×RUSH中の代表出玉」で概算。取りこぼし・モード分岐・上乗せループは粗く丸めている。",
@@ -247,6 +250,7 @@ def build_section(o: Odds) -> str:
         f"| 5万発出る確率 | {pct_fmt(o.p50_pct)} |",
         "",
     ]
+    expect = [SECTION_EXPECT, ""]
     prem = []
     if o.rush_entry_pct is not None:
         prem.append(f"突入率 {pct_fmt(o.rush_entry_pct)}")
@@ -255,10 +259,10 @@ def build_section(o: Odds) -> str:
     if o.avg_payout is not None:
         prem.append(f"代表出玉 約{int(o.avg_payout)}個/当り")
     if prem:
-        lines.append("- 前提: " + " / ".join(prem))
-    lines.append(f"- 状態: {o.status}。{o.note}".rstrip("。") + "。")
-    lines.append("")
-    return "\n".join(lines)
+        expect.append("- 前提: " + " / ".join(prem))
+    expect.append(f"- 状態: {o.status}。{o.note}".rstrip("。") + "。")
+    expect.append("")
+    return "\n".join(odds) + "\n" + "\n".join(expect)
 
 
 def compute_for_text(name: str, path: Path, text: str) -> Odds:
@@ -310,8 +314,8 @@ def compute_for_text(name: str, path: Path, text: str) -> Odds:
 
 
 def strip_section(text: str) -> str:
-    """既存の出玉確率セクションを除いてから再算出する（自己参照汚染防止）。"""
-    for title in (SECTION, "## 出玉確率"):
+    """既存の出玉確率／期待出玉セクションを除いてから再算出する（自己参照汚染防止）。"""
+    for title in (SECTION_LEGACY, SECTION, SECTION_EXPECT, "## 出玉確率"):
         if title in text:
             text = re.sub(
                 rf"{re.escape(title)}\n.*?(?=\n## |\Z)",
@@ -325,24 +329,12 @@ def strip_section(text: str) -> str:
 
 def upsert_section(text: str, section: str) -> str:
     text = strip_section(text)
-    if SECTION in text:
-        return re.sub(
-            rf"{re.escape(SECTION)}\n.*?(?=\n## |\Z)",
-            section.rstrip() + "\n\n",
-            text,
-            count=1,
-            flags=re.S,
-        )
-    # place after 大当り詳細 if present, else after スペック, else after title
-    if "## 大当り詳細" in text:
-        m = re.search(r"(## 大当り詳細\n.*?)(\n## )", text, flags=re.S)
-        if m:
-            return text[: m.end(1)] + "\n" + section + "\n" + text[m.start(2) + 1 :]
-    if "## スペック" in text:
-        m = re.search(r"(## スペック\n.*?)(\n## )", text, flags=re.S)
-        if m:
-            return text[: m.end(1)] + "\n" + section + "\n" + text[m.start(2) + 1 :]
-    # after first heading block
+    # place after ゲームフロー / 大当り詳細 / スペック
+    for anchor in ("## ゲームフロー", "## 大当り詳細", "## スペック"):
+        if anchor in text:
+            m = re.search(rf"({re.escape(anchor)}\n.*?)(\n## )", text, flags=re.S)
+            if m:
+                return text[: m.end(1)] + "\n" + section.rstrip() + "\n\n" + text[m.start(2) + 1 :]
     parts = text.split("\n", 1)
     if len(parts) == 1:
         return text + "\n\n" + section

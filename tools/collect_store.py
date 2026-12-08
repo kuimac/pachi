@@ -194,6 +194,24 @@ def collect_one(
         run([sys.executable, "tools/merge_uno_sources.py", "--day", day])
 
     models_path = write_models_csv(store, day)
+    # 設置機種が攻略情報に無い場合は stub MD + 一覧.json へ追加
+    guide_added: list[str] = []
+    try:
+        from guide_catalog import ensure_store as ensure_guides_for_store  # noqa: WPS433
+
+        guide_result = ensure_guides_for_store(store, day, dry_run=False)
+        guide_added = list(guide_result.get("created") or [])
+        if guide_added:
+            print(
+                json.dumps(
+                    {"guide_catalog_added": guide_added, "store": store, "day": day},
+                    ensure_ascii=False,
+                ),
+                flush=True,
+            )
+    except Exception as exc:  # noqa: BLE001 — 収集本体は落とさない
+        print(f"[warn] guide_catalog ensure failed: {exc}", flush=True)
+
     snap = load_units_snap(store)
     units = int(snap.get("units") or 0)
     models = int(snap.get("models") or 0)
@@ -207,6 +225,8 @@ def collect_one(
         rc = 1
     if models_path:
         notes.append(f"設置機種CSV: {models_path.relative_to(ROOT)}")
+    if guide_added:
+        notes.append("攻略情報へ自動追加: " + "、".join(guide_added[:20]))
     copy_day_artifacts(
         store,
         day,

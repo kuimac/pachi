@@ -18,6 +18,8 @@ PY=python3
 if [[ -x "$ROOT/.venv/bin/python" ]]; then
   PY="$ROOT/.venv/bin/python"
 fi
+# 攻略 MD と 一覧.json を同期（手動追記・修正の反映）
+"$PY" tools/guide_catalog.py rebuild
 "$PY" tools/update_guide_installs.py
 "$PY" tools/build_html.py
 

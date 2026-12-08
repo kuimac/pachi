@@ -169,6 +169,7 @@ python3 tools/analyze_store.py --store <店> --mode afternoon
 2. `{{分析日時}}` を Asia/Tokyo の現在時刻（`YYYY-MM-DD HH:MM`）で埋める。
 3. ボーダー・天井・遊タイムは `brief.py units` の機種行を使う。攻略MDを開くのは「攻略なし」の機種だけ。
    - **盤面ガイドは機種ごと**（共通の `board-guide.png` だけにしない）。新規機種は `tools/enrich_board_guides.py` で系列別の説明＋`攻略情報/images/boards/` の図を出すか、同等の詳細を手書きする。
+   - 攻略MDの必須見出し: `大当り詳細` / `ゲームフロー` / `出玉確率` / `期待出玉` / `ボーダー` / `おすすめカスタム` / `総評`。不足時は `python3 tools/enrich_guide_sections.py`。出玉表の再計算は `enrich_payout_odds.py`。
 4. **機種名と台番号を必ずセットで書く**（表・狙い順・重要ポイント・触らない欄も同様）。
    - 台番号は数字のまま（HTML 化でリンクされる）。
    - 「鬼がかりが良い」「電音部は見送り」だけにせず、対象台番号を列挙する。機種単位の総評を書く場合も、根拠にした台番号を残す。

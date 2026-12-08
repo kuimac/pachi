@@ -1,0 +1,93 @@
+{
+  "ok": true,
+  "blocked": false,
+  "fetched_at": "2026-12-08 18:03 JST",
+  "guides_total": 173,
+  "image_files": 321,
+  "detail_files": 160,
+  "flow_files": 161,
+  "detail_linked": 160,
+  "flow_linked": 161,
+  "guides_fully_linked": 160,
+  "failed_or_partial": [
+    {
+      "guide": "P Re：ゼロから始める異世界生活season2 A10(129ver).md",
+      "detail": false,
+      "flow": false,
+      "machine_id": null
+    },
+    {
+      "guide": "PAスーパー海物語ＩＮ沖縄５ SBA.md",
+      "detail": false,
+      "flow": false,
+      "machine_id": null
+    },
+    {
+      "guide": "PAスーパー海物語ＩＮ沖縄５ YBA.md",
+      "detail": false,
+      "flow": false,
+      "machine_id": null
+    },
+    {
+      "guide": "PA大海物語アグネスプレミアRBA.md",
+      "detail": false,
+      "flow": false,
+      "machine_id": null
+    },
+    {
+      "guide": "PA大海物語５ ARBC.md",
+      "detail": false,
+      "flow": false,
+      "machine_id": null
+    },
+    {
+      "guide": "PF.機動戦士ガンダムユニコーンb.md",
+      "detail": false,
+      "flow": false,
+      "machine_id": null
+    },
+    {
+      "guide": "PF.炎炎ノ消防隊G.md",
+      "detail": false,
+      "flow": false,
+      "machine_id": null
+    },
+    {
+      "guide": "Pうる星やつら２ L2-K.md",
+      "detail": false,
+      "flow": false,
+      "machine_id": null
+    },
+    {
+      "guide": "Pニュートキオ ハカマタイプ.md",
+      "detail": false,
+      "flow": true,
+      "machine_id": "3899"
+    },
+    {
+      "guide": "PニュートキオV1.md",
+      "detail": false,
+      "flow": false,
+      "machine_id": null
+    },
+    {
+      "guide": "P真北斗無双FWQG.md",
+      "detail": false,
+      "flow": false,
+      "machine_id": null
+    },
+    {
+      "guide": "e Re：ゼロから始める異世界生活 season2 M13.md",
+      "detail": false,
+      "flow": false,
+      "machine_id": null
+    },
+    {
+      "guide": "e甲鉄城のカバネリ2 SCEA.md",
+      "detail": false,
+      "flow": false,
+      "machine_id": null
+    }
+  ],
+  "notes": "Cloudflare未ブロック。基板コード違い・DMM非掲載・hit_rate欠落は失敗としてプレースホルダのまま。"
+}

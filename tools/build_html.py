@@ -27,6 +27,8 @@ from brief import (  # noqa: E402
     short_flag,
 )
 from enrich_payout_odds import pick_avg_payout, strip_section  # noqa: E402
+from store_irekae import DEFAULT_LIMIT as IREKAE_LIMIT  # noqa: E402
+from store_irekae import latest_incoming  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs"
@@ -5653,6 +5655,89 @@ def ceiling_list_html(
     )
 
 
+def guide_path_for_model(
+    model: str,
+    guides: dict[str, Path] | None,
+) -> Path | None:
+    """機種名から攻略 HTML パスを探す。"""
+    if not guides:
+        return None
+    meta = match_guide(model, guide_meta_map())
+    guide_name = (meta or {}).get("name") or ""
+    if guide_name:
+        path = guides.get(site_name(str(guide_name)))
+        if path is not None:
+            return path
+    for key in (site_name(model), model, nfkc_model(model)):
+        path = guides.get(key)
+        if path is not None:
+            return path
+    return None
+
+
+def nfkc_model(text: str) -> str:
+    return unicodedata.normalize("NFKC", text or "").strip()
+
+
+def irekae_list_html(
+    dest: Path,
+    store: str,
+    guides: dict[str, Path] | None = None,
+    *,
+    limit: int = IREKAE_LIMIT,
+) -> str:
+    """店舗ハブ用: 新台入れ替え（入ってきた機種・攻略リンク）。無ければ空文字。"""
+    incoming = latest_incoming(store, limit=limit)
+    if not incoming:
+        return ""
+    guides = guides or {}
+    days = list(dict.fromkeys(item.day for item in incoming))
+    note_bits = [
+        "全台データの機種集合を日次比較（欠測取得は除外）",
+        f"最大{limit}件・新しい入れ替え優先",
+    ]
+    if len(days) == 1:
+        note_bits.insert(0, f"入れ替え日 {date_label(days[0])}")
+    body_rows: list[str] = []
+    for item in incoming:
+        guide_path = guide_path_for_model(item.display_model, guides)
+        if guide_path is None:
+            guide_path = guide_path_for_model(item.model, guides)
+        if guide_path is not None:
+            name_html = (
+                f'<a class="machine-link" href="{href(dest, guide_path)}">'
+                f"{escape(item.display_model)}</a>"
+            )
+            guide_html = (
+                f'<a href="{href(dest, guide_path)}">攻略情報</a>'
+            )
+        else:
+            name_html = escape(item.display_model)
+            guide_html = "—"
+        body_rows.append(
+            "<tr>"
+            f"<td>{escape(date_label(item.day))}</td>"
+            f"<td>{name_html}</td>"
+            f'<td class="num">{int(item.count)}</td>'
+            f"<td>{guide_html}</td>"
+            "</tr>"
+        )
+    table = (
+        '<div class="table-wrap"><table class="sheet">'
+        "<thead><tr>"
+        "<th>入れ替え日</th><th>入ってきた機種</th>"
+        '<th class="num">台数</th><th>攻略</th>'
+        "</tr></thead><tbody>"
+        + "".join(body_rows)
+        + "</tbody></table></div>"
+    )
+    return (
+        '<p class="section-label" id="irekae">新台入れ替え</p>'
+        f'<p class="section-note">{escape(" · ".join(note_bits))}</p>'
+        f"{table}"
+    )
+
+
 def build_raw_csv_page(
     source: Path,
     dest: Path,
@@ -6301,6 +6386,7 @@ def build_store_hub(
     )
     info = store_info_html(store, dest, OUT / "店舗一覧.html")
     raw_nav = raw_data_nav_html(dest, store, pages=data_pages)
+    irekae_nav = irekae_list_html(dest, store, guides=guides)
     ceiling_nav = ceiling_list_html(dest, store, guides=guides)
     machine_html = machine_sections_html(dest, machines, store=store) if machines else ""
     machines_block = (
@@ -6312,12 +6398,13 @@ def build_store_hub(
     search_pairs = [("today", "today-cards"), ("past", "past-cards")]
     if machine_html:
         search_pairs.append(("machines", "machine-list"))
+    irekae_block = f"{irekae_nav}\n" if irekae_nav else ""
     ceiling_block = f"{ceiling_nav}\n" if ceiling_nav else ""
     body = f"""
 <h1>{escape(store)}</h1>
 {place_html}
 {raw_nav}
-{ceiling_block}{info}
+{irekae_block}{ceiling_block}{info}
 <input class="search" id="q" type="search" placeholder="日付、判断名、台番号、機種名" autocomplete="off">
 <p id="empty" class="empty" hidden>一致するページがありません。</p>
 <p class="section-label" id="today">当日の判断（{len(today_cards)}件）</p>

@@ -121,7 +121,8 @@ python3 tools/analyze_store.py --store <店> --mode afternoon
 ./tools/mac_keepalive_fetch.sh --store <店> --analyze --publish
 ```
 
-- `collect_store.py` … Site Seven ランキング＋全台（509リトライ）＋日次複製＋生データ取得結果。中山UNO は DMM 併用。1店のみ。
+- `collect_store.py` … Site Seven ランキング＋全台（509リトライ）＋日次複製＋生データ取得結果。中山UNO は DMM 併用。1店のみ。設置機種が `攻略情報/一覧.json` に無い場合は stub の攻略 MD を自動追加し一覧へ登録する。
+- `guide_catalog.py` … 攻略の機種目録（`攻略情報/一覧.json`）を管理。`rebuild` で MD→JSON 同期、`ensure --store/--day` で未登録機種の stub 追加。詳細スペックは従来どおり MD が本体。
 - `analyze_store.py` … 全台CSVから `台分析` / `天井ある台` / `期待値` / `重要ポイント` 等を自動生成。CSV無しは `分析不可.md`。1店のみ。BDは**等価と28玉を併記**（分析玉基準は4パチ250玉交換）。天井ある台には座る基準（割り込み線・ST何回転以上）を書く。
 - `run_pachi.py` … 1店の収集＋分析＋publish。未接続店は収集スキップ＋分析不可。
 
@@ -176,7 +177,7 @@ python3 tools/analyze_store.py --store <店> --mode afternoon
 5. **機種名 → 攻略情報リンクが必須**。
    - Pages ビルドが本文中の機種名を `攻略情報/` へ自動リンクする（短縮名も可能な範囲で解決）。
    - MD に手動で機種リンクを書くときは `攻略情報/<機種名>.md` を指す。台データや店舗ページだけにしない。
-   - 攻略 MD が無い機種を出すときは、先に `攻略情報/` を追加するか、自動リンクが拾える表記（公式に近い機種名）で書く。
+   - 機種目録は `攻略情報/一覧.json`（`tools/guide_catalog.py`）。収集時に未登録機種は stub 追加される。`brief.py` が「攻略なし」と出したら stub の有無を確認し、stub ならスペック調査して MD を埋める（マーカー `<!-- guide-catalog: stub -->` を外す）。手で MD を足したら `python3 tools/guide_catalog.py rebuild`。
 6. **`## 通常画面での打つ順番` を必須**（`朝イチ狙い目` / `午後狙い目` / `期待値が高い台` / `重要ポイント`）。
    - 右残し確認・天井／遊タイム線の拾いとは **別枠**。通常画面になった台だけを座る／測る順に並べる。
    - 表は最低でも `順 | 台番号 | 機種 | やること | やめ時`。各行に台番号＋機種名。

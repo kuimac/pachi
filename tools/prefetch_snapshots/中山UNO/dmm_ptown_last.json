@@ -4,23 +4,23 @@
   "ok": true,
   "dmm_shell_ok": true,
   "pscube_ok": false,
-  "fetched_at": "2026-12-06 14:30",
-  "day": "2026-12-06",
+  "fetched_at": "2026-12-12 13:47",
+  "day": "2026-12-12",
   "jackpot_url": "https://p-town.dmm.com/shops/kanagawa/4564/jackpot",
   "pscube_url": "https://www.pscube.jp/dedamajyoho-P-townDMMpachi/c753211/",
-  "update_date_label": "12/06 （日）",
-  "installs": 160,
+  "update_date_label": "12/12 （土）",
+  "installs": 161,
   "pscube_units": 0,
   "ranking_images": [
     {
       "label": "pachi",
-      "url": "https://p-town.dmm.com/upload/shop_dedama_rankings/4564/4933.jpg?t=1796535015",
-      "path": "中山UNO/dmm_ptown/ranking_images/2026-12-06/pachi.jpg"
+      "url": "https://p-town.dmm.com/upload/shop_dedama_rankings/4564/4933.jpg?t=1797050844",
+      "path": "中山UNO/dmm_ptown/ranking_images/2026-12-12/pachi.jpg"
     },
     {
       "label": "slot",
-      "url": "https://p-town.dmm.com/upload/shop_dedama_rankings/4564/4934.jpg?t=1796535015",
-      "path": "中山UNO/dmm_ptown/ranking_images/2026-12-06/slot.jpg"
+      "url": "https://p-town.dmm.com/upload/shop_dedama_rankings/4564/4934.jpg?t=1797050844",
+      "path": "中山UNO/dmm_ptown/ranking_images/2026-12-12/slot.jpg"
     }
   ],
   "errors": [
@@ -28,8 +28,8 @@
   ],
   "egress_note": "DMM shell: Cloud OK. PSCUBE: Cloud/AWS often CF 403; use Mac residential IP.",
   "machines_page_ok": true,
-  "machines_installs": 160,
-  "installs_csv": "中山UNO/dmm_ptown/設置機種_2026-12-06.csv",
+  "machines_installs": 161,
+  "installs_csv": "中山UNO/dmm_ptown/設置機種_2026-12-12.csv",
   "pscube_http": 200,
   "pscube_server": "cloudflare"
 }

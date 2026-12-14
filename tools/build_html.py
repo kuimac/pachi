@@ -2209,15 +2209,19 @@ def _parse_pct_cell(raw: str) -> float | None:
 
 
 def _compute_ev_balls(
-    text: str, entry_pct: float | None, continue_pct: float | None
+    text: str,
+    entry_pct: float | None,
+    continue_pct: float | None,
+    avg_payout: float | None = None,
 ) -> float | None:
     """初当り1回あたり期待出玉（玉）の近似。
 
     突入率 × 代表出玉 ÷ (1−継続率)。攻略の「出玉確率／期待出玉」と同じ幾何近似。
     算出不能は None。
     """
-    clean = strip_section(text)
-    avg = pick_avg_payout(clean)
+    avg = avg_payout
+    if avg is None:
+        avg = pick_avg_payout(strip_section(text))
     if entry_pct is None or continue_pct is None or avg is None:
         return None
     c = continue_pct / 100.0
@@ -2229,18 +2233,18 @@ def _compute_ev_balls(
 
 
 def _compute_ev_per_spin(
-    ev_balls: float | None, first_hit_den: float | None
+    numerator: float | None, first_hit_den: float | None
 ) -> float | None:
-    """初当り確率を加味した1回転あたり期待出玉。
+    """初当り確率で割った1回転あたり指標。
 
-    期待値（初当り1回）÷ 初当り分母。例: 2500玉 ÷ 319 ≒ 7.84 玉/回転。
+    numerator ÷ 初当り分母。期待値または代表出玉を渡す。
     """
-    if ev_balls is None or first_hit_den is None:
+    if numerator is None or first_hit_den is None:
         return None
     den = float(first_hit_den)
     if den <= 0:
         return None
-    return float(ev_balls) / den
+    return float(numerator) / den
 
 
 def collect_guide_spec_rows() -> list[dict[str, object]]:
@@ -2297,8 +2301,10 @@ def collect_guide_spec_rows() -> list[dict[str, object]]:
         p30 = odds_pct("3万発出る確率")
         p50 = odds_pct("5万発出る確率")
         first_hit_den = rates.get("first_hit_den")
-        ev = _compute_ev_balls(text, entry, cont)
+        avg_payout = pick_avg_payout(strip_section(text))
+        ev = _compute_ev_balls(text, entry, cont, avg_payout)
         ev_spin = _compute_ev_per_spin(ev, first_hit_den)
+        avg_spin = _compute_ev_per_spin(avg_payout, first_hit_den)
 
         rows.append(
             {
@@ -2311,8 +2317,10 @@ def collect_guide_spec_rows() -> list[dict[str, object]]:
                 "continue_pct": cont,
                 "border_eq": border_num(eq),
                 "border_28": border_num(b28),
+                "avg_payout": round(avg_payout) if avg_payout is not None else None,
                 "ev_balls": round(ev) if ev is not None else None,
                 "ev_per_spin": round(ev_spin, 2) if ev_spin is not None else None,
+                "avg_per_spin": round(avg_spin, 2) if avg_spin is not None else None,
                 "p10": p10,
                 "p30": p30,
                 "p50": p50,
@@ -2568,12 +2576,15 @@ def build_specs_list_page(guide_out: dict[str, Path]) -> Path:
         co_t, co_n = fmt_num(row["continue_pct"], "%")
         eq_t, eq_n = fmt_num(row["border_eq"])
         b28_t, b28_n = fmt_num(row["border_28"])
+        def fmt_spin(v: object) -> tuple[str, str]:
+            if v is None:
+                return "—", ""
+            return f"{float(v):.2f}", f"{float(v):.2f}"
+
         ev_t, ev_n = fmt_num(row["ev_balls"])
-        evs = row.get("ev_per_spin")
-        if evs is None:
-            evs_t, evs_n = "—", ""
-        else:
-            evs_t, evs_n = f"{float(evs):.2f}", f"{float(evs):.2f}"
+        avg_t, avg_n = fmt_num(row.get("avg_payout"))
+        evs_t, evs_n = fmt_spin(row.get("ev_per_spin"))
+        avs_t, avs_n = fmt_spin(row.get("avg_per_spin"))
         p10_t, p10_n = fmt_num(row["p10"], "%")
         p30_t, p30_n = fmt_num(row["p30"], "%")
         p50_t, p50_n = fmt_num(row["p50"], "%")
@@ -2594,8 +2605,10 @@ def build_specs_list_page(guide_out: dict[str, Path]) -> Path:
             f"{cell(co_t, co_n)}"
             f"{cell(eq_t, eq_n)}"
             f"{cell(b28_t, b28_n)}"
+            f"{cell(avg_t, avg_n)}"
             f"{cell(ev_t, ev_n)}"
             f"{cell(evs_t, evs_n)}"
+            f"{cell(avs_t, avs_n)}"
             f"{cell(p10_t, p10_n)}"
             f"{cell(p30_t, p30_n)}"
             f"{cell(p50_t, p50_n)}"
@@ -2620,8 +2633,10 @@ def build_specs_list_page(guide_out: dict[str, Path]) -> Path:
                 "continue_pct",
                 "border_eq",
                 "border_28",
+                "avg_payout",
                 "ev_balls",
                 "ev_per_spin",
+                "avg_per_spin",
                 "p10",
                 "p30",
                 "p50",
@@ -2642,6 +2657,7 @@ def build_specs_list_page(guide_out: dict[str, Path]) -> Path:
   const count = document.getElementById('spec-count');
   const btn = document.getElementById('spec-sort-ev');
   const btnSpin = document.getElementById('spec-sort-ev-spin');
+  const btnAvg = document.getElementById('spec-sort-avg-spin');
   if (!input || !body) return;
   const rows = [...body.rows];
   const update = () => {
@@ -2672,6 +2688,7 @@ def build_specs_list_page(guide_out: dict[str, Path]) -> Path:
   input.addEventListener('input', update);
   if (btn) btn.addEventListener('click', () => sortDesc('spec-ev-th'));
   if (btnSpin) btnSpin.addEventListener('click', () => sortDesc('spec-ev-spin-th'));
+  if (btnAvg) btnAvg.addEventListener('click', () => sortDesc('spec-avg-spin-th'));
   update();
 })();
 </script>
@@ -2679,56 +2696,77 @@ def build_specs_list_page(guide_out: dict[str, Path]) -> Path:
 
     with_ev = sum(1 for r in rows if r.get("ev_balls") is not None)
     with_spin = sum(1 for r in rows if r.get("ev_per_spin") is not None)
+    with_avg_spin = sum(1 for r in rows if r.get("avg_per_spin") is not None)
 
-    # 初当込期待値が高い台（上位10）
-    top_spin = sorted(
-        [r for r in rows if r.get("ev_per_spin") is not None],
-        key=lambda r: (
-            -float(r["ev_per_spin"]),  # type: ignore[arg-type]
-            -(float(r["ev_balls"]) if r.get("ev_balls") is not None else 0.0),
-            str(r["name"]),
-        ),
-    )[:10]
-    top_spin_rows: list[str] = []
-    for i, row in enumerate(top_spin, start=1):
-        key = site_name(str(row["stem"]))
-        guide = guide_out.get(key)
-        name = str(row["name"])
-        if guide:
-            name_html = f'<a class="machine-link" href="{href(dest, guide)}">{escape(name)}</a>'
-        else:
-            name_html = escape(name)
-        fh = row.get("first_hit_den")
-        fh_s = f"1/{float(fh):g}" if fh is not None else "—"
-        ev_s = f"{int(row['ev_balls'])}" if row.get("ev_balls") is not None else "—"
-        spin_s = f"{float(row['ev_per_spin']):.2f}"  # type: ignore[arg-type]
-        top_spin_rows.append(
-            "<tr>"
-            f"<td>{i}</td>"
-            f"<td>{name_html}</td>"
-            f"<td data-n=\"{escape(spin_s, quote=True)}\">{escape(spin_s)}</td>"
-            f"<td>{escape(fh_s)}</td>"
-            f"<td>{escape(ev_s)}</td>"
-            f"<td>{escape(str(row.get('type') or '—'))}</td>"
-            "</tr>"
-        )
+    def top_rows_html(
+        key_field: str, *, extra_cols: list[str]
+    ) -> list[str]:
+        ranked = sorted(
+            [r for r in rows if r.get(key_field) is not None],
+            key=lambda r: (
+                -float(r[key_field]),  # type: ignore[arg-type]
+                -(float(r["ev_balls"]) if r.get("ev_balls") is not None else 0.0),
+                str(r["name"]),
+            ),
+        )[:10]
+        out: list[str] = []
+        for i, row in enumerate(ranked, start=1):
+            gkey = site_name(str(row["stem"]))
+            guide = guide_out.get(gkey)
+            name = str(row["name"])
+            if guide:
+                name_html = f'<a class="machine-link" href="{href(dest, guide)}">{escape(name)}</a>'
+            else:
+                name_html = escape(name)
+            fh = row.get("first_hit_den")
+            fh_s = f"1/{float(fh):g}" if fh is not None else "—"
+            main_s = f"{float(row[key_field]):.2f}"  # type: ignore[arg-type]
+            cells = [
+                f"<td>{i}</td>",
+                f"<td>{name_html}</td>",
+                f'<td data-n="{escape(main_s, quote=True)}">{escape(main_s)}</td>',
+                f"<td>{escape(fh_s)}</td>",
+            ]
+            for col in extra_cols:
+                val = row.get(col)
+                if val is None:
+                    cells.append("<td>—</td>")
+                elif col in {"ev_per_spin", "avg_per_spin"}:
+                    cells.append(f"<td>{float(val):.2f}</td>")
+                else:
+                    cells.append(f"<td>{escape(str(int(val) if isinstance(val, float) and val == int(val) else val))}</td>")
+            cells.append(f"<td>{escape(str(row.get('type') or '—'))}</td>")
+            out.append("<tr>" + "".join(cells) + "</tr>")
+        return out
+
+    top_spin_rows = top_rows_html(
+        "ev_per_spin", extra_cols=["avg_payout", "ev_balls"]
+    )
+    top_avg_rows = top_rows_html(
+        "avg_per_spin", extra_cols=["avg_payout", "ev_balls"]
+    )
 
     body = f"""
 <p class="kicker">攻略情報</p>
 <h1>スペック一覧</h1>
 <p class="section-note">全機種の攻略MDから抽出。列見出しクリックでソート。公開解析の概数。</p>
-<p class="section-note"><strong>期待値（既存）</strong>＝初当り1回あたりの期待出玉（玉）。<br>
+<p class="section-note"><strong>期待値（既存）</strong>＝初当り1回あたりの期待出玉（玉）。代表出玉を含む。<br>
 <code>期待値 ≒ 突入率 × 代表出玉 ÷ (1 − 継続率)</code><br>
 例: 突入 50%・代表 1500個・継続 70% → <code>0.50 × 1500 ÷ 0.30 ≒ 2500</code> 玉／初当り。現在 {with_ev}/{len(rows)} 機種。</p>
-<p class="section-note"><strong>初当込期待値</strong>＝初当り確率を加味した1回転あたり期待出玉（玉）。甘デジとミドルを同じ尺度で比べる用。<br>
-<code>初当込期待値 ≒ 期待値 ÷ 初当り分母</code>（＝ <code>期待値 × 初当り確率</code>）<br>
-例: 期待値 2500・初当り 1/319 → <code>2500 ÷ 319 ≒ 7.84</code> 玉／回転。現在 {with_spin}/{len(rows)} 機種。<br>
+<p class="section-note"><strong>新規① 初当込期待値</strong>＝期待値 ÷ 初当り分母（初当り確率＋代表出玉＋突入・継続をすべて加味した1回転あたり）。<br>
+<code>初当込 ≒ 期待値 ÷ 初当り分母</code><br>
+<code>　≒ (突入率 × 代表出玉 ÷ (1 − 継続率)) ÷ 初当り分母</code><br>
+例: 期待値 2500・初当り 1/319 → <code>2500 ÷ 319 ≒ 7.84</code> 玉／回転。現在 {with_spin}/{len(rows)} 機種。</p>
+<p class="section-note"><strong>新規② 代表込</strong>＝代表出玉 ÷ 初当り分母（代表出玉と初当り確率だけ。突入・継続は入れない素の出玉密度）。<br>
+<code>代表込 ≒ 代表出玉 ÷ 初当り分母</code><br>
+例: 代表 1500・初当り 1/319 → <code>1500 ÷ 319 ≒ 4.70</code> 玉／回転。現在 {with_avg_spin}/{len(rows)} 機種。<br>
 等価BD・ユーザー評価・差玉実績は使わない。空欄はソート末尾。</p>
 <p class="section-note"><strong>各入力</strong>: 突入率＝出玉確率表のラッシュ突入率（なければ攻略文）／継続率＝RUSH・ST継続率／代表出玉＝大当り詳細・スペックのRUSH中出玉平均／初当り＝攻略の通常初当り分母。</p>
 <div class="section-tools" style="margin:0.75rem 0 1rem; display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center">
   <input class="section-filter" id="spec-filter" type="search" placeholder="機種名・タグで絞り込み" autocomplete="off" aria-label="スペック一覧を絞り込み">
   <button type="button" class="calc-mode-btn" id="spec-sort-ev">期待値が高い順</button>
-  <button type="button" class="calc-mode-btn" id="spec-sort-ev-spin">初当込期待値が高い順</button>
+  <button type="button" class="calc-mode-btn" id="spec-sort-ev-spin">初当込が高い順</button>
+  <button type="button" class="calc-mode-btn" id="spec-sort-avg-spin">代表込が高い順</button>
   <p class="section-note" style="margin:0">表示 <span id="spec-count">{len(rows)}</span> / {len(rows)} 機種</p>
 </div>
 <div class="related">
@@ -2737,14 +2775,28 @@ def build_specs_list_page(guide_out: dict[str, Path]) -> Path:
 </div>
 <section class="block plain">
 <h2 id="ev-spin-top">初当込期待値が高い台（上位10）</h2>
-<p class="section-note">1回転あたり期待出玉が大きい機種。ミドルの一撃と甘デジの当たりやすさを同じ指標で比較。</p>
+<p class="section-note">期待値÷初当り分母。代表出玉・突入・継続・初当りをすべて加味。</p>
 <div class="table-wrap">
 <table class="sheet">
 <thead>
-<tr><th>順</th><th>機種</th><th>初当込</th><th>初当り</th><th>期待値</th><th>タイプ</th></tr>
+<tr><th>順</th><th>機種</th><th>初当込</th><th>初当り</th><th>代表出玉</th><th>期待値</th><th>タイプ</th></tr>
 </thead>
 <tbody>
-{''.join(top_spin_rows) if top_spin_rows else '<tr><td colspan="6">算出できる機種がありません</td></tr>'}
+{''.join(top_spin_rows) if top_spin_rows else '<tr><td colspan="7">算出できる機種がありません</td></tr>'}
+</tbody>
+</table>
+</div>
+</section>
+<section class="block plain">
+<h2 id="avg-spin-top">代表込が高い台（上位10）</h2>
+<p class="section-note">代表出玉÷初当り分母。一撃の大きさと当たりやすさだけを見た密度。</p>
+<div class="table-wrap">
+<table class="sheet">
+<thead>
+<tr><th>順</th><th>機種</th><th>代表込</th><th>初当り</th><th>代表出玉</th><th>期待値</th><th>タイプ</th></tr>
+</thead>
+<tbody>
+{''.join(top_avg_rows) if top_avg_rows else '<tr><td colspan="7">算出できる機種がありません</td></tr>'}
 </tbody>
 </table>
 </div>
@@ -2756,8 +2808,10 @@ def build_specs_list_page(guide_out: dict[str, Path]) -> Path:
 <th>機種</th><th>メーカー</th><th>タイプ</th><th>タグ</th>
 <th>初当り</th><th>突入率</th><th>継続率</th>
 <th>等価BD</th><th>28玉BD</th>
+<th id="spec-avg-th" data-sort-pref="desc" title="RUSH中の代表出玉（玉）">代表出玉</th>
 <th id="spec-ev-th" data-sort-pref="desc" data-default-sort="desc" title="初当り1回あたり期待出玉（玉）≒ 突入率×代表出玉÷(1−継続率)">期待値↓</th>
-<th id="spec-ev-spin-th" data-sort-pref="desc" title="1回転あたり期待出玉（玉）≒ 期待値÷初当り分母">初当込</th>
+<th id="spec-ev-spin-th" data-sort-pref="desc" title="1回転あたり≒ 期待値÷初当り分母（代表出玉・突入・継続込み）">初当込</th>
+<th id="spec-avg-spin-th" data-sort-pref="desc" title="1回転あたり≒ 代表出玉÷初当り分母">代表込</th>
 <th>1万発</th><th>3万発</th><th>5万発</th>
 <th>天井</th><th>遊タイム</th><th>LT</th>
 </tr>

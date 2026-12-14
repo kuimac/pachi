@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 分析結果を docs に反映する。
+# 分析結果を HTML/ に反映する。
 #   ./tools/publish.sh "msg"                 # build + commit + push（増分）
 #   ./tools/publish.sh "msg" --build-only    # HTML生成のみ（commit/pushしない）
 #   ./tools/publish.sh "msg" --full          # 全HTML再生成して push
@@ -50,7 +50,7 @@ fi
 "$PY" tools/build_html.py "${BUILD_ARGS[@]}"
 
 if [[ "$BUILD_ONLY" -eq 1 ]]; then
-  echo "build-only: skipped commit/push. Pages local docs/ updated."
+  echo "build-only: skipped commit/push. Pages local HTML/ updated."
   exit 0
 fi
 

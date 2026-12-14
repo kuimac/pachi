@@ -1,0 +1,57 @@
+# HTML / 公開関連の PR を自動マージ → main push で Pages HTML build が反映。
+# fork PR と draft は対象外。スタック PR は merge-async で一括マージ。
+name: Auto-merge HTML publish PRs
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - "HTML/**"
+      - "content/**"
+      - "data/**"
+      - "tools/**"
+      - ".cursor/skills/**"
+      - ".cursor/rules/**"
+      - ".github/workflows/pages-build.yml"
+      - ".github/workflows/auto-merge-html.yml"
+      - "AGENTS.md"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: auto-merge-html-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  auto-merge:
+    if: >
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait briefly for mergeability
+        run: sleep 8
+      - name: Merge PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          # スタック対応の非同期マージを優先
+          if gh api --method PUT "repos/${{ github.repository }}/pulls/${PR}/merge-async" \
+              -f merge_method=merge -f merge_action=default \
+              > /tmp/merge-async.json 2>/tmp/merge-async.err; then
+            echo "merge-async ok"
+            cat /tmp/merge-async.json
+            exit 0
+          fi
+          echo "merge-async failed; fallback" >&2
+          cat /tmp/merge-async.err || true
+          # 通常 PR: auto-merge 予約、だめなら即マージ
+          if gh pr merge "$PR" --repo "${{ github.repository }}" --auto --merge; then
+            echo "auto-merge enabled"
+            exit 0
+          fi
+          gh pr merge "$PR" --repo "${{ github.repository }}" --merge

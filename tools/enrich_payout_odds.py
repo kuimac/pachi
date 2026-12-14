@@ -21,7 +21,8 @@ from dataclasses import dataclass, asdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-GUIDE_DIR = ROOT / "攻略情報"
+from paths import guides_dir
+GUIDE_DIR = guides_dir()
 OUT_CSV = ROOT / ".cache" / "payout_odds_summary.csv"
 SECTION = "## 出玉確率"
 SECTION_EXPECT = "## 期待出玉"

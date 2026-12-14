@@ -20,6 +20,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
+from paths import store_dir as _store_dir  # noqa: E402
 TZ = ZoneInfo("Asia/Tokyo")
 STORE = "中山UNO"
 
@@ -66,9 +67,9 @@ def prefer(*vals: str) -> str:
 
 
 def merge_day(day: str) -> dict[str, object]:
-    site_path = ROOT / STORE / f"全台データ_{day}.csv"
-    pscube_path = ROOT / STORE / "dmm_ptown" / f"台データ_{day}.csv"
-    installs_path = ROOT / STORE / "dmm_ptown" / f"設置機種_{day}.csv"
+    site_path = _store_dir(STORE) / f"全台データ_{day}.csv"
+    pscube_path = _store_dir(STORE) / "dmm_ptown" / f"台データ_{day}.csv"
+    installs_path = _store_dir(STORE) / "dmm_ptown" / f"設置機種_{day}.csv"
 
     site_rows = load_csv(site_path)
     pscube_rows = load_csv(pscube_path)
@@ -141,7 +142,7 @@ def merge_day(day: str) -> dict[str, object]:
         cur["差玉"] = prefer(cur.get("差玉", ""), r.get("差玉", ""))
 
     out_rows = [by_unit[k] for k in sorted(by_unit.keys(), key=lambda x: int(x) if x.isdigit() else 0)]
-    out_dir = ROOT / STORE / "dmm_ptown"
+    out_dir = _store_dir(STORE) / "dmm_ptown"
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / f"全台データ_merged_{day}.csv"
     fields = [

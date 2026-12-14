@@ -25,7 +25,8 @@ from difflib import SequenceMatcher
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-GUIDE_DIR = ROOT / "攻略情報"
+from paths import guides_dir
+GUIDE_DIR = guides_dir()
 IMG_DIR = GUIDE_DIR / "images" / "jackpots"
 REPORT_PATH = ROOT / "tools" / "prefetch_snapshots" / "dmm_jackpot_images_last.json"
 

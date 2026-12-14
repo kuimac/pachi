@@ -22,7 +22,8 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-GUIDE_DIR = ROOT / "攻略情報"
+from paths import day_store_dir, guides_dir
+GUIDE_DIR = guides_dir()
 SNAP_DIR = ROOT / "tools" / "prefetch_snapshots"
 SECTION = "設置店舗"
 SECTION_RE = re.compile(
@@ -65,7 +66,7 @@ def normalize_fetched_at(raw: str) -> str:
 
 
 def store_fetch_at(store: str, day: str) -> str:
-    memo = ROOT / day / store / "生データ取得結果.md"
+    memo = day_store_dir(day, store) / "生データ取得結果.md"
     if memo.is_file():
         match = re.search(r"取得日時:\s*(.+)$", memo.read_text(encoding="utf-8"), re.M)
         if match:

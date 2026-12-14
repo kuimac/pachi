@@ -16,7 +16,8 @@ from fetch_site777_all_units import STORES as SITE777_UNITS_STORES  # noqa: E402
 
 
 def load_store_names() -> list[str]:
-    path = ROOT / "店舗一覧.md"
+    from paths import stores_file
+    path = stores_file()
     names: list[str] = []
     for line in path.read_text(encoding="utf-8").splitlines():
         m = re.match(r"^##\s+(.+)$", line.strip())

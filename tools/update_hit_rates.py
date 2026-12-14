@@ -164,8 +164,9 @@ def update_hit_rates(store: str, day: str) -> int:
         return 0 if not can_collect(store) else 1
 
     rate_rows = build_all_rate_rows(rows)
-    store_dir = ROOT / store
-    day_dir = ROOT / day / store
+    from paths import day_store_dir, store_dir as store_path
+    store_dir = store_path(store)
+    day_dir = day_store_dir(day, store)
     day_dir.mkdir(parents=True, exist_ok=True)
     csv_name = f"{RATE_CSV_KIND}_{day}.csv"
     write_rate_csv([store_dir / csv_name, day_dir / csv_name], rate_rows)

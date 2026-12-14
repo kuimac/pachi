@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>指示一覧</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="">
+<header class="top">
+  <a class="brand" href="../index.html">wop</a>
+  <nav><a href="../index.html">Top</a><a href="../index.html#tools">ツール</a><a href="../index.html#stores">店舗</a><a href="../index.html#dates">日付</a><a href="../%E3%83%97%E3%83%AC%E3%82%A4%E7%B5%90%E6%9E%9C/index.html">結果</a><a href="../%E5%BA%97%E8%88%97%E5%88%A5%E5%8F%8E%E6%94%AF/index.html">店別</a><a href="../index.html#guide">攻略</a><a href="../index.html#slot">スマスロ</a><a href="%E6%8C%87%E7%A4%BA%E4%B8%80%E8%A6%A7.html">指示</a></nav>
+  <time class="updated-at" datetime="2026-12-15 00:53">最終更新 2026-12-15 00:53（JST）</time>
+</header>
+
+<main>
+
+  <p class="crumb"><a href="../index.html">Top</a> / <a href="../index.html#explain">解説</a></p>
+  <h1>指示一覧</h1><nav class="toc"><a href="#s1">基本（1店）</a><a href="#s2">複数店</a><a href="#s3">時間次（1時間おき）</a><a href="#s4">比較・電ホ</a><a href="#s5">出力（AIが読むもの）</a><a href="#s6">モード対応</a></nav><div class="lede"><p>短い口頭／チャット指示と、対応するコマンド。通常は <strong>スクリプト完結（needs_ai=false）</strong>。AIは例外時だけ。</p>
+</div>
+<section class="block plain"><h2 id="s1">基本（1店）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指示例</th>
+<th>コマンド</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UNO 午後 / 町田 全体分析</td>
+<td><code>python3 tools/run_pachi.py --store 中山UNO --collect --analyze --publish</code></td>
+</tr>
+<tr>
+<td>収集だけ</td>
+<td><code>python3 tools/run_pachi.py --store &lt;店&gt; --collect</code></td>
+</tr>
+<tr>
+<td>分析だけ（既存CSV）</td>
+<td><code>python3 tools/run_pachi.py --store &lt;店&gt; --analyze</code></td>
+</tr>
+<tr>
+<td>HTMLだけ（pushしない）</td>
+<td><code>./tools/publish.sh "msg" --build-only</code></td>
+</tr>
+<tr>
+<td>全HTML再生成して公開</td>
+<td><code>./tools/publish.sh "msg" --full</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>店名は別名可（<code>brief.py store</code> が正規名へ解決）。<code>--store</code> は1店。複数店は <code>--stores</code>。</p>
+</section>
+<section class="block plain"><h2 id="s2">複数店</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指示例</th>
+<th>コマンド</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UNOと町田</td>
+<td><code>python3 tools/run_pachi.py --stores 中山UNO,楽園町田店 --collect --analyze --publish</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>店のあいだは自動で待機（既定45秒）。</p>
+</section>
+<section class="block plain"><h2 id="s3">時間次（1時間おき）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指示例</th>
+<th>コマンド</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UNO 時間次</td>
+<td><code>python3 tools/hourly_update.py --store 中山UNO --publish</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>出玉ランキングと差分だけ更新。全台の再取得はしない。狙い順CSVは再計算。判断MDの通常測り全文は触らない（確率節のみ更新）。</p>
+</section>
+<section class="block plain"><h2 id="s4">比較・電ホ</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指示例</th>
+<th>コマンド</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>両店比較 / 電ホどっち</td>
+<td><code>python3 tools/compare_stores.py --stores 中山UNO,楽園町田店 --denho</code></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="block plain"><h2 id="s5">出力（AIが読むもの）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>YYYY-MM-DD/&lt;店&gt;/1時間おすすめ_*.csv</code></td>
+<td>順・台番号・機種</td>
+</tr>
+<tr>
+<td><code>YYYY-MM-DD/&lt;店&gt;/狙い順_*.csv</code></td>
+<td>同上</td>
+</tr>
+<tr>
+<td><code>YYYY-MM-DD/&lt;店&gt;/天井全台_*.csv</code></td>
+<td>天井・遊タイム全台</td>
+</tr>
+<tr>
+<td><code>YYYY-MM-DD/&lt;店&gt;/BD付き全台_*.csv</code></td>
+<td>全台＋BD</td>
+</tr>
+<tr>
+<td><code>&lt;店&gt;/台データ履歴.csv</code></td>
+<td>取得スナップショット（新規差分のみ append）</td>
+</tr>
+<tr>
+<td><code>攻略情報/機種スペック.csv</code></td>
+<td>取得台データ全行＋攻略BD等</td>
+</tr>
+<tr>
+<td>stdout JSON</td>
+<td><code>needs_ai</code> / <code>summary_csv</code> / <code>ok</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>needs_ai=true</code>（exit 2）のときだけ AI が例外確認。MD・攻略・台CSVの通読はしない。</p>
+</section>
+<section class="block spec"><h2 id="s6">モード対応</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>言い方</th>
+<th>mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>明日の動き方 / 朝イチ / 閉店後</td>
+<td><code>morning</code></td>
+</tr>
+<tr>
+<td>午後の動き方 / 昼</td>
+<td><code>afternoon</code></td>
+</tr>
+<tr>
+<td>期待値が高い台 / 任意</td>
+<td><code>adhoc</code>（既定）</td>
+</tr>
+</tbody>
+</table></div>
+<p>例: <code>python3 tools/run_pachi.py --store 楽園町田店 --mode afternoon --collect --analyze --publish</code></p></section><p class="foot">元ファイル <code>content/解説/指示一覧.md</code></p>
+</main>
+
+<script>
+(() => {
+  const parse = (td) => {
+    if (!td) return { n: null, s: '' };
+    if (td.dataset && td.dataset.n != null && td.dataset.n !== '') {
+      const n = Number(td.dataset.n);
+      if (!Number.isNaN(n)) return { n, s: (td.innerText || td.textContent || '').trim() };
+    }
+    const raw = (td.innerText || td.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!raw || raw === '—' || raw === '-' || raw === '－') return { n: null, s: '' };
+    const oneOver = raw.match(/1\s*\/\s*(\d+(?:\.\d+)?)/);
+    if (oneOver) return { n: Number(oneOver[1]), s: raw };
+    const cleaned = raw
+      .replace(/,/g, '')
+      .replace(/[＋]/g, '+')
+      .replace(/[−－]/g, '-')
+      .replace(/^約/u, '')
+      .replace(/円(\/千円|\/朝)?$/u, '')
+      .replace(/%$/u, '')
+      .replace(/個$/u, '')
+      .replace(/回$/u, '')
+      .replace(/G$/iu, '');
+    if (/^[+-]?\d+(\.\d+)?$/.test(cleaned)) return { n: Number(cleaned), s: raw };
+    return { n: null, s: raw.toLowerCase() };
+  };
+  document.querySelectorAll('table').forEach((table) => {
+    const headRow = table.tHead && table.tHead.rows[0];
+    const body = table.tBodies[0];
+    if (!headRow || !body || body.rows.length < 2) return;
+    table.classList.add('sortable');
+    const activators = [];
+    [...headRow.cells].forEach((th, col) => {
+      if (th.colSpan > 1) return;
+      th.tabIndex = 0;
+      th.setAttribute('role', 'button');
+      th.setAttribute('aria-sort', 'none');
+      const activate = (forceAsc) => {
+        let asc;
+        if (typeof forceAsc === 'boolean') {
+          asc = forceAsc;
+        } else if (!th.dataset.sort) {
+          // 初回: data-sort-pref="desc" なら高い順から
+          asc = th.dataset.sortPref !== 'desc';
+        } else {
+          asc = th.dataset.sort !== 'asc';
+        }
+        [...headRow.cells].forEach((cell) => {
+          delete cell.dataset.sort;
+          cell.setAttribute('aria-sort', 'none');
+        });
+        th.dataset.sort = asc ? 'asc' : 'desc';
+        th.setAttribute('aria-sort', asc ? 'ascending' : 'descending');
+        const rows = [...body.rows].map((row, index) => {
+          const value = parse(row.cells[col]);
+          return { row, index, value };
+        });
+        rows.sort((a, b) => {
+          const an = a.value.n;
+          const bn = b.value.n;
+          // 数値欠落（空欄）は昇順・降順どちらでも末尾
+          if (an == null && bn == null) {
+            let cmp = a.value.s.localeCompare(b.value.s, 'ja');
+            if (cmp === 0) cmp = a.index - b.index;
+            return cmp;
+          }
+          if (an == null) return 1;
+          if (bn == null) return -1;
+          let cmp = an - bn;
+          if (cmp === 0) cmp = a.index - b.index;
+          return asc ? cmp : -cmp;
+        });
+        rows.forEach(({ row }) => body.appendChild(row));
+      };
+      th.addEventListener('click', () => activate());
+      th.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          activate();
+        }
+      });
+      activators.push({ th, activate });
+    });
+    const def = activators.find((x) => x.th.dataset.defaultSort);
+    if (def) {
+      const wantAsc = def.th.dataset.defaultSort === 'asc';
+      def.activate(wantAsc);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

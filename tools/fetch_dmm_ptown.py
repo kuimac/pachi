@@ -242,7 +242,8 @@ def write_pscube_csv(path: Path, day: str, rows: list[dict[str, str]]) -> None:
 def process_store(name: str, day: str, sleep_s: float) -> dict[str, object]:
     cfg = STORES[name]
     jackpot_url = cfg["jackpot_url"]
-    out_dir = ROOT / cfg["csv_dir"] / "dmm_ptown"
+    from paths import store_dir as _store_dir
+    out_dir = _store_dir(str(cfg["csv_dir"])) / "dmm_ptown"
     out_dir.mkdir(parents=True, exist_ok=True)
     result: dict[str, object] = {
         "store": name,

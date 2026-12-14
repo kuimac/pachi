@@ -13,7 +13,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-STORES_FILE = ROOT / "店舗一覧.md"
+import paths as _paths  # noqa: E402
+STORES_FILE = _paths.stores_file()
 SNAP_DIR = ROOT / "tools" / "brief_snapshots"
 
 STORE_FIELDS = (
@@ -142,7 +143,7 @@ def _prefer_text(old: str, new: str) -> str:
 
 def load_guides() -> dict[str, dict]:
     guides: dict[str, dict] = {}
-    for folder in (ROOT / "攻略情報",):
+    for folder in (_paths.guides_dir(),):
         if not folder.is_dir():
             continue
         for path in folder.glob("*.md"):
@@ -243,14 +244,14 @@ def find_dated_csv(store: str, kind: str, day: str | None) -> Path | None:
     """kind は 全台データ / 出玉ランキング。店フォルダを日付フォルダより優先。"""
     patterns = []
     if day:
-        patterns.append(ROOT / store / f"{kind}_{day}.csv")
-        patterns.append(ROOT / day / store / f"{kind}_{day}.csv")
+        patterns.append(_paths.store_dir(store) / f"{kind}_{day}.csv")
+        patterns.append(_paths.day_store_dir(day, store) / f"{kind}_{day}.csv")
         for path in patterns:
             if path.exists():
                 return path
         return None
     found: list[Path] = []
-    for base in (ROOT / store,):
+    for base in (_paths.store_dir(store),):
         if base.is_dir():
             found.extend(base.glob(f"{kind}_*.csv"))
     for day_dir in ROOT.glob("20??-??-??"):
@@ -275,7 +276,7 @@ def read_rows(path: Path) -> list[dict[str, str]]:
 
 
 def index_unit_dirs(store: str) -> dict[str, Path]:
-    base = ROOT / store
+    base = _paths.store_dir(store)
     found: dict[str, Path] = {}
     if not base.is_dir():
         return found

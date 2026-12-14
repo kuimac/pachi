@@ -324,7 +324,10 @@ def process_store(
     for rows in by_mdc.values():
         all_rows.extend(rows)
 
-    out_dir = ROOT / name
+    from paths import store_dir as _store_dir
+
+    out_dir = _store_dir(name)
+    out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"全台データ_{day}.csv"
     write_units_csv(path, all_rows)
 

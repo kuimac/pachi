@@ -48,4 +48,5 @@ description: >-
 
 ## 公開
 
-`publish.sh` 既定は増分 HTML。Pages: https://kuimac.github.io/pachi/
+`publish.sh` 既定は増分 HTML（出力は `HTML/`）。Pages: https://kuimac.github.io/pachi/  
+レイアウト: `HTML/`・`data/stores`・`data/days`・`content/`（`tools/paths.py`）。

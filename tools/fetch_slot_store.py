@@ -325,7 +325,8 @@ def process_store(
     rank_path = store_dir / f"スマスロランキング_{day}.csv"
     write_csv(units_path, UNIT_FIELDS, all_rows)
     write_csv(rank_path, RANK_FIELDS, rank_rows)
-    day_dir = ROOT / day / name
+    from paths import day_store_dir
+    day_dir = day_store_dir(day, name)
     day_dir.mkdir(parents=True, exist_ok=True)
     write_csv(day_dir / units_path.name, UNIT_FIELDS, all_rows)
     write_csv(day_dir / rank_path.name, RANK_FIELDS, rank_rows)

@@ -25,13 +25,14 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+from paths import day_store_dir, guides_dir, store_dir  # noqa: E402
 
 import analyze_store as az  # noqa: E402
 import brief  # noqa: E402
 from store_registry import load_store_names, require_one_store  # noqa: E402
 
 TZ = ZoneInfo("Asia/Tokyo")
-SPECS_PATH = ROOT / "攻略情報" / "機種スペック.csv"
+SPECS_PATH = guides_dir() / "機種スペック.csv"
 
 
 def now_tokyo() -> datetime:
@@ -155,7 +156,7 @@ def compute_order_and_ceiling(store: str, day: str) -> dict | None:
 
 def append_unit_history(store: str, day: str, fetched_at: str, rows: list[dict], model_meta: dict) -> Path:
     """新規 (fetched_at, 台番号) だけ append。過去スナップショットは再追加しない。"""
-    path = ROOT / store / "台データ履歴.csv"
+    path = store_dir(store) / "台データ履歴.csv"
     fields = [
         "fetched_at",
         "日付",
@@ -226,8 +227,8 @@ def write_store_derived(store: str, day: str, fetched_at: str | None = None) -> 
     model_meta = data["model_meta"]
     sit_by_model = data["sit_by_model"]
 
-    day_dir = ROOT / day / store
-    store_dir = ROOT / store
+    day_dir = day_store_dir(day, store)
+    store_dir_path = store_dir(store)
     day_dir.mkdir(parents=True, exist_ok=True)
 
     bd_rows = []
@@ -254,7 +255,7 @@ def write_store_derived(store: str, day: str, fetched_at: str | None = None) -> 
         "日付", "店", "台番号", "機種", "累計スタート", "大当り回数", "初当り回数",
         "差玉順位", "BD等価", "BD28玉", "天井", "遊タイム", "天井遊タイム有",
     ]
-    for base in (store_dir, day_dir):
+    for base in (store_dir_path, day_dir):
         _write_csv(base / f"BD付き全台_{day}.csv", bd_fields, bd_rows)
 
     ceil_rows = []
@@ -281,7 +282,7 @@ def write_store_derived(store: str, day: str, fetched_at: str | None = None) -> 
         "日付", "店", "台番号", "機種", "累計スタート", "大当り回数",
         "BD等価", "BD28玉", "天井", "遊タイム", "座る基準ST", "線メモ",
     ]
-    for base in (store_dir, day_dir):
+    for base in (store_dir_path, day_dir):
         _write_csv(base / f"天井全台_{day}.csv", ceil_fields, ceil_rows)
 
     order_rows = []
@@ -300,7 +301,7 @@ def write_store_derived(store: str, day: str, fetched_at: str | None = None) -> 
             }
         )
     order_fields = ["順", "台番号", "機種", "累計スタート", "大当り回数", "BD等価", "BD28玉", "種別"]
-    for base in (store_dir, day_dir):
+    for base in (store_dir_path, day_dir):
         _write_csv(base / f"狙い順_{day}.csv", order_fields, order_rows)
         _write_csv(base / f"1時間おすすめ_{day}.csv", order_fields, order_rows)
 
@@ -323,10 +324,10 @@ def sync_machine_specs(day: str | None = None) -> dict:
     day = day or brief.today_tokyo()
     out_rows: list[dict] = []
     for store in load_store_names():
-        src = ROOT / store / f"全台データ_{day}.csv"
+        src = store_dir(store) / f"全台データ_{day}.csv"
         if not src.is_file():
             # 最新の全台CSVを探す
-            cands = sorted((ROOT / store).glob("全台データ_*.csv"), reverse=True)
+            cands = sorted(store_dir(store).glob("全台データ_*.csv"), reverse=True)
             if not cands:
                 continue
             src = cands[0]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Markdown と CSV を docs/ 以下の閲覧用ページに変換する。GitHub Pages はこのフォルダを公開する。"""
+"""Markdown と CSV を HTML/ 以下の閲覧用ページに変換する。GitHub Pages は HTML/ を公開する。"""
 
 from __future__ import annotations
 
@@ -31,9 +31,13 @@ from store_irekae import DEFAULT_LIMIT as IREKAE_LIMIT  # noqa: E402
 from store_irekae import latest_incoming  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "docs"
-STORES_FILE = ROOT / "店舗一覧.md"
-SLOT_DIR = ROOT / "スマスロ"
+import sys as _sys
+if str(ROOT / "tools") not in _sys.path:
+    _sys.path.insert(0, str(ROOT / "tools"))
+import paths as _paths  # noqa: E402
+OUT = _paths.html_out()
+STORES_FILE = _paths.stores_file()
+SLOT_DIR = _paths.slot_dir()
 SLOT_SKIP = {"index.md", "選び方.md", "用語一覧.md", "遊び方.md"}
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 TZ_TOKYO = ZoneInfo("Asia/Tokyo")
@@ -58,7 +62,7 @@ COUNT_COLS = {
 }
 CHART_COLS = ["スタート", "大当り回数", "初当り回数", "最高出玉"]
 MEASURE_CSV = "実測回転"
-PLAY_FILE = ROOT / "プレイ履歴.md"
+PLAY_FILE = _paths.plays_file()
 SNAP_DIR = ROOT / "tools" / "prefetch_snapshots"
 ALL_UNITS_KIND = "全台データ"
 RANK_KIND = "出玉ランキング"
@@ -106,7 +110,7 @@ def _parse_money(value: str | None) -> int | None:
 
 def resolve_unit_machine(store: str, number: str) -> str:
     """店舗フォルダから台番号の機種名を探す。"""
-    root = ROOT / store
+    root = _paths.store_dir(store)
     if not root.is_dir():
         return ""
     for machine_dir in sorted(root.iterdir()):
@@ -198,7 +202,7 @@ def _parse_result_line(day: str, store: str, line: str) -> dict[str, object] | N
 
 def _plays_from_morning_results() -> list[dict[str, object]]:
     records: list[dict[str, object]] = []
-    for day_dir in sorted(ROOT.iterdir()):
+    for day_dir in _paths.iter_day_dirs(include_archive=True):
         if not day_dir.is_dir() or not DATE_RE.fullmatch(day_dir.name):
             continue
         day = day_dir.name
@@ -455,7 +459,7 @@ def play_result_card_html(dest: Path, row: dict[str, object]) -> str:
     find = f"{day} {store} {number_label} {machine_label} {note} {profit_text}"
     store_page = OUT / "店舗" / store / "index.html"
     unit_page = None
-    if machine and number not in {"", "—"} and (ROOT / store / machine / number).is_dir():
+    if machine and number not in {"", "—"} and (_paths.store_dir(store) / machine / number).is_dir():
         unit_page = OUT / store / site_name(machine) / number / "index.html"
     href_target = unit_page if unit_page else store_page
     note_html = f"<p>{escape(note)}</p>" if note else ""
@@ -1435,7 +1439,7 @@ def load_store_profile(store: str) -> dict[str, str]:
 
 def store_floor_map_dir(store: str) -> Path:
     """店舗画像/<店名>/ に置いたフロアマップ画像の元フォルダ。"""
-    return ROOT / "店舗画像" / store
+    return _paths.store_images_dir() / store
 
 
 def store_floor_map_files(store: str) -> list[Path]:
@@ -1663,12 +1667,12 @@ def analysis_time_label(text: str, day: str) -> str:
 def discover_day_stores() -> list[tuple[str, str, Path]]:
     """(日付, 店舗, フォルダ) を新しい日付順で返す。同一日内は店舗名昇順。"""
     by_date: dict[str, list[tuple[str, str, Path]]] = {}
-    for day_dir in ROOT.iterdir():
-        if not day_dir.is_dir() or not DATE_RE.fullmatch(day_dir.name):
+    for day_path in _paths.iter_day_dirs(include_archive=True):
+        if not day_path.is_dir() or not DATE_RE.fullmatch(day_path.name):
             continue
-        for store_dir in day_dir.iterdir():
-            if store_dir.is_dir() and any(store_dir.glob("*.md")):
-                by_date.setdefault(day_dir.name, []).append((day_dir.name, store_dir.name, store_dir))
+        for store_path in day_path.iterdir():
+            if store_path.is_dir() and any(store_path.glob("*.md")):
+                by_date.setdefault(day_path.name, []).append((day_path.name, store_path.name, store_path))
     ordered: list[tuple[str, str, Path]] = []
     for day in sorted(by_date, reverse=True):
         ordered.extend(sorted(by_date[day], key=lambda item: item[1]))
@@ -1676,11 +1680,11 @@ def discover_day_stores() -> list[tuple[str, str, Path]]:
 
 
 def list_machines(store: str) -> list[tuple[str, list[tuple[str, Path]]]]:
-    store_dir = ROOT / store
-    if not store_dir.is_dir():
+    store_path = _paths.store_dir(store)
+    if not store_path.is_dir():
         return []
     machines: list[tuple[str, list[tuple[str, Path]]]] = []
-    for machine_dir in store_dir.iterdir():
+    for machine_dir in store_path.iterdir():
         if not machine_dir.is_dir() or DATE_RE.fullmatch(machine_dir.name):
             continue
         units = []
@@ -2133,7 +2137,7 @@ def parse_guide_rates(text: str) -> dict[str, float | None]:
 
 def load_machine_borders() -> list[dict[str, object]]:
     """攻略情報の等価ボーダー一覧。機種名サジェスト用。"""
-    guide_dir = ROOT / "攻略情報"
+    guide_dir = _paths.guides_dir()
     if not guide_dir.is_dir():
         return []
     items: list[dict[str, object]] = []
@@ -2229,7 +2233,7 @@ def collect_guide_spec_rows() -> list[dict[str, object]]:
     skip = {"パチンコ用語一覧.md", "オカルトパチンコ動作一覧.md"}
     rows: list[dict[str, object]] = []
     seen: set[str] = set()
-    guide_dir = ROOT / "攻略情報"
+    guide_dir = _paths.guides_dir()
     for path in sorted(guide_dir.glob("*.md")):
         if path.name in skip:
             continue
@@ -2387,7 +2391,7 @@ def build_specs_list_page(guide_out: dict[str, Path]) -> Path:
         )
 
     # CSV sidecar for reuse
-    csv_path = ROOT / "攻略情報" / "スペック一覧.csv"
+    csv_path = _paths.guides_dir() / "スペック一覧.csv"
     with csv_path.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(
             f,
@@ -2625,6 +2629,7 @@ def rotation_calc_markup(compact: bool = False) -> str:
         <input id="calc-balls" type="number" inputmode="decimal" step="1" min="0" placeholder="例 250" autocomplete="off">
         <button type="button" class="calc-btn" data-add-balls="115" title="115玉を足す（500円/115玉）">+115</button>
         <button type="button" class="calc-btn" data-add-balls="125" title="125玉を足す">+125</button>
+        <button type="button" class="calc-btn" data-add-balls="250" title="250玉を足す（通常1000円）">+250</button>
         <button type="button" class="calc-btn" data-add-balls="230" title="230玉を足す（中貸1000円）" hidden>+230</button>
         <button type="button" class="calc-btn" data-reset-rotation title="入力をリセット">リセット</button>
       </div>
@@ -2695,10 +2700,11 @@ def rotation_calc_markup(compact: bool = False) -> str:
     if (balls) balls.placeholder = `例 ${{unitBalls}}`;
     document.querySelectorAll('#rotation-calc [data-add-balls]').forEach((btn) => {{
       const add = Number(btn.dataset.addBalls);
+      if (add === 250) btn.hidden = unitBalls !== 250;
       if (add === 230) btn.hidden = unitBalls !== 230 && unitBalls !== 115;
       if (add === 125) btn.hidden = unitBalls === 115 || unitBalls === 230;
       if (add === 115) btn.hidden = false;
-      btn.classList.toggle('primary', add === unitBalls || (unitBalls === 250 && add === 125));
+      btn.classList.toggle('primary', add === unitBalls);
     }});
   }};
 
@@ -3441,11 +3447,7 @@ def exchange_profit_markup(
       }}
       body.appendChild(tr);
     }}
-    if (hitRow) {{
-      requestAnimationFrame(() => {{
-        try {{ hitRow.scrollIntoView({{ block: 'nearest', behavior: 'smooth' }}); }} catch (_) {{}}
-      }});
-    }}
+    // 実測行の強調のみ。回転率計算からの同期ではスクロールしない
   }};
 
   if (machineEl && suggestList) {{
@@ -4160,16 +4162,10 @@ def sidemenu_html(from_file: Path) -> str:
     if not links:
         return ""
     parent_link = ""
-    if from_file.name != "index.html":
-        parent = from_file.parent / "index.html"
+    parent = _sidemenu_parent_index(from_file)
+    if parent is not None:
         parent_link = (
             f'<a class="side-parent" href="{href(from_file, parent)}">上の階層</a>'
-        )
-    elif from_file.parent != OUT:
-        up_dir = from_file.parent.parent
-        target = OUT / "index.html" if up_dir == OUT else up_dir / "index.html"
-        parent_link = (
-            f'<a class="side-parent" href="{href(from_file, target)}">上の階層</a>'
         )
     return f"""
 <aside class="sidemenu" aria-label="下層ページ">
@@ -4181,6 +4177,49 @@ def sidemenu_html(from_file: Path) -> str:
     </nav>
   </details>
 </aside>"""
+
+
+def _sidemenu_parent_index(from_file: Path) -> Path | None:
+    """存在する親 index.html を返す。台データ直下は店舗ハブを優先。"""
+    try:
+        rel = from_file.resolve().relative_to(OUT.resolve())
+    except ValueError:
+        rel = Path()
+    parts = rel.parts
+    skip_roots = {
+        "店舗", "攻略情報", "解説", "スマスロ", "プレイ結果", "店舗別収支", "tools", "images",
+    }
+    if parts and parts[0] not in skip_roots and not DATE_RE.fullmatch(parts[0]):
+        hub = OUT / "店舗" / parts[0] / "index.html"
+        if hub.is_file():
+            # 機種・台ページなど、店舗フォルダ直下の index が無いとき
+            if from_file.name != "index.html":
+                sibling = from_file.parent / "index.html"
+                if not sibling.is_file():
+                    return hub
+            elif from_file.parent != OUT / parts[0]:
+                store_root_index = OUT / parts[0] / "index.html"
+                if not store_root_index.is_file():
+                    return hub
+
+    if from_file.name != "index.html":
+        start = from_file.parent
+        direct = start / "index.html"
+        if direct.is_file():
+            return direct
+    else:
+        start = from_file.parent.parent
+
+    cur = start
+    out_res = OUT.resolve()
+    while True:
+        cand = cur / "index.html"
+        if cand.is_file():
+            return cand
+        if cur.resolve() == out_res or cur.parent == cur:
+            top = OUT / "index.html"
+            return top if top.is_file() else None
+        cur = cur.parent
 
 
 def shell(from_file: Path, title: str, crumb: str, body: str, wide: bool = False) -> str:
@@ -4432,7 +4471,7 @@ def build_machine_guide_map(
             canon_to_key[canon] = key
 
     owners: dict[str, set[str]] = {}
-    guide_dir = source_dir or (ROOT / "攻略情報")
+    guide_dir = source_dir or (_paths.guides_dir())
     for md in sorted(guide_dir.glob("*.md")) if guide_dir.is_dir() else []:
         key = site_name(md.stem)
         if key not in guides:
@@ -4760,11 +4799,15 @@ def build_markdown(
     text = source.read_text(encoding="utf-8")
     title = title_of(text, source.stem)
     fragment = markdown.markdown(text, extensions=["tables", "sane_lists"])
-    fragment = re.sub(
-        r'href="([^"]+?)\.md"',
-        lambda match: f'href="{url_path(unquote(match.group(1)))}.html"',
-        fragment,
-    )
+
+    def md_href_to_html(match: re.Match[str]) -> str:
+        raw = unquote(match.group(1))
+        # プレイ履歴.md → プレイ結果ページ（ルート直下の .html は存在しない）
+        if raw.rstrip("/").endswith("プレイ履歴") or raw.endswith("プレイ履歴.md"):
+            return f'href="{href(dest, OUT / "プレイ結果" / "index.html")}"'
+        return f'href="{url_path(raw)}.html"'
+
+    fragment = re.sub(r'href="([^"]+?)\.md"', md_href_to_html, fragment)
 
     def encode_img_src(match: re.Match[str]) -> str:
         alt = match.group(1)
@@ -4818,18 +4861,18 @@ def find_dated_csv(store: str, kind: str, day: str | None = None) -> Path | None
     """kind は 全台データ / 出玉ランキング。店フォルダを日付フォルダより優先。"""
     if day:
         for path in (
-            ROOT / store / f"{kind}_{day}.csv",
-            ROOT / day / store / f"{kind}_{day}.csv",
+            _paths.store_dir(store) / f"{kind}_{day}.csv",
+            _paths.day_store_dir(day, store) / f"{kind}_{day}.csv",
         ):
             if path.exists():
                 return path
         return None
     found: list[Path] = []
-    store_dir = ROOT / store
-    if store_dir.is_dir():
-        found.extend(store_dir.glob(f"{kind}_*.csv"))
-    for day_dir in ROOT.glob("20??-??-??"):
-        nested = day_dir / store
+    store_path = _paths.store_dir(store)
+    if store_path.is_dir():
+        found.extend(store_path.glob(f"{kind}_*.csv"))
+    for day_path in _paths.iter_day_dirs(include_archive=True):
+        nested = day_path / store
         if nested.is_dir():
             found.extend(nested.glob(f"{kind}_*.csv"))
     if not found:
@@ -4863,8 +4906,8 @@ def fetch_meta_from_memo(store: str, day: str) -> tuple[str, str]:
     fetched = ""
     period = ""
     for path in (
-        ROOT / day / store / "生データ取得結果.md",
-        ROOT / day / "生データ取得結果.md",
+        _paths.day_store_dir(day, store) / "生データ取得結果.md",
+        _paths.day_dir(day) / "生データ取得結果.md",
     ):
         if not path.is_file():
             continue
@@ -4991,23 +5034,20 @@ def find_band_list_csv(store: str, kind: str, day: str | None = None) -> Path | 
     """甘デジ台一覧_YYYY-MM-DD.csv / ライト機台一覧_*.csv を店フォルダ優先で探す。"""
     prefix = kind  # 甘デジ台一覧 / ライト機台一覧
     candidates: list[Path] = []
-    store_dir = ROOT / store
-    if store_dir.is_dir():
-        candidates.extend(sorted(store_dir.glob(f"{prefix}_*.csv"), reverse=True))
+    store_path = _paths.store_dir(store)
+    if store_path.is_dir():
+        candidates.extend(sorted(store_path.glob(f"{prefix}_*.csv"), reverse=True))
     if day:
-        day_dir = ROOT / day / store
-        if day_dir.is_dir():
-            p = day_dir / f"{prefix}_{day}.csv"
+        day_path = _paths.day_store_dir(day, store)
+        if day_path.is_dir():
+            p = day_path / f"{prefix}_{day}.csv"
             if p.is_file():
                 return p
     for path in candidates:
         if path.is_file():
             return path
     # 日付フォルダを新しい順に
-    day_dirs = sorted(
-        [p for p in ROOT.glob("????-??-??") if p.is_dir()],
-        reverse=True,
-    )
+    day_dirs = _paths.iter_day_dirs(include_archive=True)
     for d in day_dirs:
         folder = d / store
         if not folder.is_dir():
@@ -6874,9 +6914,9 @@ def main(argv: list[str] | None = None) -> None:
         for path in OUT.rglob("*.html"):
             path.unlink()
 
-    guide_sources = sorted((ROOT / "攻略情報").glob("*.md"))
+    guide_sources = sorted((_paths.guides_dir()).glob("*.md"))
     slot_sources = sorted(SLOT_DIR.glob("*.md")) if SLOT_DIR.is_dir() else []
-    explain_dir = ROOT / "解説"
+    explain_dir = _paths.explain_dir()
     explain_sources = sorted(explain_dir.glob("*.md")) if explain_dir.is_dir() else []
     day_stores = discover_day_stores()
     from datetime import datetime as _dt, timedelta as _td
@@ -7103,7 +7143,7 @@ def main(argv: list[str] | None = None) -> None:
             build_date_page(day, day_store_cards)
 
             # 日付直下の MD（店舗横断メモ・README・取得結果など）も HTML 化する。
-            day_root = ROOT / day
+            day_root = _paths.day_dir(day)
             if day_root.is_dir():
                 for source in sorted(day_root.glob("*.md")):
                     if ".local" in source.name:
@@ -7271,7 +7311,7 @@ def main(argv: list[str] | None = None) -> None:
     )
     build_specs_list_page(guide_out)
     # 攻略情報の盤面図解など、Markdown から参照する静的画像を docs へコピーする。
-    guide_images = ROOT / "攻略情報" / "images"
+    guide_images = _paths.guides_dir() / "images"
     if guide_images.is_dir():
         dest_images = OUT / "攻略情報" / "images"
         if dest_images.exists():
@@ -7283,7 +7323,7 @@ def main(argv: list[str] | None = None) -> None:
         shutil.rmtree(legacy_spec)
 
     # 店舗フロアマップなど、店舗画像/<店名>/ を docs/店舗/<店名>/ へコピーする。
-    store_images_root = ROOT / "店舗画像"
+    store_images_root = _paths.store_images_dir()
     if store_images_root.is_dir():
         for store_dir in sorted(store_images_root.iterdir()):
             if not store_dir.is_dir():

@@ -329,7 +329,10 @@ def process_store(name: str, day: str, morning: bool, sleep_s: float) -> int:
     cfg = STORES[name]
     kind = str(cfg["kind"])
     url = str(cfg["url"])
-    csv_dir = ROOT / str(cfg["csv_dir"])
+    from paths import store_dir as _store_dir
+
+    csv_dir = _store_dir(str(cfg["csv_dir"]))
+    csv_dir.mkdir(parents=True, exist_ok=True)
     fetched_at = now_tokyo().strftime("%Y-%m-%d %H:%M")
 
     code, raw, err = fetch(url)
@@ -379,7 +382,8 @@ def process_store(name: str, day: str, morning: bool, sleep_s: float) -> int:
 
     prev = load_snap(name)
     report = diff_report(name, prev, meta, morning=morning)
-    day_dir = ROOT / day / name
+    from paths import day_store_dir, store_dir
+    day_dir = day_store_dir(day, name)
     day_dir.mkdir(parents=True, exist_ok=True)
     diff_path = day_dir / "無料データ差分.md"
     # 朝一は必ず書く（変更なしも明記）。adhoc は初回・変化時のみ。

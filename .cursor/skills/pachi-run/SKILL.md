@@ -46,7 +46,11 @@ description: >-
 - 秘密・`.env` は commit しない。Site Seven は Mac 住宅 IP。
 - スマスロは `run_slot.py` 別系統。
 
-## 公開
+## 公開（自動マージ・Pages）
 
 `publish.sh` 既定は増分 HTML（出力は `HTML/`）。Pages: https://kuimac.github.io/pachi/  
 レイアウト: `HTML/`・`data/stores`・`data/days`・`content/`（`tools/paths.py`）。
+
+- **main に HTML 関連が入れば Pages 自動反映**（`.github/workflows/pages-build.yml`）。再生成は任意（workflow_dispatch `full`）。
+- **公開系 PR は自動マージ**（`.github/workflows/auto-merge-html.yml`）。エージェントは HTML／攻略／data 更新の PR を出したあと、ユーザーに手動マージを求めない。
+- Cloud Agent も同様。マージ完了〜Pages デプロイまで自動化が前提（`AGENTS.md` 参照）。

@@ -14,4 +14,5 @@ alwaysApply: true
 - BDは4パチ250玉基準・等価と28玉併記。天井台に座る基準を書く。
 - 当日フォルダだけ更新。過去日は触らない。公開は `publish.sh`（増分・出力 `HTML/`）。
 - データは `data/stores`・`data/days`、攻略等は `content/`（`tools/paths.py`）。
+- **HTML／公開系 PR は自動マージ → main で Pages 自動反映**（手動マージ不要。`AGENTS.md` / pachi-run skill）。
 - 秘密・`.env` 非commit。Site Seven は Mac。スマスロは `run_slot.py` 別。

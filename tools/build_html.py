@@ -2629,6 +2629,7 @@ def rotation_calc_markup(compact: bool = False) -> str:
         <input id="calc-balls" type="number" inputmode="decimal" step="1" min="0" placeholder="例 250" autocomplete="off">
         <button type="button" class="calc-btn" data-add-balls="115" title="115玉を足す（500円/115玉）">+115</button>
         <button type="button" class="calc-btn" data-add-balls="125" title="125玉を足す">+125</button>
+        <button type="button" class="calc-btn" data-add-balls="250" title="250玉を足す（通常1000円）">+250</button>
         <button type="button" class="calc-btn" data-add-balls="230" title="230玉を足す（中貸1000円）" hidden>+230</button>
         <button type="button" class="calc-btn" data-reset-rotation title="入力をリセット">リセット</button>
       </div>
@@ -2699,10 +2700,11 @@ def rotation_calc_markup(compact: bool = False) -> str:
     if (balls) balls.placeholder = `例 ${{unitBalls}}`;
     document.querySelectorAll('#rotation-calc [data-add-balls]').forEach((btn) => {{
       const add = Number(btn.dataset.addBalls);
+      if (add === 250) btn.hidden = unitBalls !== 250;
       if (add === 230) btn.hidden = unitBalls !== 230 && unitBalls !== 115;
       if (add === 125) btn.hidden = unitBalls === 115 || unitBalls === 230;
       if (add === 115) btn.hidden = false;
-      btn.classList.toggle('primary', add === unitBalls || (unitBalls === 250 && add === 125));
+      btn.classList.toggle('primary', add === unitBalls);
     }});
   }};
 
@@ -3445,11 +3447,7 @@ def exchange_profit_markup(
       }}
       body.appendChild(tr);
     }}
-    if (hitRow) {{
-      requestAnimationFrame(() => {{
-        try {{ hitRow.scrollIntoView({{ block: 'nearest', behavior: 'smooth' }}); }} catch (_) {{}}
-      }});
-    }}
+    // 実測行の強調のみ。回転率計算からの同期ではスクロールしない
   }};
 
   if (machineEl && suggestList) {{

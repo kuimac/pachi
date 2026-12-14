@@ -10,7 +10,7 @@
 <header class="top">
   <a class="brand" href="../index.html">wop</a>
   <nav><a href="../index.html">Top</a><a href="../index.html#tools">ツール</a><a href="../index.html#stores">店舗</a><a href="../index.html#dates">日付</a><a href="../%E3%83%97%E3%83%AC%E3%82%A4%E7%B5%90%E6%9E%9C/index.html">結果</a><a href="../%E5%BA%97%E8%88%97%E5%88%A5%E5%8F%8E%E6%94%AF/index.html">店別</a><a href="../index.html#guide">攻略</a><a href="../index.html#slot">スマスロ</a><a href="../%E8%A7%A3%E8%AA%AC/%E6%8C%87%E7%A4%BA%E4%B8%80%E8%A6%A7.html">指示</a></nav>
-  <time class="updated-at" datetime="2026-12-15 00:53">最終更新 2026-12-15 00:53（JST）</time>
+  <time class="updated-at" datetime="2026-12-15 00:58">最終更新 2026-12-15 00:58（JST）</time>
 </header>
 
 <div class="layout">
@@ -271,6 +271,7 @@
         <input id="calc-balls" type="number" inputmode="decimal" step="1" min="0" placeholder="例 250" autocomplete="off">
         <button type="button" class="calc-btn" data-add-balls="115" title="115玉を足す（500円/115玉）">+115</button>
         <button type="button" class="calc-btn" data-add-balls="125" title="125玉を足す">+125</button>
+        <button type="button" class="calc-btn" data-add-balls="250" title="250玉を足す（通常1000円）">+250</button>
         <button type="button" class="calc-btn" data-add-balls="230" title="230玉を足す（中貸1000円）" hidden>+230</button>
         <button type="button" class="calc-btn" data-reset-rotation title="入力をリセット">リセット</button>
       </div>
@@ -341,10 +342,11 @@
     if (balls) balls.placeholder = `例 ${unitBalls}`;
     document.querySelectorAll('#rotation-calc [data-add-balls]').forEach((btn) => {
       const add = Number(btn.dataset.addBalls);
+      if (add === 250) btn.hidden = unitBalls !== 250;
       if (add === 230) btn.hidden = unitBalls !== 230 && unitBalls !== 115;
       if (add === 125) btn.hidden = unitBalls === 115 || unitBalls === 230;
       if (add === 115) btn.hidden = false;
-      btn.classList.toggle('primary', add === unitBalls || (unitBalls === 250 && add === 125));
+      btn.classList.toggle('primary', add === unitBalls);
     });
   };
 
@@ -796,11 +798,7 @@
       }
       body.appendChild(tr);
     }
-    if (hitRow) {
-      requestAnimationFrame(() => {
-        try { hitRow.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (_) {}
-      });
-    }
+    // 実測行の強調のみ。回転率計算からの同期ではスクロールしない
   };
 
   if (machineEl && suggestList) {

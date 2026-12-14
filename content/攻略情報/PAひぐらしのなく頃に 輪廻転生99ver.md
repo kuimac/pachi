@@ -10,6 +10,11 @@
 | 導入日 | 2025年3月17日 |
 | 枠 | LunaresⅡ（シグナス系の案内もあり） |
 
+## 機種写真
+
+![機種写真](images/machines/PAひぐらしのなく頃に 輪廻転生99ver.jpg)
+
+出典: [DMM P-town PAひぐらしのなく頃に 輪廻転生99ver](https://p-town.dmm.com/machines/4761)
 ## スペック
 
 | 項目 | 内容 |

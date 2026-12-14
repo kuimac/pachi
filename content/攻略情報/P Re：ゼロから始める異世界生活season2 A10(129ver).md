@@ -11,6 +11,11 @@
 | 導入日 | 2026年3月2日 |
 | 筐体 | グラフィカ |
 
+## 機種写真
+
+![機種写真](images/machines/P Re：ゼロから始める異世界生活season2 A10(129ver).jpg)
+
+出典: [DMM P-town P Re：ゼロから始める異世界生活season2 A10(129ver)](https://p-town.dmm.com/machines/4457)
 ## スペック
 
 | 項目 | 内容 |

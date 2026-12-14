@@ -12,6 +12,11 @@
 | 筐体 | BILLY ROLL |
 | 楽曲 | 109曲 |
 
+## 機種写真
+
+![機種写真](images/machines/Pドラムde電音部 超ドラ熱4500Ver.jpg)
+
+出典: [DMM P-town Pドラムde電音部 超ドラ熱4500Ver](https://p-town.dmm.com/machines/5066)
 ## スペック
 
 | 項目 | 内容 |

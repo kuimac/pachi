@@ -10,6 +10,11 @@
 | 導入日 | 2026年4月6日 |
 | 枠 | LEUKOS |
 
+## 機種写真
+
+![機種写真](images/machines/eリコリス・リコイル.jpg)
+
+出典: [DMM P-town eリコリス・リコイル](https://p-town.dmm.com/machines/4982)
 ## スペック
 
 | 項目 | 内容 |

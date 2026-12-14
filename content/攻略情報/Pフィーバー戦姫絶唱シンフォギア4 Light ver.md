@@ -10,6 +10,11 @@
 | 導入日 | 2025年8月4日 |
 | 兄弟機 | LT-Light ver.は別スペック。本機はヘソ3個・最終決戦突破約50%のLight ver. |
 
+## 機種写真
+
+![機種写真](images/machines/Pフィーバー戦姫絶唱シンフォギア4 Light ver.jpg)
+
+出典: [DMM P-town Pフィーバー戦姫絶唱シンフォギア4 Light ver](https://p-town.dmm.com/machines/4826)
 ## スペック
 
 | 項目 | 内容 |

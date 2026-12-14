@@ -11,6 +11,11 @@
 | 導入日 | 2026年3月2日 |
 | 筐体 | グラフィカ |
 
+## 機種写真
+
+![機種写真](images/machines/P Re：ゼロから始める異世界生活 season2 249Ver.jpg)
+
+出典: [DMM P-town P Re：ゼロから始める異世界生活 season2 249Ver](https://p-town.dmm.com/machines/4972)
 ## スペック
 
 | 項目 | 内容 |

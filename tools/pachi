@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# 短い入口: ./tools/pachi 中山UNO
+#           ./tools/pachi --ratings
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+exec python3 "$ROOT/tools/run_pachi.py" "$@"

@@ -2,8 +2,8 @@
 """時間次更新: 出玉ランキング取得＋差分CSV＋狙い順/確率の再計算（全台再取得しない）。
 
 例:
-  python3 tools/hourly_update.py --store 中山UNO
-  python3 tools/hourly_update.py --store 中山UNO --publish
+  python3 tools/hourly_update.py 中山UNO
+  python3 tools/hourly_update.py --store 中山UNO --no-publish
 """
 
 from __future__ import annotations
@@ -29,14 +29,19 @@ def run(cmd: list[str]) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--store", required=True)
+    ap.add_argument("store_pos", nargs="?", default="", help="店名（位置引数）")
+    ap.add_argument("--store", default="")
     ap.add_argument("--day", default="")
     ap.add_argument("--sleep", type=float, default=1.5)
-    ap.add_argument("--publish", action="store_true")
+    ap.add_argument("--publish", action="store_true", help="互換用（既定で公開する）")
+    ap.add_argument("--no-publish", action="store_true", help="HTML公開しない")
     ap.add_argument("--build-only", action="store_true", help="HTML生成のみ（pushしない）")
     args = ap.parse_args()
 
-    store = require_one_store(args.store)
+    raw = args.store or args.store_pos
+    if not raw:
+        ap.error("店名を指定（例: python3 tools/hourly_update.py 中山UNO）")
+    store = require_one_store(raw)
     day = args.day or brief.today_tokyo()
     if not can_collect(store):
         print(json.dumps({"ok": False, "needs_ai": False, "reason": "not site777", "store": store}, ensure_ascii=False))
@@ -74,7 +79,8 @@ def main() -> int:
     # 狙い順CSVは最新冷台計算で更新済み。MDの通常測りを軽く同期したい場合はフルanalyzeだが
     # 時間次は「ランキング差分＋CSV」優先のため MD 狙い順は触らない。
 
-    if args.publish or args.build_only:
+    do_publish = not args.no_publish
+    if do_publish or args.build_only:
         pub = ["./tools/publish.sh", f"Hourly {store} {day}"]
         if args.build_only:
             pub.append("--build-only")

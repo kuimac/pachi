@@ -2,7 +2,7 @@
 """店舗比較・電ホ向き比較（AI不使用）。CSVとstdoutのJSON/表だけ。
 
 例:
-  python3 tools/compare_stores.py --stores 中山UNO,楽園町田店 --day 2026-12-13
+  python3 tools/compare_stores.py 中山UNO 楽園町田店 --denho
   python3 tools/compare_stores.py --stores 中山UNO,楽園町田店 --denho
 """
 
@@ -102,12 +102,23 @@ def write_compare_csv(day: str, stats: list[dict], denho: dict) -> Path:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--stores", required=True, help="カンマ区切り店名")
+    ap.add_argument("stores_pos", nargs="*", help="店名（位置引数。複数可）")
+    ap.add_argument("--stores", default="", help="カンマ区切り店名")
     ap.add_argument("--day", default="")
     ap.add_argument("--denho", action="store_true", help="電ホ推奨を出す")
     args = ap.parse_args()
     day = args.day or brief.today_tokyo()
-    stores = [require_one_store(s.strip()) for s in args.stores.split(",") if s.strip()]
+    raw: list[str] = []
+    if args.stores:
+        raw.extend([s for s in args.stores.split(",") if s.strip()])
+    raw.extend([s for s in (args.stores_pos or []) if s.strip()])
+    # カンマを含む位置引数も分割
+    stores_raw: list[str] = []
+    for s in raw:
+        stores_raw.extend([p for p in s.split(",") if p.strip()])
+    if len(stores_raw) < 2:
+        ap.error("比較する店を2店以上指定（例: python3 tools/compare_stores.py 中山UNO 楽園町田店 --denho）")
+    stores = [require_one_store(s.strip()) for s in stores_raw]
     stats = [store_stats(s, day) for s in stores]
     denho = denho_recommend(stats) if args.denho or len(stores) >= 2 else {}
     path = write_compare_csv(day, stats, denho)

@@ -10,7 +10,7 @@
 <header class="top">
   <a class="brand" href="../index.html">wop</a>
   <nav><a href="../index.html">Top</a><a href="../index.html#tools">ツール</a><a href="../index.html#stores">店舗</a><a href="../index.html#dates">日付</a><a href="../%E3%83%97%E3%83%AC%E3%82%A4%E7%B5%90%E6%9E%9C/index.html">結果</a><a href="../%E5%BA%97%E8%88%97%E5%88%A5%E5%8F%8E%E6%94%AF/index.html">店別</a><a href="../index.html#guide">攻略</a><a href="../index.html#slot">スマスロ</a><a href="%E6%8C%87%E7%A4%BA%E4%B8%80%E8%A6%A7.html">指示</a></nav>
-  <time class="updated-at" datetime="2026-12-15 00:53">最終更新 2026-12-15 00:53（JST）</time>
+  <time class="updated-at" datetime="2026-12-15 01:41">最終更新 2026-12-15 01:41（JST）</time>
 </header>
 
 <main>
@@ -29,27 +29,31 @@
 <tbody>
 <tr>
 <td>UNO 午後 / 町田 全体分析</td>
-<td><code>python3 tools/run_pachi.py --store 中山UNO --collect --analyze --publish</code></td>
+<td><code>./tools/pachi 中山UNO</code></td>
 </tr>
 <tr>
 <td>収集だけ</td>
-<td><code>python3 tools/run_pachi.py --store &lt;店&gt; --collect</code></td>
+<td><code>./tools/pachi &lt;店&gt; --collect</code></td>
 </tr>
 <tr>
 <td>分析だけ（既存CSV）</td>
-<td><code>python3 tools/run_pachi.py --store &lt;店&gt; --analyze</code></td>
+<td><code>./tools/pachi &lt;店&gt; --analyze</code></td>
 </tr>
 <tr>
 <td>HTMLだけ（pushしない）</td>
-<td><code>./tools/publish.sh "msg" --build-only</code></td>
+<td><code>./tools/publish.sh msg --build-only</code></td>
 </tr>
 <tr>
 <td>全HTML再生成して公開</td>
-<td><code>./tools/publish.sh "msg" --full</code></td>
+<td><code>./tools/publish.sh msg --full</code></td>
+</tr>
+<tr>
+<td>ユーザー評価一覧更新</td>
+<td><code>./tools/pachi --ratings</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>店名は別名可（<code>brief.py store</code> が正規名へ解決）。<code>--store</code> は1店。複数店は <code>--stores</code>。</p>
+<p>店名は別名可（<code>brief.py store</code> が正規名へ解決）。フラグなしは <strong>収集+分析+公開</strong>。</p>
 </section>
 <section class="block plain"><h2 id="s2">複数店</h2>
 <div class="table-wrap"><table>
@@ -62,7 +66,7 @@
 <tbody>
 <tr>
 <td>UNOと町田</td>
-<td><code>python3 tools/run_pachi.py --stores 中山UNO,楽園町田店 --collect --analyze --publish</code></td>
+<td><code>./tools/pachi 中山UNO 楽園町田店</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -79,11 +83,11 @@
 <tbody>
 <tr>
 <td>UNO 時間次</td>
-<td><code>python3 tools/hourly_update.py --store 中山UNO --publish</code></td>
+<td><code>python3 tools/hourly_update.py 中山UNO</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>出玉ランキングと差分だけ更新。全台の再取得はしない。狙い順CSVは再計算。判断MDの通常測り全文は触らない（確率節のみ更新）。</p>
+<p>既定で公開まで。出玉ランキングと差分だけ更新。全台の再取得はしない。狙い順CSVは再計算。判断MDの通常測り全文は触らない（確率節のみ更新）。</p>
 </section>
 <section class="block plain"><h2 id="s4">比較・電ホ</h2>
 <div class="table-wrap"><table>
@@ -96,7 +100,7 @@
 <tbody>
 <tr>
 <td>両店比較 / 電ホどっち</td>
-<td><code>python3 tools/compare_stores.py --stores 中山UNO,楽園町田店 --denho</code></td>
+<td><code>python3 tools/compare_stores.py 中山UNO 楽園町田店 --denho</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -165,7 +169,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>例: <code>python3 tools/run_pachi.py --store 楽園町田店 --mode afternoon --collect --analyze --publish</code></p></section><p class="foot">元ファイル <code>content/解説/指示一覧.md</code></p>
+<p>例: <code>./tools/pachi 楽園町田店 午後</code> または <code>./tools/pachi 楽園町田店 --mode afternoon</code></p></section><p class="foot">元ファイル <code>content/解説/指示一覧.md</code></p>
 </main>
 
 <script>

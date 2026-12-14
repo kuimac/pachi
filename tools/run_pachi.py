@@ -2,14 +2,15 @@
 """1店（または複数店）の収集・分析・publish。通常は needs_ai=false で完結。
 
 短い指示例:
-  UNO 午後 → --store 中山UNO --collect --analyze --publish
-  時間次   → tools/hourly_update.py --store 中山UNO --publish
-  両店比較 → tools/compare_stores.py --stores 中山UNO,楽園町田店 --denho
+  python3 tools/run_pachi.py 中山UNO
+  python3 tools/run_pachi.py 中山UNO 楽園町田店
+  python3 tools/run_pachi.py --ratings
+  python3 tools/run_pachi.py 中山UNO --collect          # 収集だけ
+  python3 tools/hourly_update.py 中山UNO
+  python3 tools/compare_stores.py 中山UNO 楽園町田店 --denho
 
-例:
+互換:
   python3 tools/run_pachi.py --store 中山UNO --collect --analyze --publish
-  python3 tools/run_pachi.py --stores 中山UNO,楽園町田店 --collect --analyze --sleep 1.5
-  python3 tools/run_pachi.py --list
 """
 
 from __future__ import annotations
@@ -35,6 +36,15 @@ from store_registry import (  # noqa: E402
 )
 
 TZ = ZoneInfo("Asia/Tokyo")
+MODE_TOKENS = {
+    "morning": "morning",
+    "afternoon": "afternoon",
+    "adhoc": "adhoc",
+    "朝": "morning",
+    "朝イチ": "morning",
+    "午後": "afternoon",
+    "昼": "afternoon",
+}
 
 
 def now_tokyo() -> datetime:
@@ -51,6 +61,27 @@ def default_day() -> str:
 def run(cmd: list[str]) -> int:
     print("+", " ".join(cmd), flush=True)
     return subprocess.call(cmd, cwd=ROOT)
+
+
+def run_ratings(*, refresh: bool, build_only: bool, publish: bool) -> dict:
+    cmd = [sys.executable, "tools/fetch_dmm_user_ratings.py"]
+    if refresh:
+        cmd.append("--refresh")
+    code = run(cmd)
+    if code:
+        return {"ok": False, "needs_ai": False, "step": "ratings", "code": code}
+    if publish or build_only:
+        pub = ["./tools/publish.sh", "Update user ratings"]
+        if build_only:
+            pub.append("--build-only")
+        else:
+            pub.append("--incremental")
+        if run(pub):
+            return {"ok": False, "needs_ai": False, "step": "publish"}
+    else:
+        if run([sys.executable, "tools/build_html.py", "--incremental"]):
+            return {"ok": False, "needs_ai": False, "step": "build_html"}
+    return {"ok": True, "needs_ai": False, "step": "ratings"}
 
 
 def run_one(
@@ -144,16 +175,42 @@ def run_one(
     }
 
 
+def _split_pos_stores(tokens: list[str]) -> tuple[list[str], str | None]:
+    """位置引数から店名と末尾 mode を分離。"""
+    mode = None
+    stores: list[str] = []
+    for tok in tokens:
+        key = tok.strip()
+        if not key:
+            continue
+        if key in MODE_TOKENS and not stores:
+            # 先頭の mode は無視せず mode として取る（店名の前）
+            mode = MODE_TOKENS[key]
+            continue
+        if key in MODE_TOKENS:
+            mode = MODE_TOKENS[key]
+            continue
+        # カンマ区切りも許容
+        if "," in key:
+            stores.extend([p for p in key.split(",") if p.strip()])
+        else:
+            stores.append(key)
+    return stores, mode
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("stores_pos", nargs="*", help="店名（位置引数。複数可 / カンマ可）")
     ap.add_argument("--store", default="", help="正規店名（1店）")
     ap.add_argument("--stores", default="", help="カンマ区切り複数店（内部は1店ずつ＋sleep）")
     ap.add_argument("--day", default="")
-    ap.add_argument("--mode", choices=["morning", "afternoon", "adhoc"], default="adhoc")
+    ap.add_argument("--mode", choices=["morning", "afternoon", "adhoc"], default="")
     ap.add_argument("--collect", action="store_true")
     ap.add_argument("--analyze", action="store_true")
     ap.add_argument("--publish", action="store_true")
     ap.add_argument("--build-only", action="store_true", help="HTML生成のみ（pushしない）")
+    ap.add_argument("--ratings", action="store_true", help="DMMユーザー評価を取得して一覧HTML更新")
+    ap.add_argument("--refresh-ratings", action="store_true", help="評価キャッシュを無視して再取得")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--sleep", type=float, default=1.5)
     ap.add_argument("--store-gap", type=float, default=45.0, help="複数店の店間待機秒")
@@ -176,30 +233,49 @@ def main() -> int:
         )
         return 0
 
-    if not args.collect and not args.analyze and not args.publish and not args.build_only:
-        ap.error("少なくとも --collect / --analyze / --publish / --build-only のどれかを指定")
+    if args.ratings or args.refresh_ratings:
+        # --ratings 単体は既定で publish（Pages反映）。--build-only なら HTML のみ。
+        result = run_ratings(
+            refresh=bool(args.refresh_ratings),
+            build_only=bool(args.build_only),
+            publish=not args.build_only,
+        )
+        print(json.dumps(result, ensure_ascii=False), flush=True)
+        return 0 if result.get("ok") else 1
+
+    pos_stores, pos_mode = _split_pos_stores(list(args.stores_pos or []))
+    mode = args.mode or pos_mode or "adhoc"
 
     stores: list[str] = []
     if args.stores:
         stores = [require_one_store(s.strip()) for s in args.stores.split(",") if s.strip()]
     elif args.store:
         stores = [require_one_store(args.store)]
+    elif pos_stores:
+        stores = [require_one_store(s) for s in pos_stores]
     else:
-        ap.error("--store または --stores が必要")
+        ap.error("店名を指定（例: python3 tools/run_pachi.py 中山UNO）")
+
+    # フラグなし → 収集+分析+公開
+    do_collect = args.collect
+    do_analyze = args.analyze
+    do_publish = args.publish or args.build_only
+    if not do_collect and not do_analyze and not do_publish:
+        do_collect = do_analyze = do_publish = True
 
     day = args.day or default_day()
     results = []
     for i, store in enumerate(stores):
-        if i and args.collect:
+        if i and do_collect:
             time.sleep(args.store_gap)
         results.append(
             run_one(
                 store,
                 day=day,
-                mode=args.mode,
-                do_collect=args.collect,
-                do_analyze=args.analyze,
-                do_publish=args.publish or args.build_only,
+                mode=mode,
+                do_collect=do_collect,
+                do_analyze=do_analyze,
+                do_publish=do_publish,
                 sleep=args.sleep,
                 retries=args.retries,
                 retry_backoff=args.retry_backoff,
@@ -213,7 +289,7 @@ def main() -> int:
         "ok": all(r.get("ok") for r in results),
         "needs_ai": needs_ai,
         "day": day,
-        "mode": args.mode,
+        "mode": mode,
         "results": results,
     }
     print(json.dumps(summary, ensure_ascii=False), flush=True)

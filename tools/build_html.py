@@ -2228,6 +2228,21 @@ def _compute_ev_balls(
     return (entry_pct / 100.0) * avg / (1.0 - c)
 
 
+def _compute_ev_per_spin(
+    ev_balls: float | None, first_hit_den: float | None
+) -> float | None:
+    """初当り確率を加味した1回転あたり期待出玉。
+
+    期待値（初当り1回）÷ 初当り分母。例: 2500玉 ÷ 319 ≒ 7.84 玉/回転。
+    """
+    if ev_balls is None or first_hit_den is None:
+        return None
+    den = float(first_hit_den)
+    if den <= 0:
+        return None
+    return float(ev_balls) / den
+
+
 def collect_guide_spec_rows() -> list[dict[str, object]]:
     """全攻略MDからスペック一覧用の行を集める。"""
     skip = {"パチンコ用語一覧.md", "オカルトパチンコ動作一覧.md"}
@@ -2281,7 +2296,9 @@ def collect_guide_spec_rows() -> list[dict[str, object]]:
         p10 = odds_pct("1万発出る確率")
         p30 = odds_pct("3万発出る確率")
         p50 = odds_pct("5万発出る確率")
+        first_hit_den = rates.get("first_hit_den")
         ev = _compute_ev_balls(text, entry, cont)
+        ev_spin = _compute_ev_per_spin(ev, first_hit_den)
 
         rows.append(
             {
@@ -2289,12 +2306,13 @@ def collect_guide_spec_rows() -> list[dict[str, object]]:
                 "stem": path.stem,
                 "maker": maker,
                 "type": type_val,
-                "first_hit_den": rates.get("first_hit_den"),
+                "first_hit_den": first_hit_den,
                 "entry_pct": entry,
                 "continue_pct": cont,
                 "border_eq": border_num(eq),
                 "border_28": border_num(b28),
                 "ev_balls": round(ev) if ev is not None else None,
+                "ev_per_spin": round(ev_spin, 2) if ev_spin is not None else None,
                 "p10": p10,
                 "p30": p30,
                 "p50": p50,
@@ -2304,7 +2322,7 @@ def collect_guide_spec_rows() -> list[dict[str, object]]:
                 "tags": ", ".join(spec_tags(text)) or "—",
             }
         )
-    # デフォルト: 期待値が高い順（空欄は末尾）
+    # デフォルト: 期待値（初当り1回）が高い順（空欄は末尾）
     rows.sort(
         key=lambda r: (
             0 if r.get("ev_balls") is not None else 1,
@@ -2551,6 +2569,11 @@ def build_specs_list_page(guide_out: dict[str, Path]) -> Path:
         eq_t, eq_n = fmt_num(row["border_eq"])
         b28_t, b28_n = fmt_num(row["border_28"])
         ev_t, ev_n = fmt_num(row["ev_balls"])
+        evs = row.get("ev_per_spin")
+        if evs is None:
+            evs_t, evs_n = "—", ""
+        else:
+            evs_t, evs_n = f"{float(evs):.2f}", f"{float(evs):.2f}"
         p10_t, p10_n = fmt_num(row["p10"], "%")
         p30_t, p30_n = fmt_num(row["p30"], "%")
         p50_t, p50_n = fmt_num(row["p50"], "%")
@@ -2572,6 +2595,7 @@ def build_specs_list_page(guide_out: dict[str, Path]) -> Path:
             f"{cell(eq_t, eq_n)}"
             f"{cell(b28_t, b28_n)}"
             f"{cell(ev_t, ev_n)}"
+            f"{cell(evs_t, evs_n)}"
             f"{cell(p10_t, p10_n)}"
             f"{cell(p30_t, p30_n)}"
             f"{cell(p50_t, p50_n)}"
@@ -2597,6 +2621,7 @@ def build_specs_list_page(guide_out: dict[str, Path]) -> Path:
                 "border_eq",
                 "border_28",
                 "ev_balls",
+                "ev_per_spin",
                 "p10",
                 "p30",
                 "p50",
@@ -2616,6 +2641,7 @@ def build_specs_list_page(guide_out: dict[str, Path]) -> Path:
   const body = document.querySelector('#specs-table tbody');
   const count = document.getElementById('spec-count');
   const btn = document.getElementById('spec-sort-ev');
+  const btnSpin = document.getElementById('spec-sort-ev-spin');
   if (!input || !body) return;
   const rows = [...body.rows];
   const update = () => {
@@ -2635,47 +2661,94 @@ def build_specs_list_page(guide_out: dict[str, Path]) -> Path:
     });
     if (count) count.textContent = String(shown);
   };
+  const sortDesc = (thId) => {
+    const th = document.getElementById(thId);
+    if (!th) return;
+    delete th.dataset.sort;
+    th.dataset.sortPref = 'desc';
+    th.click();
+    if (th.dataset.sort !== 'desc') th.click();
+  };
   input.addEventListener('input', update);
-  if (btn) {
-    btn.addEventListener('click', () => {
-      const th = document.getElementById('spec-ev-th');
-      if (!th) return;
-      // 高い順を明示: 強制で desc へ
-      delete th.dataset.sort;
-      th.dataset.sortPref = 'desc';
-      th.click();
-      if (th.dataset.sort !== 'desc') th.click();
-    });
-  }
+  if (btn) btn.addEventListener('click', () => sortDesc('spec-ev-th'));
+  if (btnSpin) btnSpin.addEventListener('click', () => sortDesc('spec-ev-spin-th'));
   update();
 })();
 </script>
 """
 
     with_ev = sum(1 for r in rows if r.get("ev_balls") is not None)
+    with_spin = sum(1 for r in rows if r.get("ev_per_spin") is not None)
+
+    # 初当込期待値が高い台（上位10）
+    top_spin = sorted(
+        [r for r in rows if r.get("ev_per_spin") is not None],
+        key=lambda r: (
+            -float(r["ev_per_spin"]),  # type: ignore[arg-type]
+            -(float(r["ev_balls"]) if r.get("ev_balls") is not None else 0.0),
+            str(r["name"]),
+        ),
+    )[:10]
+    top_spin_rows: list[str] = []
+    for i, row in enumerate(top_spin, start=1):
+        key = site_name(str(row["stem"]))
+        guide = guide_out.get(key)
+        name = str(row["name"])
+        if guide:
+            name_html = f'<a class="machine-link" href="{href(dest, guide)}">{escape(name)}</a>'
+        else:
+            name_html = escape(name)
+        fh = row.get("first_hit_den")
+        fh_s = f"1/{float(fh):g}" if fh is not None else "—"
+        ev_s = f"{int(row['ev_balls'])}" if row.get("ev_balls") is not None else "—"
+        spin_s = f"{float(row['ev_per_spin']):.2f}"  # type: ignore[arg-type]
+        top_spin_rows.append(
+            "<tr>"
+            f"<td>{i}</td>"
+            f"<td>{name_html}</td>"
+            f"<td data-n=\"{escape(spin_s, quote=True)}\">{escape(spin_s)}</td>"
+            f"<td>{escape(fh_s)}</td>"
+            f"<td>{escape(ev_s)}</td>"
+            f"<td>{escape(str(row.get('type') or '—'))}</td>"
+            "</tr>"
+        )
+
     body = f"""
 <p class="kicker">攻略情報</p>
 <h1>スペック一覧</h1>
 <p class="section-note">全機種の攻略MDから抽出。列見出しクリックでソート。公開解析の概数。</p>
-<p class="section-note"><strong>「期待値が高い順」の判断</strong>＝「期待値」列（初当り1回あたりの期待出玉・玉）の数値が大きい順。等価BD・ユーザー評価・差玉実績は使わない。</p>
-<p class="section-note"><strong>計算式</strong>（攻略の出玉確率／期待出玉と同じ幾何近似）:<br>
+<p class="section-note"><strong>期待値（既存）</strong>＝初当り1回あたりの期待出玉（玉）。<br>
 <code>期待値 ≒ 突入率 × 代表出玉 ÷ (1 − 継続率)</code><br>
-例: 突入 50%・代表 1500個・継続 70% → <code>0.50 × 1500 ÷ (1−0.70) ≒ 2500</code> 玉／初当り。</p>
-<p class="section-note"><strong>各入力の取り方</strong>:<br>
-・<strong>突入率</strong> … 出玉確率表の「ラッシュ突入率」。無ければ攻略文中の突入率表記。<br>
-・<strong>継続率</strong> … 攻略MDの RUSH／ST 継続率（%）。<br>
-・<strong>代表出玉</strong> … 大当り詳細・スペックから拾った RUSH中出玉の平均（おおむね1000個以上。賞球・ボーダーは除外）。<br>
-・どれかが取れない機種は期待値空欄→ソートでは末尾。同点は機種名順。現在 {with_ev}/{len(rows)} 機種で算出。<br>
-・<strong>等価BD／28玉BD</strong>は交換率の目安で別列（期待値ソートには使わない）。</p>
+例: 突入 50%・代表 1500個・継続 70% → <code>0.50 × 1500 ÷ 0.30 ≒ 2500</code> 玉／初当り。現在 {with_ev}/{len(rows)} 機種。</p>
+<p class="section-note"><strong>初当込期待値</strong>＝初当り確率を加味した1回転あたり期待出玉（玉）。甘デジとミドルを同じ尺度で比べる用。<br>
+<code>初当込期待値 ≒ 期待値 ÷ 初当り分母</code>（＝ <code>期待値 × 初当り確率</code>）<br>
+例: 期待値 2500・初当り 1/319 → <code>2500 ÷ 319 ≒ 7.84</code> 玉／回転。現在 {with_spin}/{len(rows)} 機種。<br>
+等価BD・ユーザー評価・差玉実績は使わない。空欄はソート末尾。</p>
+<p class="section-note"><strong>各入力</strong>: 突入率＝出玉確率表のラッシュ突入率（なければ攻略文）／継続率＝RUSH・ST継続率／代表出玉＝大当り詳細・スペックのRUSH中出玉平均／初当り＝攻略の通常初当り分母。</p>
 <div class="section-tools" style="margin:0.75rem 0 1rem; display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center">
   <input class="section-filter" id="spec-filter" type="search" placeholder="機種名・タグで絞り込み" autocomplete="off" aria-label="スペック一覧を絞り込み">
   <button type="button" class="calc-mode-btn" id="spec-sort-ev">期待値が高い順</button>
+  <button type="button" class="calc-mode-btn" id="spec-sort-ev-spin">初当込期待値が高い順</button>
   <p class="section-note" style="margin:0">表示 <span id="spec-count">{len(rows)}</span> / {len(rows)} 機種</p>
 </div>
 <div class="related">
   <a href="{href(dest, OUT / "index.html")}#guide">攻略カード一覧</a>
   <a href="{href(dest, OUT / "攻略情報" / "ユーザー評価一覧.html")}">ユーザー評価が高い順</a>
 </div>
+<section class="block plain">
+<h2 id="ev-spin-top">初当込期待値が高い台（上位10）</h2>
+<p class="section-note">1回転あたり期待出玉が大きい機種。ミドルの一撃と甘デジの当たりやすさを同じ指標で比較。</p>
+<div class="table-wrap">
+<table class="sheet">
+<thead>
+<tr><th>順</th><th>機種</th><th>初当込</th><th>初当り</th><th>期待値</th><th>タイプ</th></tr>
+</thead>
+<tbody>
+{''.join(top_spin_rows) if top_spin_rows else '<tr><td colspan="6">算出できる機種がありません</td></tr>'}
+</tbody>
+</table>
+</div>
+</section>
 <div class="table-wrap">
 <table class="sheet sortable" id="specs-table">
 <thead>
@@ -2683,7 +2756,8 @@ def build_specs_list_page(guide_out: dict[str, Path]) -> Path:
 <th>機種</th><th>メーカー</th><th>タイプ</th><th>タグ</th>
 <th>初当り</th><th>突入率</th><th>継続率</th>
 <th>等価BD</th><th>28玉BD</th>
-<th id="spec-ev-th" data-sort-pref="desc" data-default-sort="desc" title="初当り1回あたり期待出玉（玉）≒ 突入率×代表出玉÷(1−継続率)。高い順が既定">期待値↓</th>
+<th id="spec-ev-th" data-sort-pref="desc" data-default-sort="desc" title="初当り1回あたり期待出玉（玉）≒ 突入率×代表出玉÷(1−継続率)">期待値↓</th>
+<th id="spec-ev-spin-th" data-sort-pref="desc" title="1回転あたり期待出玉（玉）≒ 期待値÷初当り分母">初当込</th>
 <th>1万発</th><th>3万発</th><th>5万発</th>
 <th>天井</th><th>遊タイム</th><th>LT</th>
 </tr>

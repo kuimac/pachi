@@ -10,19 +10,19 @@ description: >-
 
 ## 指示 → コマンド
 
-詳細は Pages「指示」: `解説/指示一覧.md`
+詳細: Pages「指示」`解説/指示一覧.md`
 
 | 指示 | コマンド |
 | --- | --- |
-| `<店> 午後/全体分析` | `python3 tools/run_pachi.py --store <店> --collect --analyze --publish` |
-| 複数店 | `python3 tools/run_pachi.py --stores A,B --collect --analyze --publish` |
-| 時間次 | `python3 tools/hourly_update.py --store <店> --publish` |
-| 電ホ比較 | `python3 tools/compare_stores.py --stores A,B --denho` |
-| HTMLのみ | `./tools/publish.sh "msg" --build-only` |
-| 全HTML | `./tools/publish.sh "msg" --full` |
-| ユーザー評価一覧 | `python3 tools/fetch_dmm_user_ratings.py` → `python3 tools/build_html.py`（`攻略情報/ユーザー評価一覧.html`） |
+| `<店> 午後/全体分析` | `./tools/pachi <店>` |
+| 複数店 | `./tools/pachi A B` |
+| 時間次 | `python3 tools/hourly_update.py <店>` |
+| 電ホ比較 | `python3 tools/compare_stores.py A B --denho` |
+| HTMLのみ | `./tools/publish.sh msg --build-only` |
+| 全HTML | `./tools/publish.sh msg --full` |
+| ユーザー評価一覧 | `./tools/pachi --ratings` |
 
-店名は `brief.py store` が正規化。`--store` は1店（複数は `--stores`）。
+店名は `brief.py store` が正規化。フラグなしの `./tools/pachi <店>` は収集+分析+公開。部分実行は `--collect` / `--analyze` のみ。
 
 ## AIが読んでよいもの
 
@@ -37,6 +37,8 @@ description: >-
 | 朝イチ / 閉店後 | morning |
 | 午後 / 昼 | afternoon |
 | 任意 | adhoc |
+
+例: `./tools/pachi <店> 午後` または `./tools/pachi <店> --mode afternoon`
 
 ## 制約（短）
 

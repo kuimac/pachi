@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """DMMぱちタウンのユーザー評価を攻略機種ぶん取得する。
 
+短い入口: ./tools/pachi --ratings
+
 使い方:
-  python3 tools/fetch_dmm_user_ratings.py --dry-run
   python3 tools/fetch_dmm_user_ratings.py
-  python3 tools/fetch_dmm_user_ratings.py --only "電音部" --limit 5
-  python3 tools/fetch_dmm_user_ratings.py --refresh   # 既存キャッシュも再取得
+  python3 tools/fetch_dmm_user_ratings.py --refresh
+  python3 tools/fetch_dmm_user_ratings.py --only "電音部" --limit 5 --dry-run
 
 出力:
   content/攻略情報/ユーザー評価.json

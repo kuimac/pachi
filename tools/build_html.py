@@ -2498,7 +2498,7 @@ def build_user_ratings_page(guide_out: dict[str, Path]) -> Path | None:
 </tbody>
 </table>
 </div>
-<p class="foot">データ源: DMMぱちタウン → <code>python3 tools/fetch_dmm_user_ratings.py</code> → <code>攻略情報/ユーザー評価.json</code>。ページ再生成は <code>python3 tools/build_html.py</code>。</p>
+<p class="foot">データ源: DMMぱちタウン。更新は <code>./tools/pachi --ratings</code>（<code>攻略情報/ユーザー評価.json</code>）。</p>
 {filter_script}
 """
     page = shell(dest, "ユーザー評価一覧", "", body, wide=True)

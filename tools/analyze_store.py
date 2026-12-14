@@ -31,6 +31,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+from paths import day_store_dir, guides_dir  # noqa: E402
 
 import brief  # noqa: E402
 from store_registry import can_collect, require_one_store  # noqa: E402
@@ -130,7 +131,7 @@ def sit_criteria_for(model: str, meta: dict) -> dict:
     remain: int | None = None
     trigger = trigger_rotations(str(yutime)) or trigger_rotations(str(ceiling))
 
-    guide_path = ROOT / "攻略情報" / f"{guide_name}.md" if guide_name else None
+    guide_path = guides_dir() / f"{guide_name}.md" if guide_name else None
     if guide_path and guide_path.is_file():
         text = guide_path.read_text(encoding="utf-8", errors="ignore")
         if "## ハイエナ基準" in text:
@@ -179,7 +180,7 @@ def sit_criteria_for(model: str, meta: dict) -> dict:
 
 
 def write_unavailable(store: str, day: str, mode: str, reason: str) -> Path:
-    out = ROOT / day / store
+    out = day_store_dir(day, store)
     out.mkdir(parents=True, exist_ok=True)
     now = now_tokyo().strftime("%Y-%m-%d %H:%M")
     collect = "可" if can_collect(store) else "不可（Site Seven 未接続）"
@@ -301,7 +302,7 @@ def build_rate_rank(
 
 def analyze_one(store: str, day: str, mode: str) -> int:
     now = now_tokyo().strftime("%Y-%m-%d %H:%M")
-    out = ROOT / day / store
+    out = day_store_dir(day, store)
     out.mkdir(parents=True, exist_ok=True)
 
     try:
@@ -808,7 +809,7 @@ def _replace_summary_bullet(text: str, label: str, value: str) -> str:
 def update_rankings_only(store: str, day: str) -> int:
     """既存判断 MD の初当り／大当り確率ランキングだけを最新 CSV で差し替える。"""
     now = now_tokyo().strftime("%Y-%m-%d %H:%M")
-    out = ROOT / day / store
+    out = day_store_dir(day, store)
     if not out.is_dir():
         print(f"[skip] {store}: 当日フォルダなし（先に analyze）-> {out}")
         return 0

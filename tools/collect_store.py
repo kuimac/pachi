@@ -36,6 +36,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
+from paths import day_store_dir, store_dir  # noqa: E402
 TZ = ZoneInfo("Asia/Tokyo")
 
 # Site Seven 登録店は store_registry（prefetch / fetch と同期）
@@ -62,7 +63,7 @@ def run(cmd: list[str]) -> int:
 
 
 def write_models_csv(store: str, day: str) -> Path | None:
-    src = ROOT / store / f"全台データ_{day}.csv"
+    src = store_dir(store) / f"全台データ_{day}.csv"
     if not src.is_file():
         return None
     rows = list(csv.DictReader(src.open(encoding="utf-8")))
@@ -72,7 +73,7 @@ def write_models_csv(store: str, day: str) -> Path | None:
         name = r.get("機種") or ""
         ctr[name] += 1
         mdc[name] = r.get("mdc") or mdc.get(name, "")
-    out = ROOT / store / f"設置機種_4パチ_{day}.csv"
+    out = store_dir(store) / f"設置機種_4パチ_{day}.csv"
     with out.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["機種", "設置台数", "mdc"])
         w.writeheader()
@@ -82,15 +83,15 @@ def write_models_csv(store: str, day: str) -> Path | None:
 
 
 def copy_day_artifacts(store: str, day: str, fetched_at: str, units: int, models: int, rank_rows: int, extra_notes: list[str]) -> Path:
-    day_dir = ROOT / day / store
+    day_dir = day_store_dir(day, store)
     day_dir.mkdir(parents=True, exist_ok=True)
-    store_dir = ROOT / store
+    store_dir_path = store_dir(store)
     for name in (
         f"出玉ランキング_{day}.csv",
         f"全台データ_{day}.csv",
         f"設置機種_4パチ_{day}.csv",
     ):
-        src = store_dir / name
+        src = store_dir_path / name
         if src.is_file():
             shutil.copy2(src, day_dir / name)
 
@@ -130,7 +131,7 @@ def copy_day_artifacts(store: str, day: str, fetched_at: str, units: int, models
 
 
 def rank_row_count(store: str, day: str) -> int:
-    p = ROOT / store / f"出玉ランキング_{day}.csv"
+    p = store_dir(store) / f"出玉ランキング_{day}.csv"
     if not p.is_file():
         return 0
     with p.open(encoding="utf-8") as f:

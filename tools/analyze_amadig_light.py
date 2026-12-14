@@ -39,7 +39,8 @@ from build_html import (  # noqa: E402
 from store_registry import can_collect, require_one_store  # noqa: E402
 
 TZ = ZoneInfo("Asia/Tokyo")
-GUIDE_DIR = ROOT / "攻略情報"
+from paths import day_store_dir, guides_dir, store_dir
+GUIDE_DIR = guides_dir()
 BAND_AMADIG = "甘デジ"
 BAND_LIGHT = "ライト機"
 BANDS = (BAND_AMADIG, BAND_LIGHT)
@@ -335,9 +336,10 @@ def analyze_bands(store: str, day: str) -> int:
             meta.setdefault("yutime", g.get("yutime"))
         enriched.append((r, band, meta))
 
-    day_dir = ROOT / day / store
-    store_dir = ROOT / store
+    day_dir = day_store_dir(day, store)
+    store_path = store_dir(store)
     day_dir.mkdir(parents=True, exist_ok=True)
+    store_path.mkdir(parents=True, exist_ok=True)
 
     for band in BANDS:
         band_rows = [(r, meta) for r, b, meta in enriched if b == band]
@@ -375,7 +377,7 @@ def analyze_bands(store: str, day: str) -> int:
             )
         ]
         csv_name = f"{band}台一覧_{day}.csv"
-        write_csv(store_dir / csv_name, csv_rows)
+        write_csv(store_path / csv_name, csv_rows)
         write_csv(day_dir / csv_name, csv_rows)
         write_band_md(
             day_dir / f"{band}台分析.md",

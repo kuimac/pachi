@@ -65,7 +65,8 @@ def default_day() -> str:
 
 
 def find_csv(store: str, day: str, kind: str) -> Path | None:
-    for path in (ROOT / store / f"{kind}_{day}.csv", ROOT / day / store / f"{kind}_{day}.csv"):
+    from paths import day_store_dir, store_dir
+    for path in (store_dir(store) / f"{kind}_{day}.csv", day_store_dir(day, store) / f"{kind}_{day}.csv"):
         if path.is_file():
             return path
     return None
@@ -157,7 +158,7 @@ def is_setting_only(name: str) -> bool:
 
 def analyze_one(store: str, day: str) -> int:
     now = now_tokyo().strftime("%Y-%m-%d %H:%M")
-    out = ROOT / day / store
+    out = day_store_dir(day, store)
     out.mkdir(parents=True, exist_ok=True)
     units_path = find_csv(store, day, "スマスロ全台")
     rank_path = find_csv(store, day, "スマスロランキング")

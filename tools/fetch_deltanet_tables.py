@@ -273,7 +273,8 @@ def fetch_with_retry(
 
 def process_store(pmc: str, store: str, sleep_s: float, retries: int, max_models: int) -> dict[str, object]:
     session = Session()
-    store_dir = ROOT / store
+    from paths import store_dir as _store_dir
+    store_dir = _store_dir(store)
     store_dir.mkdir(parents=True, exist_ok=True)
     base = f"https://www.d-deltanet.com/pc"
     list_url = f"{base}/D0301.do?pmc={pmc}&clc=01&urt=400&pan=1"

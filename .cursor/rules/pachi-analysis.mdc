@@ -12,5 +12,6 @@ alwaysApply: true
 - 指示の対応表は `解説/指示一覧.md`（Pages navbar「指示」）。
 - 1店は `--store`、複数は `--stores`（内部1店ずつ）。
 - BDは4パチ250玉基準・等価と28玉併記。天井台に座る基準を書く。
-- 当日フォルダだけ更新。過去日は触らない。公開は `publish.sh`（増分既定）。
+- 当日フォルダだけ更新。過去日は触らない。公開は `publish.sh`（増分・出力 `HTML/`）。
+- データは `data/stores`・`data/days`、攻略等は `content/`（`tools/paths.py`）。
 - 秘密・`.env` 非commit。Site Seven は Mac。スマスロは `run_slot.py` 別。

@@ -1,13 +1,10 @@
-# データ／判断MDの push 後に HTML を増分生成して docs を更新する。
-# Site Seven 取得はしない（Mac 側）。生成物の別ブランチ化はしない。
+# HTML/ を GitHub Pages にデプロイ（Source = GitHub Actions）。
+# Site Seven 取得はしない。生成物の別ブランチ化はしない（artifact デプロイ）。
 name: Pages HTML build
 
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - "docs/**"
-      - "**/*.html"
   workflow_dispatch:
     inputs:
       full:
@@ -17,6 +14,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: pages-build
@@ -25,6 +24,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,14 +41,21 @@ jobs:
           else
             python3 tools/build_html.py --incremental
           fi
-      - name: Commit docs if changed
+      - name: Commit HTML if changed
         run: |
-          if git diff --quiet && git diff --cached --quiet && [ -z "$(git ls-files --others --exclude-standard docs)" ]; then
-            echo "no docs changes"
-            exit 0
+          if git diff --quiet -- HTML && [ -z "$(git ls-files --others --exclude-standard HTML)" ]; then
+            echo "no HTML changes to commit"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add HTML
+            git commit -m "Pages HTML build (actions)" || true
+            git push || true
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs
-          git commit -m "Pages HTML build (actions)"
-          git push
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: HTML
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

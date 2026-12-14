@@ -16,6 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+from paths import day_dir  # noqa: E402
 
 import analysis_exports as ax  # noqa: E402
 import brief  # noqa: E402
@@ -76,7 +77,7 @@ def denho_recommend(stats: list[dict]) -> dict:
 
 
 def write_compare_csv(day: str, stats: list[dict], denho: dict) -> Path:
-    out = ROOT / day / f"店舗比較_{day}.csv"
+    out = day_dir(day) / f"店舗比較_{day}.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
     fields = ["店", "台数", "機種数", "天井遊タイム台", "ハネ系台", "交換", "電ホ推奨"]
     with out.open("w", encoding="utf-8", newline="") as f:

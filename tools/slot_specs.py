@@ -108,7 +108,8 @@ def parse_exchange_per_100(label: str) -> float | None:
 
 
 def load_store_slot_notes() -> dict[str, str]:
-    path = ROOT / "店舗一覧.md"
+    from paths import stores_file
+    path = stores_file()
     if not path.is_file():
         return {}
     notes: dict[str, str] = {}

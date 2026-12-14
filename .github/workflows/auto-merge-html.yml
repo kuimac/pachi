@@ -1,5 +1,7 @@
-# HTML / 公開関連の PR を自動マージ → main push で Pages HTML build が反映。
+# HTML / 公開関連の PR を自動マージ → Pages HTML build を明示起動して反映。
 # fork PR と draft は対象外。スタック PR は merge-async で一括マージ。
+# 注意: GITHUB_TOKEN による merge の push では pages-build の on.push が発火しないため、
+# マージ後に workflow_dispatch で Pages を起動する。
 name: Auto-merge HTML publish PRs
 
 on:
@@ -19,6 +21,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 concurrency:
   group: auto-merge-html-${{ github.event.pull_request.number }}
@@ -45,13 +48,36 @@ jobs:
               > /tmp/merge-async.json 2>/tmp/merge-async.err; then
             echo "merge-async ok"
             cat /tmp/merge-async.json
+          else
+            echo "merge-async failed; fallback" >&2
+            cat /tmp/merge-async.err || true
+            # 通常 PR: auto-merge 予約、だめなら即マージ
+            if gh pr merge "$PR" --repo "${{ github.repository }}" --auto --merge; then
+              echo "auto-merge enabled"
+            else
+              gh pr merge "$PR" --repo "${{ github.repository }}" --merge
+            fi
+          fi
+      - name: Wait until merged then deploy Pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          merged=0
+          for _ in $(seq 1 72); do
+            json=$(gh pr view "$PR" --repo "${{ github.repository }}" --json state,mergedAt)
+            state=$(printf '%s' "$json" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("state") or "")')
+            merged_at=$(printf '%s' "$json" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("mergedAt") or "")')
+            if [ "$state" = "MERGED" ] || [ -n "$merged_at" ]; then
+              merged=1
+              break
+            fi
+            sleep 5
+          done
+          if [ "$merged" != "1" ]; then
+            echo "PR not merged yet; skip Pages dispatch" >&2
             exit 0
           fi
-          echo "merge-async failed; fallback" >&2
-          cat /tmp/merge-async.err || true
-          # 通常 PR: auto-merge 予約、だめなら即マージ
-          if gh pr merge "$PR" --repo "${{ github.repository }}" --auto --merge; then
-            echo "auto-merge enabled"
-            exit 0
-          fi
-          gh pr merge "$PR" --repo "${{ github.repository }}" --merge
+          gh workflow run "Pages HTML build" --repo "${{ github.repository }}" --ref main
+          echo "dispatched Pages HTML build on main"

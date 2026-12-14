@@ -20,6 +20,7 @@ description: >-
 | 電ホ比較 | `python3 tools/compare_stores.py --stores A,B --denho` |
 | HTMLのみ | `./tools/publish.sh "msg" --build-only` |
 | 全HTML | `./tools/publish.sh "msg" --full` |
+| ユーザー評価一覧 | `python3 tools/fetch_dmm_user_ratings.py` → `python3 tools/build_html.py`（`攻略情報/ユーザー評価一覧.html`） |
 
 店名は `brief.py store` が正規化。`--store` は1店（複数は `--stores`）。
 

@@ -2657,7 +2657,16 @@ def build_specs_list_page(guide_out: dict[str, Path]) -> Path:
 <p class="kicker">攻略情報</p>
 <h1>スペック一覧</h1>
 <p class="section-note">全機種の攻略MDから抽出。列見出しクリックでソート。公開解析の概数。</p>
-<p class="section-note"><strong>期待値</strong>＝初当り1回あたりの期待出玉（玉）の近似。<code>突入率 × 代表出玉 ÷ (1−継続率)</code>（攻略の「出玉確率／期待出玉」と同じ幾何近似）。等価ボーダーは交換率の目安列（等価BD）として別掲。算出不能は空欄（ソート時は末尾）。現在 {with_ev}/{len(rows)} 機種で算出。</p>
+<p class="section-note"><strong>「期待値が高い順」の判断</strong>＝「期待値」列（初当り1回あたりの期待出玉・玉）の数値が大きい順。等価BD・ユーザー評価・差玉実績は使わない。</p>
+<p class="section-note"><strong>計算式</strong>（攻略の出玉確率／期待出玉と同じ幾何近似）:<br>
+<code>期待値 ≒ 突入率 × 代表出玉 ÷ (1 − 継続率)</code><br>
+例: 突入 50%・代表 1500個・継続 70% → <code>0.50 × 1500 ÷ (1−0.70) ≒ 2500</code> 玉／初当り。</p>
+<p class="section-note"><strong>各入力の取り方</strong>:<br>
+・<strong>突入率</strong> … 出玉確率表の「ラッシュ突入率」。無ければ攻略文中の突入率表記。<br>
+・<strong>継続率</strong> … 攻略MDの RUSH／ST 継続率（%）。<br>
+・<strong>代表出玉</strong> … 大当り詳細・スペックから拾った RUSH中出玉の平均（おおむね1000個以上。賞球・ボーダーは除外）。<br>
+・どれかが取れない機種は期待値空欄→ソートでは末尾。同点は機種名順。現在 {with_ev}/{len(rows)} 機種で算出。<br>
+・<strong>等価BD／28玉BD</strong>は交換率の目安で別列（期待値ソートには使わない）。</p>
 <div class="section-tools" style="margin:0.75rem 0 1rem; display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center">
   <input class="section-filter" id="spec-filter" type="search" placeholder="機種名・タグで絞り込み" autocomplete="off" aria-label="スペック一覧を絞り込み">
   <button type="button" class="calc-mode-btn" id="spec-sort-ev">期待値が高い順</button>
@@ -2674,7 +2683,7 @@ def build_specs_list_page(guide_out: dict[str, Path]) -> Path:
 <th>機種</th><th>メーカー</th><th>タイプ</th><th>タグ</th>
 <th>初当り</th><th>突入率</th><th>継続率</th>
 <th>等価BD</th><th>28玉BD</th>
-<th id="spec-ev-th" data-sort-pref="desc" data-default-sort="desc" title="初当り1回あたり期待出玉（玉）。クリックで高い順／低い順">期待値↓</th>
+<th id="spec-ev-th" data-sort-pref="desc" data-default-sort="desc" title="初当り1回あたり期待出玉（玉）≒ 突入率×代表出玉÷(1−継続率)。高い順が既定">期待値↓</th>
 <th>1万発</th><th>3万発</th><th>5万発</th>
 <th>天井</th><th>遊タイム</th><th>LT</th>
 </tr>

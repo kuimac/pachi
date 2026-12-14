@@ -2315,6 +2315,197 @@ def collect_guide_spec_rows() -> list[dict[str, object]]:
     return rows
 
 
+def load_user_ratings() -> dict[str, object]:
+    """攻略情報/ユーザー評価.json を読む。無ければ空。"""
+    path = _paths.guides_dir() / "ユーザー評価.json"
+    if not path.is_file():
+        return {"items": [], "fetched_at": "", "rated_count": 0, "count": 0}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {"items": [], "fetched_at": "", "rated_count": 0, "count": 0}
+    if not isinstance(data, dict):
+        return {"items": [], "fetched_at": "", "rated_count": 0, "count": 0}
+    items = data.get("items")
+    if not isinstance(items, list):
+        data["items"] = []
+    return data
+
+
+def build_user_ratings_page(guide_out: dict[str, Path]) -> Path | None:
+    """DMMユーザー評価が高い順の機種一覧ページ。"""
+    data = load_user_ratings()
+    items = [r for r in data.get("items", []) if isinstance(r, dict)]
+    if not items:
+        return None
+
+    dest = OUT / "攻略情報" / "ユーザー評価一覧.html"
+    # 評価ありを高い順、同点は件数多い順。未評価は末尾。
+    items = sorted(
+        items,
+        key=lambda r: (
+            0 if r.get("rating") is not None else 1,
+            -(float(r["rating"]) if r.get("rating") is not None else 0.0),
+            -(int(r["review_count"]) if r.get("review_count") is not None else -1),
+            str(r.get("name") or ""),
+        ),
+    )
+    rated = [r for r in items if r.get("rating") is not None]
+    for i, row in enumerate(rated, start=1):
+        row["rank"] = i
+    for row in items:
+        if row.get("rating") is None:
+            row["rank"] = None
+
+    # メーカー・タイプは攻略MDから補完
+    meta_by_stem: dict[str, dict[str, str]] = {}
+    skip = {"パチンコ用語一覧.md", "オカルトパチンコ動作一覧.md"}
+    for path in sorted(_paths.guides_dir().glob("*.md")):
+        if path.name in skip:
+            continue
+        text = path.read_text(encoding="utf-8")
+        meta_by_stem[path.stem] = {
+            "maker": table_value(text, "メーカー") or "—",
+            "type": table_value(text, "タイプ") or "—",
+        }
+
+    def cell(text: str, n: str = "") -> str:
+        if n:
+            return f'<td data-n="{escape(n, quote=True)}">{escape(text)}</td>'
+        return f"<td>{escape(text)}</td>"
+
+    body_rows: list[str] = []
+    for row in items:
+        stem = str(row.get("stem") or "")
+        name = str(row.get("name") or stem)
+        key = site_name(stem)
+        guide = guide_out.get(key)
+        if guide:
+            name_html = f'<a class="machine-link" href="{href(dest, guide)}">{escape(name)}</a>'
+        else:
+            name_html = escape(name)
+
+        rating = row.get("rating")
+        count = row.get("review_count")
+        rank = row.get("rank")
+        mid = row.get("machine_id")
+        machine_url = row.get("machine_url") or (
+            f"https://p-town.dmm.com/machines/{mid}" if mid else ""
+        )
+        meta = meta_by_stem.get(stem, {})
+        maker = meta.get("maker", "—")
+        type_val = meta.get("type", "—")
+
+        if rating is None:
+            rating_t, rating_n = "—", ""
+        else:
+            rating_t, rating_n = f"{float(rating):.2f}", f"{float(rating):g}"
+        if count is None:
+            count_t, count_n = "—", ""
+        else:
+            count_t, count_n = f"{int(count):,}", str(int(count))
+        if rank is None:
+            rank_t, rank_n = "—", ""
+        else:
+            rank_t, rank_n = str(int(rank)), str(int(rank))
+
+        if machine_url:
+            dmm_html = (
+                f'<a href="{escape(str(machine_url), quote=True)}" '
+                f'rel="noopener noreferrer" target="_blank">DMM</a>'
+            )
+        else:
+            dmm_html = "—"
+
+        find = aliases_for(name)
+        body_rows.append(
+            "<tr "
+            f'data-name="{escape(name, quote=True)}" '
+            f'data-find="{escape(find, quote=True)}" '
+            f'data-type="{escape(type_val, quote=True)}">'
+            f"{cell(rank_t, rank_n)}"
+            f"<td>{name_html}</td>"
+            f"{cell(rating_t, rating_n)}"
+            f"{cell(count_t, count_n)}"
+            f"{cell(maker)}"
+            f"{cell(type_val)}"
+            f"<td>{dmm_html}</td>"
+            "</tr>"
+        )
+
+    fetched_at = str(data.get("fetched_at") or "—")
+    rated_n = len(rated)
+    total_n = len(items)
+
+    filter_script = """
+<script>
+(() => {
+  const input = document.getElementById('rating-filter');
+  const body = document.querySelector('#ratings-table tbody');
+  const count = document.getElementById('rating-count');
+  if (!input || !body) return;
+  const rows = [...body.rows];
+  const update = () => {
+    const q = (input.value || '').trim().toLowerCase();
+    let shown = 0;
+    rows.forEach((row) => {
+      const hay = [
+        row.dataset.name || '',
+        row.dataset.find || '',
+        row.dataset.type || '',
+        row.innerText || '',
+      ].join(' ').toLowerCase();
+      const ok = !q || hay.includes(q);
+      row.hidden = !ok;
+      if (ok) shown += 1;
+    });
+    if (count) count.textContent = String(shown);
+  };
+  input.addEventListener('input', update);
+  update();
+})();
+</script>
+"""
+
+    body = f"""
+<p class="kicker">攻略情報</p>
+<h1>ユーザー評価一覧</h1>
+<p class="section-note">DMMぱちタウンのユーザー評価（5点満点）が高い順。攻略のある機種のみ。取得日時: {escape(fetched_at)}。評価あり {rated_n}/{total_n} 機種。</p>
+<p class="section-note">同点は口コミ件数が多い順。列見出しクリックで再ソート可。</p>
+<div class="section-tools" style="margin:0.75rem 0 1rem; display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center">
+  <input class="section-filter" id="rating-filter" type="search" placeholder="機種名・タイプで絞り込み" autocomplete="off" aria-label="ユーザー評価一覧を絞り込み">
+  <p class="section-note" style="margin:0">表示 <span id="rating-count">{total_n}</span> / {total_n} 機種</p>
+</div>
+<div class="related">
+  <a href="{href(dest, OUT / "index.html")}#guide">攻略カード一覧</a>
+  <a href="{href(dest, OUT / "攻略情報" / "スペック一覧.html")}">スペック一覧</a>
+</div>
+<div class="table-wrap">
+<table class="sheet sortable" id="ratings-table">
+<thead>
+<tr>
+<th data-sort-pref="asc" title="評価が高い順の順位">順位</th>
+<th>機種</th>
+<th data-sort-pref="desc" data-default-sort="desc" title="DMMユーザー評価（5点満点）">評価↓</th>
+<th data-sort-pref="desc" title="口コミ件数">件数</th>
+<th>メーカー</th>
+<th>タイプ</th>
+<th>出典</th>
+</tr>
+</thead>
+<tbody>
+{''.join(body_rows)}
+</tbody>
+</table>
+</div>
+<p class="foot">データ源: DMMぱちタウン → <code>python3 tools/fetch_dmm_user_ratings.py</code> → <code>攻略情報/ユーザー評価.json</code>。ページ再生成は <code>python3 tools/build_html.py</code>。</p>
+{filter_script}
+"""
+    page = shell(dest, "ユーザー評価一覧", "", body, wide=True)
+    write(dest, page)
+    return dest
+
+
 def build_specs_list_page(guide_out: dict[str, Path]) -> Path:
     """ソート可能な全機種スペック一覧ページを docs に出す。"""
     dest = OUT / "攻略情報" / "スペック一覧.html"
@@ -2474,6 +2665,7 @@ def build_specs_list_page(guide_out: dict[str, Path]) -> Path:
 </div>
 <div class="related">
   <a href="{href(dest, OUT / "index.html")}#guide">攻略カード一覧</a>
+  <a href="{href(dest, OUT / "攻略情報" / "ユーザー評価一覧.html")}">ユーザー評価が高い順</a>
 </div>
 <div class="table-wrap">
 <table class="sheet sortable" id="specs-table">
@@ -6870,7 +7062,7 @@ def build_index(
     </div>
   </div>
 </div>
-<p class="related"><a href="攻略情報/スペック一覧.html">全機種スペック一覧（ソート可）</a></p>
+<p class="related"><a href="攻略情報/スペック一覧.html">全機種スペック一覧（ソート可）</a> · <a href="攻略情報/ユーザー評価一覧.html">ユーザー評価が高い順</a></p>
 <div class="cards card-collapse" id="guide-cards" data-collapse-limit="3">{''.join(guide_html)}</div>
 <p class="foot">表示を作り直すときは <code>python3 tools/build_html.py</code></p>
 {card_collapse_script(3)}
@@ -7310,6 +7502,7 @@ def main(argv: list[str] | None = None) -> None:
         slot_cards_sorted,
     )
     build_specs_list_page(guide_out)
+    build_user_ratings_page(guide_out)
     # 攻略情報の盤面図解など、Markdown から参照する静的画像を docs へコピーする。
     guide_images = _paths.guides_dir() / "images"
     if guide_images.is_dir():

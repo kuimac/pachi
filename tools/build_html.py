@@ -4193,6 +4193,7 @@ def shell(from_file: Path, title: str, crumb: str, body: str, wide: bool = False
         ("店別", OUT / "店舗別収支" / "index.html", ""),
         ("攻略", OUT / "index.html", "#guide"),
         ("スマスロ", OUT / "index.html", "#slot"),
+        ("指示", OUT / "解説" / "指示一覧.html", ""),
     ]
     nav = "".join(
         f'<a href="{href(from_file, path, anchor)}">{label}</a>'
@@ -6843,20 +6844,51 @@ def build_index(
     write(dest, page)
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     global _PLAY_CACHE, _GUIDE_META_CACHE
+    import argparse
+
+    ap = argparse.ArgumentParser(description="Markdown/CSV → docs HTML")
+    ap.add_argument(
+        "--full",
+        action="store_true",
+        help="全HTMLを消してから再生成（既定は増分: 当日＋直近とハブ中心）",
+    )
+    ap.add_argument(
+        "--incremental",
+        action="store_true",
+        help="増分ビルド（台データ個別HTMLは既存を流用）",
+    )
+    ap.add_argument("--days", default="", help="カンマ区切り YYYY-MM-DD（増分の対象日）")
+    args = ap.parse_args(argv)
+    incremental = (not args.full) or args.incremental
+    if args.full:
+        incremental = False
+
     _PLAY_CACHE = None
     _GUIDE_META_CACHE = None
     built_at = refresh_pages_built_at()
-    print(f"pages built_at={built_at}（JST）")
-    for path in OUT.rglob("*.html"):
-        path.unlink()
+    mode_label = "incremental" if incremental else "full"
+    print(f"pages built_at={built_at}（JST） mode={mode_label}")
+    if not incremental:
+        for path in OUT.rglob("*.html"):
+            path.unlink()
 
     guide_sources = sorted((ROOT / "攻略情報").glob("*.md"))
     slot_sources = sorted(SLOT_DIR.glob("*.md")) if SLOT_DIR.is_dir() else []
     explain_dir = ROOT / "解説"
     explain_sources = sorted(explain_dir.glob("*.md")) if explain_dir.is_dir() else []
     day_stores = discover_day_stores()
+    from datetime import datetime as _dt, timedelta as _td
+    from zoneinfo import ZoneInfo as _TZ
+
+    today = _dt.now(_TZ("Asia/Tokyo")).date()
+    rebuild_days: set[str] | None = None
+    if incremental:
+        rebuild_days = {today.isoformat(), (today - _td(days=1)).isoformat()}
+        if args.days:
+            rebuild_days.update(d.strip() for d in args.days.split(",") if d.strip())
+        print(f"incremental rebuild_days={sorted(rebuild_days)}")
     store_names = load_store_names()
     for _, store, _ in day_stores:
         if store not in store_names:
@@ -6900,49 +6932,51 @@ def main() -> None:
             index_units = []
             for number, folder in units:
                 unit_page = OUT / store / key / number / "index.html"
-                csv_pages = []
-                for csv_path in sorted(folder.glob("*.csv")):
-                    csv_dest = unit_page.parent / f"{csv_path.stem}.html"
-                    build_csv_page(
-                        csv_path,
-                        csv_dest,
+                if not incremental:
+                    csv_pages = []
+                    for csv_path in sorted(folder.glob("*.csv")):
+                        csv_dest = unit_page.parent / f"{csv_path.stem}.html"
+                        build_csv_page(
+                            csv_path,
+                            csv_dest,
+                            store,
+                            name,
+                            number,
+                            unit_page,
+                            guide,
+                            spec,
+                            store_page,
+                        )
+                        csv_pages.append((csv_path.stem, csv_dest))
+                    build_unit_page(
                         store,
                         name,
                         number,
+                        folder,
                         unit_page,
+                        sibling_pages,
                         guide,
                         spec,
+                        csv_pages,
                         store_page,
                     )
-                    csv_pages.append((csv_path.stem, csv_dest))
-                build_unit_page(
-                    store,
-                    name,
-                    number,
-                    folder,
-                    unit_page,
-                    sibling_pages,
-                    guide,
-                    spec,
-                    csv_pages,
-                    store_page,
-                )
                 latest = {}
-                summary = folder / "大当り一覧.csv"
-                if summary.exists():
-                    _, rows = read_csv(summary)
-                    if rows:
-                        latest = dict(rows[-1])
-                estimated = estimate_rate_from_history(folder)
-                if estimated:
-                    latest["推定/250"] = str(estimated["text"])
-                    latest["推定raw"] = str(estimated["raw"])
-                measure = latest_measure(folder)
-                if measure:
-                    latest["実測/250"] = measure_display_text(measure)
-                    when = (measure.get("日時") or measure.get("日付") or "").strip()
-                    if when:
-                        latest["実測日時"] = when
+                if not incremental:
+                    summary = folder / "大当り一覧.csv"
+                    if summary.exists():
+                        _, rows = read_csv(summary)
+                        if rows:
+                            latest = dict(rows[-1])
+                    estimated = estimate_rate_from_history(folder)
+                    if estimated:
+                        latest["推定/250"] = str(estimated["text"])
+                        latest["推定raw"] = str(estimated["raw"])
+                    measure = latest_measure(folder)
+                    if measure:
+                        latest["実測/250"] = measure_display_text(measure)
+                        when = (measure.get("日時") or measure.get("日付") or "").strip()
+                        if when:
+                            latest["実測日時"] = when
                 index_units.append((number, unit_page, latest))
                 unit_map_base[number] = unit_page
             index_machines.append((name, guide, spec, index_units))
@@ -7001,6 +7035,7 @@ def main() -> None:
     store_judgments: dict[str, list[tuple[str, list[tuple[str, str, Path, str]]]]] = {}
     index_store_cards: list[tuple[str, str, str, Path, str]] = []
     for day, entries in stores_by_day.items():
+        do_rebuild = rebuild_days is None or day in rebuild_days
         day_store_cards: list[tuple[str, str, Path, str]] = []
         for _, store, folder in entries:
             detail_sources = [folder / name for name in DETAIL_ORDER if (folder / name).exists()]
@@ -7012,47 +7047,50 @@ def main() -> None:
             detail_pages: list[tuple[str, str, Path, str]] = []
             for source in detail_sources:
                 dest = OUT / day / store / f"{source.stem}.html"
-                build_markdown(
-                    source,
-                    dest,
-                    [
-                        ("Top", OUT / "index.html", ""),
-                        ("店舗", OUT / "index.html", "#stores"),
-                        (store, OUT / "店舗" / store / "index.html", ""),
-                        (date_label(day), OUT / day / "index.html", ""),
-                        (store, OUT / day / store / "index.html", ""),
-                    ],
-                    unit_map_for(dest),
-                    guide_out,
-                    spec_out,
-                    units_by_machine,
-                )
                 text = source.read_text(encoding="utf-8")
                 when = analysis_time_label(text, day)
+                if do_rebuild:
+                    build_markdown(
+                        source,
+                        dest,
+                        [
+                            ("Top", OUT / "index.html", ""),
+                            ("店舗", OUT / "index.html", "#stores"),
+                            (store, OUT / "店舗" / store / "index.html", ""),
+                            (date_label(day), OUT / day / "index.html", ""),
+                            (store, OUT / day / store / "index.html", ""),
+                        ],
+                        unit_map_for(dest),
+                        guide_out,
+                        spec_out,
+                        units_by_machine,
+                    )
                 detail_pages.append((source.stem, blurb(text), dest, when))
 
             judgment_pages = [row for row in detail_pages if row[0] in JUDGMENT_STEMS]
             store_judgments.setdefault(store, []).append((day, judgment_pages))
 
-            store_page = build_store_page(
-                day,
-                store,
-                detail_pages,
-                store_machine_index.get(store, []),
-            )
-            for csv_path in sorted(folder.glob("*.csv")):
-                if csv_path.stem in {"実測回転"} or ".local" in csv_path.name:
-                    continue
-                csv_dest = OUT / day / store / f"{csv_path.stem}.html"
-                build_raw_csv_page(
-                    csv_path,
-                    csv_dest,
-                    store=store,
-                    day=day,
-                    store_page=store_page,
-                    guides=guide_out,
-                    unit_map=unit_map_for(csv_dest),
+            store_page = OUT / day / store / "index.html"
+            if do_rebuild:
+                store_page = build_store_page(
+                    day,
+                    store,
+                    detail_pages,
+                    store_machine_index.get(store, []),
                 )
+                for csv_path in sorted(folder.glob("*.csv")):
+                    if csv_path.stem in {"実測回転"} or ".local" in csv_path.name:
+                        continue
+                    csv_dest = OUT / day / store / f"{csv_path.stem}.html"
+                    build_raw_csv_page(
+                        csv_path,
+                        csv_dest,
+                        store=store,
+                        day=day,
+                        store_page=store_page,
+                        guides=guide_out,
+                        unit_map=unit_map_for(csv_dest),
+                    )
             summary = " · ".join(label for label, *_ in detail_pages) or "詳細なし"
             store_when = next(
                 (when for *_, when in detail_pages if when != date_label(day)),
@@ -7061,28 +7099,28 @@ def main() -> None:
             day_store_cards.append((store, summary, store_page, store_when))
             index_store_cards.append((day, store, summary, store_page, store_when))
 
-        build_date_page(day, day_store_cards)
+        if do_rebuild:
+            build_date_page(day, day_store_cards)
 
-        # 日付直下の MD（店舗横断メモ・README・取得結果など）も HTML 化する。
-        # サイドメニューはソースの *.md をリンクするが、従来は店舗フォルダ分しか書いていなかった。
-        day_root = ROOT / day
-        if day_root.is_dir():
-            for source in sorted(day_root.glob("*.md")):
-                if ".local" in source.name:
-                    continue
-                dest = OUT / day / f"{source.stem}.html"
-                build_markdown(
-                    source,
-                    dest,
-                    [
-                        ("Top", OUT / "index.html", ""),
-                        (date_label(day), OUT / day / "index.html", ""),
-                    ],
-                    unit_map_for(dest),
-                    guide_out,
-                    spec_out,
-                    all_units_by_machine,
-                )
+            # 日付直下の MD（店舗横断メモ・README・取得結果など）も HTML 化する。
+            day_root = ROOT / day
+            if day_root.is_dir():
+                for source in sorted(day_root.glob("*.md")):
+                    if ".local" in source.name:
+                        continue
+                    dest = OUT / day / f"{source.stem}.html"
+                    build_markdown(
+                        source,
+                        dest,
+                        [
+                            ("Top", OUT / "index.html", ""),
+                            (date_label(day), OUT / day / "index.html", ""),
+                        ],
+                        unit_map_for(dest),
+                        guide_out,
+                        spec_out,
+                        all_units_by_machine,
+                    )
 
     # トップは新しい分析日時順で店舗カードを出す（日付ページと同じ見た目）
     def _when_sort_key(item: tuple[str, str, str, Path, str]) -> str:

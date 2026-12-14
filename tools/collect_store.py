@@ -282,12 +282,29 @@ def main() -> int:
     if rank:
         return rank
 
+    # 分析用派生CSV・台履歴append・機種スペック同期（AI不使用）
+    snap = load_units_snap(store)
+    fetched_at = str(snap.get("fetched_at") or now_tokyo().strftime("%Y-%m-%d %H:%M"))
+    export = run(
+        [
+            sys.executable,
+            "tools/analysis_exports.py",
+            "--store",
+            store,
+            "--day",
+            day,
+        ]
+    )
+    if export:
+        print(f"[warn] analysis_exports failed code={export}", flush=True)
+
     if args.publish:
         msg = f"Collect {store} {day} ({args.mode})"
-        pub = run(["./tools/publish.sh", msg])
+        pub = run(["./tools/publish.sh", msg, "--incremental"])
         if pub:
             return pub
 
+    _ = fetched_at  # snap 時刻は analysis_exports 側で now 補完可
     return 0
 
 

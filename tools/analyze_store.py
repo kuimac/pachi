@@ -760,10 +760,18 @@ BDは等価/28玉併記。線外は本命にしない。
         (out / name).write_text(body, encoding="utf-8")
         print(f"[ok] {store}: {out / name}")
 
+    # CSV→MD の一方向。派生CSVも同時出力（AI不介入）
+    try:
+        import analysis_exports as ax
+
+        ax.export_after_collect(store, day, fetched_at=now)
+    except Exception as e:  # noqa: BLE001
+        print(f"[warn] analysis_exports: {e}", flush=True)
+
     print(
         f"[done] {store} units={len(rows)} ceiling={len(ceiling_units)} "
         f"order={len(order)} first_hit_top={len(first_hit_top)} "
-        f"jackpot_top={len(jackpot_top)} mode={mode}"
+        f"jackpot_top={len(jackpot_top)} mode={mode} needs_ai=false"
     )
     return 0
 

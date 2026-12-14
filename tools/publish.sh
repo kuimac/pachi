@@ -1,16 +1,36 @@
 #!/usr/bin/env bash
-# 分析結果を docs に反映し、現在ブランチへ push して GitHub Pages を更新する。
-# build_html.py が店舗下層の全台一覧・出玉ランキングも最新 CSV で再生成する。
-# 攻略の設置店舗は全台CSVから更新してから HTML 化する。
-# navbar の「最終更新 YYYY-MM-DD HH:MM（JST）」は build_html 実行時刻で全ページ共通更新。
+# 分析結果を docs に反映する。
+#   ./tools/publish.sh "msg"                 # build + commit + push（増分）
+#   ./tools/publish.sh "msg" --build-only    # HTML生成のみ（commit/pushしない）
+#   ./tools/publish.sh "msg" --full          # 全HTML再生成して push
+#   ./tools/publish.sh "msg" --incremental   # 明示的に増分（既定）
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-MSG="${1:-}"
+MSG=""
+BUILD_ONLY=0
+FULL=0
+INCREMENTAL=1
+ARGS=()
+for a in "$@"; do
+  case "$a" in
+    --build-only) BUILD_ONLY=1 ;;
+    --full) FULL=1; INCREMENTAL=0 ;;
+    --incremental) INCREMENTAL=1; FULL=0 ;;
+    --push-only)
+      echo "use normal publish without --build-only to push" >&2
+      exit 2
+      ;;
+    *)
+      if [[ -z "$MSG" ]]; then MSG="$a"; else ARGS+=("$a"); fi
+      ;;
+  esac
+done
+
 if [[ -z "$MSG" ]]; then
-  echo "usage: ./tools/publish.sh \"Analyze <店舗> <YYYY-MM-DD> <mode>\"" >&2
+  echo "usage: ./tools/publish.sh \"Analyze <店舗> <YYYY-MM-DD> <mode>\" [--build-only|--full|--incremental]" >&2
   exit 2
 fi
 
@@ -18,8 +38,21 @@ PY=python3
 if [[ -x "$ROOT/.venv/bin/python" ]]; then
   PY="$ROOT/.venv/bin/python"
 fi
+
 "$PY" tools/update_guide_installs.py
-"$PY" tools/build_html.py
+
+BUILD_ARGS=()
+if [[ "$FULL" -eq 1 ]]; then
+  BUILD_ARGS+=(--full)
+else
+  BUILD_ARGS+=(--incremental)
+fi
+"$PY" tools/build_html.py "${BUILD_ARGS[@]}"
+
+if [[ "$BUILD_ONLY" -eq 1 ]]; then
+  echo "build-only: skipped commit/push. Pages local docs/ updated."
+  exit 0
+fi
 
 if git diff --quiet && git diff --cached --quiet && [[ -z "$(git ls-files --others --exclude-standard)" ]]; then
   echo "no changes to publish"
@@ -27,7 +60,6 @@ if git diff --quiet && git diff --cached --quiet && [[ -z "$(git ls-files --othe
 fi
 
 git add -A
-# 秘密・個人情報が混ざっていないか最低限確認（公開リポジトリ）
 if git diff --cached --name-only | grep -E '(^|/)\.env$|\.pem$|credentials\.json$|(^|/)プレイ履歴\.local\.md$|\.local\.md$|\.ck$' >/dev/null; then
   echo "refusing to commit secret/personal-like files" >&2
   git reset >/dev/null

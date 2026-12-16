@@ -12,3 +12,6 @@
 ## 分析
 
 詳細は `.cursor/skills/pachi-run/SKILL.md` と `.cursor/rules/pachi-analysis.mdc`。
+
+- データ取得で台入れ替えがあれば、店舗の台一覧を更新しチャットで表形式報告。
+- 「毎回／必ず／今後」系の運用指示は preferences に加え agent／skill にも記載。

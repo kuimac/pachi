@@ -47,6 +47,10 @@ GUIDE_ALIASES = {
     "ニュートキオv1": "PニュートキオV1",
     "大海物語5 arbc": "PA大海物語５ ARBC",
     "大海物語５ arbc": "PA大海物語５ ARBC",
+    "トラブルダークネス": "P ToLOVEるダークネス",
+    "とらぶるダークネス": "P ToLOVEるダークネス",
+    "とらぶる ダークネス": "P ToLOVEるダークネス",
+    "toloveるダークネス": "P ToLOVEるダークネス",
 }
 
 

@@ -2,6 +2,7 @@
 """攻略情報の「設置店舗」を全台CSVから更新する。
 
 各店の最新 `全台データ_*.csv` を読み、機種→店舗の対応を攻略 MD へ書く。
+中山UNO など DMM P-town 設置CSVがある店は、Site Seven 未収録機種も併記する。
 取得日時は prefetch snapshot / 生データ取得結果（Asia/Tokyo）。mtime は使わない。
 
 使い方:
@@ -22,7 +23,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-from paths import day_store_dir, guides_dir
+from paths import DATA_DAYS, DATA_STORES, day_store_dir, guides_dir
 GUIDE_DIR = guides_dir()
 SNAP_DIR = ROOT / "tools" / "prefetch_snapshots"
 SECTION = "設置店舗"
@@ -82,7 +83,18 @@ def store_fetch_at(store: str, day: str) -> str:
 
 def latest_all_unit_csvs() -> dict[str, tuple[str, Path]]:
     by_store: dict[str, list[tuple[str, Path]]] = defaultdict(list)
+    # data/stores/<店>/全台データ_*.csv
+    if DATA_STORES.is_dir():
+        for path in DATA_STORES.glob("*/全台データ_*.csv"):
+            by_store[path.parent.name].append((csv_day(path), path))
+    # data/days/YYYY-MM-DD/<店>/全台データ_*.csv
+    if DATA_DAYS.is_dir():
+        for path in DATA_DAYS.glob("*/**/全台データ_*.csv"):
+            by_store[path.parent.name].append((csv_day(path), path))
+    # 旧レイアウト互換
     for path in ROOT.glob("*/全台データ_*.csv"):
+        if path.parts[0] in {"data", "content", "HTML", "tools"}:
+            continue
         if path.parts[0].startswith("20"):
             continue
         by_store[path.parent.name].append((csv_day(path), path))
@@ -97,6 +109,46 @@ def latest_all_unit_csvs() -> dict[str, tuple[str, Path]]:
         items.sort()
         latest[store] = items[-1]
     return latest
+
+
+def latest_dmm_install_csvs() -> dict[str, tuple[str, Path]]:
+    """店→最新の DMM P-town 設置機種 CSV。"""
+    by_store: dict[str, list[tuple[str, Path]]] = defaultdict(list)
+    if DATA_STORES.is_dir():
+        for path in DATA_STORES.glob("*/dmm_ptown/設置機種_*.csv"):
+            by_store[path.parent.parent.name].append((csv_day(path), path))
+    for path in ROOT.glob("*/dmm_ptown/設置機種_*.csv"):
+        by_store[path.parent.parent.name].append((csv_day(path), path))
+    latest: dict[str, tuple[str, Path]] = {}
+    for store, items in by_store.items():
+        items = [(day, path) for day, path in items if day]
+        if not items:
+            continue
+        items.sort()
+        latest[store] = items[-1]
+    return latest
+
+
+def merge_store_row(
+    installs: dict[str, dict[str, dict[str, object]]],
+    *,
+    key: str,
+    store: str,
+    count: int,
+    fetched_at: str,
+    day: str,
+    csv_name: str,
+) -> None:
+    if count <= 0 or not key:
+        return
+    prev = installs[key].get(store)
+    if prev is None or int(count) > int(prev["count"]):
+        installs[key][store] = {
+            "count": count,
+            "fetched_at": fetched_at,
+            "day": day,
+            "csv_name": csv_name,
+        }
 
 
 def guide_keys(path: Path) -> set[str]:
@@ -134,16 +186,63 @@ def collect_installs() -> tuple[dict[str, dict[str, dict[str, object]]], str]:
             key = canon(name)
             counts[key] += 1
             names[key] = name
-            counts[re.sub(r"\s+", "", key)] += 0  # ensure variant key exists for lookup
         for key, count in counts.items():
-            if count <= 0:
+            merge_store_row(
+                installs,
+                key=key,
+                store=store,
+                count=count,
+                fetched_at=fetched,
+                day=day,
+                csv_name=names.get(key, ""),
+            )
+            merge_store_row(
+                installs,
+                key=re.sub(r"\s+", "", key),
+                store=store,
+                count=count,
+                fetched_at=fetched,
+                day=day,
+                csv_name=names.get(key, ""),
+            )
+
+    # DMM P-town 設置（Site Seven 未収録の穴埋め・中山UNO など）
+    for store, (day, path) in sorted(latest_dmm_install_csvs().items()):
+        max_day = max(max_day, day)
+        fetched = f"{day}（DMM P-town 設置機種・Asia/Tokyo）"
+        with path.open(encoding="utf-8-sig", newline="") as fh:
+            rows = list(csv.DictReader(fh))
+        for row in rows:
+            # パチのみ（スロは攻略別系統）
+            kind = (row.get("区分") or "").strip()
+            if kind and kind not in {"パチ", "パチンコ", "4パチ", "pachi"}:
                 continue
-            installs[key][store] = {
-                "count": count,
-                "fetched_at": fetched,
-                "day": day,
-                "csv_name": names.get(key, ""),
-            }
+            name = (row.get("機種") or "").strip()
+            if not name:
+                continue
+            try:
+                count = int(float(row.get("設置台数") or "0"))
+            except ValueError:
+                count = 0
+            key = canon(name)
+            merge_store_row(
+                installs,
+                key=key,
+                store=store,
+                count=count,
+                fetched_at=fetched,
+                day=day,
+                csv_name=name,
+            )
+            merge_store_row(
+                installs,
+                key=re.sub(r"\s+", "", key),
+                store=store,
+                count=count,
+                fetched_at=fetched,
+                day=day,
+                csv_name=name,
+            )
     return installs, max_day
 
 
@@ -155,12 +254,12 @@ def render_section(
     lines = [
         f"## {SECTION}",
         "",
-        "台入れ替えがあるため、各店の**全台データ取得時点**の設置。取得日時は Asia/Tokyo。",
+        "台入れ替えがあるため、各店の**データ取得時点**の設置。取得日時は Asia/Tokyo。",
         "",
     ]
     if not store_map:
         lines += [
-            f"直近の全台CSVにこの機種の設置は見当たらない（最終確認日: {checked}）。",
+            f"直近の全台／DMM設置CSVにこの機種の設置は見当たらない（最終確認日: {checked}）。",
             "",
         ]
         return "\n".join(lines)

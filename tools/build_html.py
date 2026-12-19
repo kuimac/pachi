@@ -2135,11 +2135,29 @@ def parse_guide_rates(text: str) -> dict[str, float | None]:
     }
 
 
+def _parse_border_cell(raw: str) -> float | None:
+    """攻略のボーダー欄。数値と範囲平均だけ採り、調査中などは None。"""
+    text = (raw or "").strip()
+    nums = [float(n) for n in re.findall(r"\d+(?:\.\d+)?", text)]
+    if not nums:
+        return None
+    if len(nums) >= 2 and re.search(r"[〜～~\-－]", text):
+        return round((nums[0] + nums[1]) / 2, 1)
+    return nums[0]
+
+
 def load_machine_borders() -> list[dict[str, object]]:
-    """攻略情報の等価ボーダー一覧。機種名サジェスト用。"""
+    """攻略情報の交換率別ボーダー。機種名サジェストと期待収支ツール用。"""
     guide_dir = _paths.guides_dir()
     if not guide_dir.is_dir():
         return []
+    rate_rows = (
+        ("border", r"4\.00円（等価）"),
+        ("border_28", r"3\.57円（28玉）"),
+        ("border_30", r"3\.33円（30玉）"),
+        ("border_33", r"3\.03円（33玉）"),
+        ("border_40", r"2\.50円（40玉）"),
+    )
     items: list[dict[str, object]] = []
     seen: set[str] = set()
     for path in sorted(guide_dir.glob("*.md")):
@@ -2147,26 +2165,29 @@ def load_machine_borders() -> list[dict[str, object]]:
         match = re.search(r"\|\s*4\.00円（等価）\s*\|\s*([^|]+)\|", text)
         if not match:
             continue
-        raw = match.group(1).strip()
-        nums = [float(n) for n in re.findall(r"\d+(?:\.\d+)?", raw)]
-        if not nums:
+        border = _parse_border_cell(match.group(1))
+        if border is None:
             continue
-        if len(nums) >= 2 and re.search(r"[〜～~\-－]", raw):
-            border = round((nums[0] + nums[1]) / 2, 1)
-        else:
-            border = nums[0]
         title = title_of(text, path.stem)
         key = re.sub(r"[:：]", ":", site_name(path.stem)).casefold()
         if key in seen:
             continue
         seen.add(key)
-        items.append(
-            {
-                "name": title,
-                "border": border,
-                "find": aliases_for(title),
-            }
-        )
+        row: dict[str, object] = {
+            "name": title,
+            "border": border,
+            "find": aliases_for(title),
+        }
+        for field, label in rate_rows:
+            if field == "border":
+                continue
+            found = re.search(rf"\|\s*{label}\s*\|\s*([^|]+)\|", text)
+            if not found:
+                continue
+            value = _parse_border_cell(found.group(1))
+            if value is not None:
+                row[field] = value
+        items.append(row)
     items.sort(key=lambda row: str(row["name"]))
     return items
 
@@ -3395,11 +3416,12 @@ def exchange_profit_markup(
         "<p class=\"calc-note\">店舗を選ぶと <strong>この店の交換率</strong> と貸出価格が自動で入る（あとから手で変えられる）。"
         "表の色付き列＝選択中の交換率、強調行＝実測回転率。"
         "貸出価格を選んでいるときは <strong>貸出価格込み</strong> で計算する。"
-        "ボーダーは <code>等価ボーダー × √(貸出単価 ÷ 交換単価)</code>。"
+        "ボーダーは攻略の交換率別の値を使う。表に無い交換率だけ、近い交換率から補う。"
+        "貸出が4円と違うときは <code>√(貸出単価 ÷ 4)</code> で補正する。"
         "期待差玉は <code>回転数 × (1000÷貸出単価) × (1/ボーダー − 1/回転率)</code>。"
-        "機種名で検索すると攻略情報の等価ボーダーが入る。</p>"
+        "機種名で検索すると、選択中の交換率のボーダーが入る。</p>"
         if not compact
-        else "<p class=\"calc-note\">店舗で交換率・貸出が自動反映。色付き列＝交換率、強調行＝実測回転率。</p>"
+        else "<p class=\"calc-note\">店舗で交換率・貸出が自動反映。ボーダーは選択中の交換率。色付き列＝交換率、強調行＝実測回転率。</p>"
     )
     spins_ui = ""
     if not compact:
@@ -3448,7 +3470,7 @@ def exchange_profit_markup(
   </div>
   <div class="calc-grid calc-grid-profit">
     <label class="calc-field">
-      <span>等価ボーダー</span>
+      <span id="profit-border-label">等価ボーダー</span>
       <input id="profit-border" type="number" inputmode="decimal" step="0.1" min="1" placeholder="機種を選ぶか手入力" autocomplete="off">
     </label>
     <label class="calc-field">
@@ -3468,7 +3490,7 @@ def exchange_profit_markup(
   <div class="calc-result" aria-live="polite">
     <div class="stat">
       <b id="profit-eq-border">—</b>
-      <span>等価ボーダー</span>
+      <span id="profit-eq-border-label">選択交換のボーダー</span>
     </div>
     <div class="stat">
       <b id="profit-focus-balls">—</b>
@@ -3534,7 +3556,10 @@ def exchange_profit_markup(
   const RATES = [16,17,18,19,20,21,22,23,24,25,26,27,28,29,30];
   let activeIndex = -1;
   let matches = [];
+  let selectedMachine = null;
   const STORAGE_KEY = 'pachi-profit-exchange';
+  const borderLabel = document.getElementById('profit-border-label');
+  const eqBorderLabel = document.getElementById('profit-eq-border-label');
 
 
   const num = (el) => {{
@@ -3552,8 +3577,67 @@ def exchange_profit_markup(
   }};
   const lendYenOrDefault = () => selectedLend() ?? 4;
   const lendIncluded = () => selectedLend() != null;
-  const borderAt = (borderEq, exchangeYen, lendYen) =>
-    borderEq * Math.sqrt(lendYen / exchangeYen);
+  const fmtBorder = (n) => {{
+    if (!Number.isFinite(n)) return '—';
+    return (Math.round(n * 10) / 10).toFixed(1);
+  }};
+  const rateLabel = (balls, lendYen) => {{
+    if (balls === 25 && Math.abs(lendYen - 4) < 0.02) return '等価ボーダー';
+    return `${{balls}}玉ボーダー`;
+  }};
+  const publishedPoints = (machine) => {{
+    if (!machine) return [];
+    const rows = [
+      [25, machine.border],
+      [28, machine.border_28],
+      [30, machine.border_30],
+      [33, machine.border_33],
+      [40, machine.border_40]
+    ];
+    return rows
+      .map(([balls, value]) => [balls, Number(value)])
+      .filter(([, value]) => Number.isFinite(value) && value > 0)
+      .sort((a, b) => a[0] - b[0]);
+  }};
+  const machineBaseBorder = (machine, balls) => {{
+    const pts = publishedPoints(machine);
+    if (!pts.length) return null;
+    const exact = pts.find(([pointBalls]) => pointBalls === balls);
+    if (exact) return exact[1];
+    if (pts.length >= 2) {{
+      let left = pts[0];
+      let right = pts[pts.length - 1];
+      if (balls < pts[0][0]) {{
+        left = pts[0];
+        right = pts[1];
+      }} else if (balls > pts[pts.length - 1][0]) {{
+        left = pts[pts.length - 2];
+        right = pts[pts.length - 1];
+      }} else {{
+        for (let i = 0; i < pts.length - 1; i += 1) {{
+          if (pts[i][0] <= balls && balls <= pts[i + 1][0]) {{
+            left = pts[i];
+            right = pts[i + 1];
+            break;
+          }}
+        }}
+      }}
+      const span = right[0] - left[0];
+      if (!span) return left[1];
+      return left[1] + (right[1] - left[1]) * ((balls - left[0]) / span);
+    }}
+    const only = pts[0];
+    return only[1] * Math.sqrt(yenOf(only[0]) / yenOf(balls));
+  }};
+  const borderAt = (borderEq, balls, lendYen, machine = selectedMachine) => {{
+    let base = null;
+    if (machine) base = machineBaseBorder(machine, balls);
+    if (base == null && borderEq != null && borderEq > 0) {{
+      base = borderEq * Math.sqrt(4 / yenOf(balls));
+    }}
+    if (base == null) return null;
+    return base * Math.sqrt(lendYen / 4);
+  }};
   const netBalls = (spins, rate, border, lendYen) =>
     spins * (1000 / lendYen) * (1 / border - 1 / rate);
   const lendLabelText = () => {{
@@ -3607,8 +3691,10 @@ def exchange_profit_markup(
       li.id = 'profit-opt-' + index;
       li.dataset.index = String(index);
       if (index === activeIndex) li.setAttribute('aria-selected', 'true');
+      const shown = borderAt(Number(m.border), selectedBalls(), lendYenOrDefault(), m);
+      const suggestBorder = shown != null ? fmtBorder(shown) : m.border;
       li.innerHTML = `<span class="suggest-name">${{m.name}}</span>`
-        + `<span class="suggest-border">${{m.border}}</span>`;
+        + `<span class="suggest-border">${{suggestBorder}}</span>`;
       li.addEventListener('mousedown', (event) => {{
         event.preventDefault();
         pickMachine(m);
@@ -3619,15 +3705,30 @@ def exchange_profit_markup(
     machineEl.setAttribute('aria-expanded', 'true');
   }};
 
+  const syncBorderField = () => {{
+    const focus = selectedBalls();
+    const lendYen = lendYenOrDefault();
+    const label = rateLabel(focus, lendYen);
+    if (borderLabel) borderLabel.textContent = selectedMachine ? label : '等価ボーダー';
+    if (eqBorderLabel) eqBorderLabel.textContent = label;
+    if (!selectedMachine) return;
+    const shown = borderAt(Number(selectedMachine.border), focus, lendYen);
+    if (shown != null) borderEl.value = fmtBorder(shown);
+    if (pickedEl) {{
+      const eq = borderAt(Number(selectedMachine.border), 25, 4);
+      pickedEl.hidden = false;
+      pickedEl.textContent = eq != null && Math.abs(shown - eq) >= 0.05
+        ? `${{selectedMachine.name}} → ${{label}} ${{fmtBorder(shown)}}（等価 ${{fmtBorder(eq)}}）`
+        : `${{selectedMachine.name}} → ${{label}} ${{fmtBorder(shown)}}`;
+    }}
+  }};
+
   const pickMachine = (m) => {{
     if (!m) return;
+    selectedMachine = m;
     if (machineEl) machineEl.value = m.name;
-    borderEl.value = String(m.border);
-    if (pickedEl) {{
-      pickedEl.hidden = false;
-      pickedEl.textContent = `${{m.name}} → 等価ボーダー ${{m.border}}`;
-    }}
     hideSuggest();
+    syncBorderField();
     render();
     rateEl.focus();
   }};
@@ -3683,7 +3784,8 @@ def exchange_profit_markup(
     const lendYen = lendYenOrDefault();
     const withLend = lendIncluded();
     body.innerHTML = '';
-    if (eqBorder) eqBorder.textContent = borderEq != null ? String(borderEq) : '—';
+    const focusBorder = borderAt(borderEq, focus, lendYen);
+    if (eqBorder) eqBorder.textContent = focusBorder != null ? fmtBorder(focusBorder) : '—';
     if (focusBalls) focusBalls.textContent = '—';
     if (focusYen) focusYen.textContent = '—';
     if (focusBalls) focusBalls.parentElement.classList.remove('good', 'bad');
@@ -3706,8 +3808,8 @@ def exchange_profit_markup(
     }}
     markFocusColumn();
 
-    if (borderEq == null || borderEq <= 0 || spins == null || spins <= 0) {{
-      body.innerHTML = '<tr><td colspan="6">機種を選ぶか等価ボーダーを入れると表が出ます。</td></tr>';
+    if (focusBorder == null || focusBorder <= 0 || spins == null || spins <= 0) {{
+      body.innerHTML = '<tr><td colspan="6">機種を選ぶかボーダーを入れると表が出ます。</td></tr>';
       return;
     }}
     if (caption) {{
@@ -3720,7 +3822,7 @@ def exchange_profit_markup(
     }}
 
     if (rate != null && rate > 0) {{
-      const borderFocus = borderAt(borderEq, focusYenValue, lendYen);
+      const borderFocus = focusBorder;
       const nFocus = netBalls(spins, rate, borderFocus, lendYen);
       const yFocus = nFocus * focusYenValue;
       if (focusBalls) {{
@@ -3760,8 +3862,8 @@ def exchange_profit_markup(
       tr.appendChild(th);
       for (const ex of EXCHANGES) {{
         const yen = yenOf(ex.balls);
-        const border = borderAt(borderEq, yen, lendYen);
-        const ballsNet = netBalls(spins, r, border, lendYen);
+        const border = borderAt(borderEq, ex.balls, lendYen);
+        const ballsNet = border != null && border > 0 ? netBalls(spins, r, border, lendYen) : NaN;
         const yenNet = ballsNet * yen;
         const td = document.createElement('td');
         td.dataset.balls = String(ex.balls);
@@ -3769,9 +3871,11 @@ def exchange_profit_markup(
         if (ex.balls === focus) td.classList.add('is-focus');
         td.innerHTML = `<span class="profit-balls">${{fmtBalls(ballsNet)}}</span>`
           + `<span class="profit-yen">${{fmtYen(yenNet)}}</span>`;
-        td.title = withLend
-          ? `ボーダー ${{border.toFixed(2)}} / 貸出価格込み ${{lendYen}}円`
-          : `ボーダー ${{border.toFixed(2)}}`;
+        td.title = border == null
+          ? 'ボーダーなし'
+          : (withLend
+            ? `ボーダー ${{border.toFixed(2)}} / 貸出価格込み ${{lendYen}}円`
+            : `ボーダー ${{border.toFixed(2)}}`);
         tr.appendChild(td);
       }}
       body.appendChild(tr);
@@ -3781,10 +3885,12 @@ def exchange_profit_markup(
 
   if (machineEl && suggestList) {{
     machineEl.addEventListener('input', () => {{
+      selectedMachine = null;
       if (pickedEl) {{
         pickedEl.hidden = true;
         pickedEl.textContent = '';
       }}
+      if (borderLabel) borderLabel.textContent = '等価ボーダー';
       showSuggest(filterMachines(machineEl.value));
     }});
     machineEl.addEventListener('focus', () => {{
@@ -3818,6 +3924,8 @@ def exchange_profit_markup(
     el.addEventListener('change', render);
   }});
   borderEl.addEventListener('input', () => {{
+    selectedMachine = null;
+    if (borderLabel) borderLabel.textContent = '等価ボーダー';
     if (pickedEl && !pickedEl.hidden) {{
       pickedEl.textContent = (pickedEl.textContent.split('→')[0] || '').trim()
         + (borderEl.value ? ` → 等価ボーダー ${{borderEl.value}}（手入力）` : '');
@@ -3881,6 +3989,7 @@ def exchange_profit_markup(
       // 店舗を選んだら必ずその店の交換率・貸出を反映（手入力の記憶より優先）
       applyStoreDefaults({{ pulse: true }});
       persist();
+      syncBorderField();
       render();
     }});
   }}
@@ -3890,11 +3999,13 @@ def exchange_profit_markup(
     if (storeEl && storeEl.value) setExchangeHint(storeEl.value, exchangeEl.value);
     else setExchangeHint('', null);
     persist();
+    syncBorderField();
     render();
   }});
   if (lendEl) {{
     lendEl.addEventListener('change', () => {{
       persist();
+      syncBorderField();
       render();
     }});
   }}
@@ -3916,6 +4027,8 @@ def exchange_profit_markup(
       if (existsLend) lendEl.value = String(saved.lend);
     }}
   }} catch (_) {{}}
+
+  syncBorderField();
 
   const calcInputs = ['calc-initial', 'calc-balls', 'calc-current']
     .map((id) => document.getElementById(id))

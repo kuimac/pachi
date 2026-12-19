@@ -14,6 +14,7 @@
 ![機種写真](images/machines/eグランベルム 249ver.jpg)
 
 出典: [DMM P-town eグランベルム 249ver](https://p-town.dmm.com/machines/5105)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -43,6 +44,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/eグランベルム 249ver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

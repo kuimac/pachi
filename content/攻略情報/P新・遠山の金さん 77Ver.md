@@ -14,6 +14,7 @@
 ![機種写真](images/machines/P新・遠山の金さん 77Ver.jpg)
 
 出典: [DMM P-town P新・遠山の金さん 77Ver](https://p-town.dmm.com/machines/4343)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -43,6 +44,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/P新・遠山の金さん 77Ver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

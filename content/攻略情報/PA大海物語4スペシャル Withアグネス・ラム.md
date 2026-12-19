@@ -14,6 +14,7 @@
 ![機種写真](images/machines/PA大海物語4スペシャル Withアグネス・ラム.jpg)
 
 出典: [DMM P-town PA大海物語4スペシャル Withアグネス・ラム](https://p-town.dmm.com/machines/3807)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -44,6 +45,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/PA大海物語4スペシャル Withアグネス・ラム-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

@@ -14,6 +14,7 @@
 ![機種写真](images/machines/Pシュタインズ・ゲート ゼロ.jpg)
 
 出典: [DMM P-town Pシュタインズ・ゲート ゼロ](https://p-town.dmm.com/machines/4659)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -45,6 +46,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/Pシュタインズ・ゲート ゼロ-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

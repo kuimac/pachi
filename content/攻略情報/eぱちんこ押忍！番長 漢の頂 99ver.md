@@ -14,6 +14,7 @@
 ![機種写真](images/machines/eぱちんこ押忍！番長 漢の頂 99ver.jpg)
 
 出典: [DMM P-town eぱちんこ押忍！番長 漢の頂 99ver](https://p-town.dmm.com/machines/5062)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -43,6 +44,8 @@ RUSH終了後は通常に戻ったら回転率で判断。初当りの約67%は3
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/eぱちんこ押忍！番長 漢の頂 99ver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

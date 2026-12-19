@@ -14,6 +14,7 @@
 ![機種写真](images/machines/PA花の慶次 裂 99ver.jpg)
 
 出典: [DMM P-town PA花の慶次 裂 99ver](https://p-town.dmm.com/machines/4704)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -45,6 +46,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/PA花の慶次 裂 99ver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

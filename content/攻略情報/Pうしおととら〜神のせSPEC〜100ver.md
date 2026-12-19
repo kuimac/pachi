@@ -14,6 +14,7 @@
 ![機種写真](images/machines/Pうしおととら〜神のせSPEC〜100ver.jpg)
 
 出典: [DMM P-town Pうしおととら〜神のせSPEC〜100ver](https://p-town.dmm.com/machines/5074)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -43,6 +44,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/Pうしおととら〜神のせSPEC〜100ver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

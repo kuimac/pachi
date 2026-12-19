@@ -14,6 +14,7 @@
 ![機種写真](images/machines/Pネオモンスターハウス99Ver.jpg)
 
 出典: [DMM P-town Pネオモンスターハウス99Ver](https://p-town.dmm.com/machines/4698)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -43,6 +44,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/Pネオモンスターハウス99Ver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

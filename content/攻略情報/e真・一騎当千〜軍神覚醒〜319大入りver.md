@@ -14,6 +14,7 @@
 ![機種写真](images/machines/e真・一騎当千〜軍神覚醒〜319大入りver.jpg)
 
 出典: [DMM P-town e真・一騎当千〜軍神覚醒〜319大入りver](https://p-town.dmm.com/machines/4844)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -43,6 +44,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/e真・一騎当千〜軍神覚醒〜319大入りver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

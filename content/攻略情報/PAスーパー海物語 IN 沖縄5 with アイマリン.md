@@ -14,6 +14,7 @@
 ![機種写真](images/machines/PAスーパー海物語 IN 沖縄5 with アイマリン.jpg)
 
 出典: [DMM P-town PAスーパー海物語 IN 沖縄5 with アイマリン](https://p-town.dmm.com/machines/3934)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -44,6 +45,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/PAスーパー海物語 IN 沖縄5 with アイマリン-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

@@ -14,6 +14,7 @@
 ![機種写真](images/machines/ぱちんこ シン・エヴァンゲリオン Type レイ.jpg)
 
 出典: [DMM P-town ぱちんこ シン・エヴァンゲリオン Type レイ](https://p-town.dmm.com/machines/4452)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -46,6 +47,8 @@ RUSH終了後は通常に戻ったら回転率で判断。
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/ぱちんこ シン・エヴァンゲリオン Type レイ-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

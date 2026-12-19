@@ -14,6 +14,7 @@
 ![機種写真](images/machines/PA野生の王国Ⅵ.jpg)
 
 出典: [DMM P-town PA野生の王国Ⅵ](https://p-town.dmm.com/machines/4922)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -44,6 +45,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/PA野生の王国Ⅵ-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

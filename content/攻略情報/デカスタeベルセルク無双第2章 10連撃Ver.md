@@ -14,6 +14,7 @@
 ![機種写真](images/machines/デカスタeベルセルク無双第2章 10連撃Ver.jpg)
 
 出典: [DMM P-town デカスタeベルセルク無双第2章 10連撃Ver](https://p-town.dmm.com/machines/5052)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -43,6 +44,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/デカスタeベルセルク無双第2章 10連撃Ver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

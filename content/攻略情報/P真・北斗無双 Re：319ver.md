@@ -14,6 +14,7 @@
 ![機種写真](images/machines/P真・北斗無双 Re：319ver.jpg)
 
 出典: [DMM P-town P真・北斗無双 Re：319ver](https://p-town.dmm.com/machines/4055)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -43,6 +44,8 @@ Re：319。ドデカSTART版とは別スペック。
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/P真・北斗無双 Re：319ver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

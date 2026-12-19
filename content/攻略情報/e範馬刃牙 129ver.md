@@ -14,6 +14,7 @@
 ![機種写真](images/machines/e範馬刃牙 129ver.jpg)
 
 出典: [DMM P-town e範馬刃牙 129ver](https://p-town.dmm.com/machines/5083)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -44,6 +45,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/e範馬刃牙 129ver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

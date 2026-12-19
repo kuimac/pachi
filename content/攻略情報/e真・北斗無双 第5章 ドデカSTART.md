@@ -14,6 +14,7 @@
 ![機種写真](images/machines/e真・北斗無双 第5章 ドデカSTART.jpg)
 
 出典: [DMM P-town e真・北斗無双 第5章 ドデカSTART](https://p-town.dmm.com/machines/4758)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -45,6 +46,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/e真・北斗無双 第5章 ドデカSTART-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

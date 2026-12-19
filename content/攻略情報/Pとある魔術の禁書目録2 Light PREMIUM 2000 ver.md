@@ -14,6 +14,7 @@
 ![機種写真](images/machines/Pとある魔術の禁書目録2 Light PREMIUM 2000 ver.jpg)
 
 出典: [DMM P-town Pとある魔術の禁書目録2 Light PREMIUM 2000 ver](https://p-town.dmm.com/machines/4728)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -45,6 +46,8 @@ RUSH/LT終了後は通常に戻ったら回転率で判断。
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/Pとある魔術の禁書目録2 Light PREMIUM 2000 ver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 
@@ -148,6 +151,8 @@ Pとある魔術の禁書目録2 Light PREMIUM 2000 verはP機 / 甘デジ / LT 
 | 店舗 | 台数 | データ取得日時 |
 | --- | --- | --- |
 | 中山UNO | 1 | 2026-12-19（DMM P-town 設置機種・Asia/Tokyo） |
+| 楽園渋谷道玄坂店 | 4 | 2026-12-19 15:05（Asia/Tokyo） |
+| 楽園渋谷駅前店 | 4 | 2026-12-19 15:04（Asia/Tokyo） |
 
 ## 注意
 

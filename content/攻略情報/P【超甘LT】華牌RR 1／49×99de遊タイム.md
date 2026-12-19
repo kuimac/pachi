@@ -14,6 +14,7 @@
 ![機種写真](images/machines/P【超甘LT】華牌RR 1／49×99de遊タイム.jpg)
 
 出典: [DMM P-town P【超甘LT】華牌RR 1／49×99de遊タイム](https://p-town.dmm.com/machines/4934)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -43,6 +44,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/P【超甘LT】華牌RR 1／49×99de遊タイム-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

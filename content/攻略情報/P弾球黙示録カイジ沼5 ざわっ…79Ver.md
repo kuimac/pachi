@@ -14,6 +14,7 @@
 ![機種写真](images/machines/P弾球黙示録カイジ沼5 ざわっ…79Ver.jpg)
 
 出典: [DMM P-town P弾球黙示録カイジ沼5 ざわっ…79Ver](https://p-town.dmm.com/machines/4630)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -44,6 +45,8 @@ RUSH終了後は通常に戻ったら回転率で判断。RUSH非突入時は黙
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/P弾球黙示録カイジ沼5 ざわっ…79Ver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

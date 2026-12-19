@@ -14,6 +14,7 @@
 ![機種写真](images/machines/P海物語 極JAPAN.jpg)
 
 出典: [DMM P-town P海物語 極JAPAN](https://p-town.dmm.com/machines/4759)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -44,6 +45,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/P海物語 極JAPAN-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

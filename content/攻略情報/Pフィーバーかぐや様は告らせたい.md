@@ -14,6 +14,7 @@
 ![機種写真](images/machines/Pフィーバーかぐや様は告らせたい.jpg)
 
 出典: [DMM P-town Pフィーバーかぐや様は告らせたい](https://p-town.dmm.com/machines/4416)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -45,6 +46,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/Pフィーバーかぐや様は告らせたい-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

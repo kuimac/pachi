@@ -14,6 +14,7 @@
 ![機種写真](images/machines/P魔法少女まどか☆マギカ３ LM3.jpg)
 
 出典: [DMM P-town P魔法少女まどか☆マギカ３ LM3](https://p-town.dmm.com/machines/4576)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -47,6 +48,8 @@ RUSH中のワルプルギス成功でLT。終了後は通常に戻ったら回�
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/P魔法少女まどか☆マギカ３ LM3-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

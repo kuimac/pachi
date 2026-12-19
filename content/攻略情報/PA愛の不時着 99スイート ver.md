@@ -14,6 +14,7 @@
 ![機種写真](images/machines/PA愛の不時着 99スイート ver.jpg)
 
 出典: [DMM P-town PA愛の不時着 99スイート ver](https://p-town.dmm.com/machines/5050)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -45,6 +46,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/PA愛の不時着 99スイート ver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

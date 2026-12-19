@@ -14,6 +14,7 @@
 ![機種写真](images/machines/PA新海物語.jpg)
 
 出典: [DMM P-town PA新海物語](https://p-town.dmm.com/machines/4177)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -45,6 +46,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/PA新海物語-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

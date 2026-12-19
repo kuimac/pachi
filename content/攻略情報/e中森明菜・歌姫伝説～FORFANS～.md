@@ -14,6 +14,7 @@
 ![機種写真](images/machines/e中森明菜・歌姫伝説～FORFANS～.jpg)
 
 出典: [DMM P-town e中森明菜・歌姫伝説～FORFANS～](https://p-town.dmm.com/machines/5085)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -46,6 +47,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/e中森明菜・歌姫伝説～FORFANS～-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

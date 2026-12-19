@@ -14,6 +14,7 @@
 ![機種写真](images/machines/Pフィーバーうたわれるもの LT-Light ver.jpg)
 
 出典: [DMM P-town Pフィーバーうたわれるもの LT-Light ver](https://p-town.dmm.com/machines/4917)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -45,6 +46,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/Pフィーバーうたわれるもの LT-Light ver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

@@ -14,6 +14,7 @@
 ![機種写真](images/machines/PA大海物語Withアグネス・ラム Premium Edition.jpg)
 
 出典: [DMM P-town PA大海物語Withアグネス・ラム Premium Edition](https://p-town.dmm.com/machines/5058)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -44,6 +45,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/PA大海物語Withアグネス・ラム Premium Edition-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 
@@ -160,12 +163,14 @@ PA大海物語Withアグネス・ラム Premium EditionはP機 / 甘デジ / ST 
 
 | 店舗 | 台数 | データ取得日時 |
 | --- | --- | --- |
+| エスパス日拓渋谷駅前新館 | 3 | 2026-12-19 15:06（Asia/Tokyo） |
 | エスパス日拓西武新宿駅前店 | 2 | 2026-11-15 13:32（Asia/Tokyo） |
 | 中山UNO | 4 | 2026-12-19（DMM P-town 設置機種・Asia/Tokyo） |
 | 中山ZoRoN | 4 | 2026-11-14 12:31（Asia/Tokyo） |
 | 楽園池袋店 | 16 | 2026-11-28 16:05（Asia/Tokyo） |
 | 楽園池袋店グリーンサイド | 4 | 2026-11-28 16:07（Asia/Tokyo） |
-| 楽園渋谷道玄坂店 | 4 | 2026-11-13 16:35（Asia/Tokyo） |
+| 楽園渋谷道玄坂店 | 4 | 2026-12-19 15:05（Asia/Tokyo） |
+| 楽園渋谷駅前店 | 5 | 2026-12-19 15:04（Asia/Tokyo） |
 | 楽園町田店 | 5 | 2026-12-13 12:35（Asia/Tokyo） |
 
 ## 注意

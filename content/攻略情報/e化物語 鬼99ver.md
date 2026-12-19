@@ -14,6 +14,7 @@
 ![機種写真](images/machines/e化物語 鬼99ver.jpg)
 
 出典: [DMM P-town e化物語 鬼99ver](https://p-town.dmm.com/machines/4987)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -44,6 +45,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/e化物語 鬼99ver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

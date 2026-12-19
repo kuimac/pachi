@@ -14,6 +14,7 @@
 ![機種写真](images/machines/eフィーバー戦姫絶唱シンフォギア4 キャロルver.jpg)
 
 出典: [DMM P-town eフィーバー戦姫絶唱シンフォギア4 キャロルver](https://p-town.dmm.com/machines/4684)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -43,6 +44,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/eフィーバー戦姫絶唱シンフォギア4 キャロルver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

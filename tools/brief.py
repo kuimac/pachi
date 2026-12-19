@@ -51,6 +51,21 @@ GUIDE_ALIASES = {
     "とらぶるダークネス": "P ToLOVEるダークネス",
     "とらぶる ダークネス": "P ToLOVEるダークネス",
     "toloveるダークネス": "P ToLOVEるダークネス",
+    "steins;gate0 n3": "デカスタPシュタインズ・ゲート ゼロ まゆしぃば〜じょん",
+    "steins；gate0 n3": "デカスタPシュタインズ・ゲート ゼロ まゆしぃば〜じょん",
+    "かぐや様は告らせたいyg": "PAF.かぐや様は告らせたいYG",
+    "フィーバークィーンii 新台": "PAフィーバークィーンII 新台Ver.",
+    "沖縄5 ytc": "Pスーパー海物語 IN 沖縄5 夜桜超旋風",
+    "沖縄５ ytc": "Pスーパー海物語 IN 沖縄5 夜桜超旋風",
+    "沖縄5 ltv": "Pスーパー海物語ＩＮ沖縄５ LTV",
+    "沖縄５ ltv": "Pスーパー海物語ＩＮ沖縄５ LTV",
+    "グランベルム-プリンセプスのふたり- 249": "eグランベルム 249ver",
+    "番長-漢の頂- 甘デジ": "eぱちんこ押忍！番長 漢の頂 99ver",
+    "押忍！番長-漢の頂- 甘デジ": "P押忍！番長-漢の頂- 甘デジVer.",
+    "超電磁砲ltrsy": "eとある科学の超電磁砲LTRSY",
+    "ソードアート・オンラインk12": "eぱちんこソードアート・オンラインK12",
+    "コードギアス　反逆のルルーシュba": "Pコードギアス　反逆のルルーシュbA",
+    "コードギアス 反逆のルルーシュba": "Pコードギアス　反逆のルルーシュbA",
 }
 
 
@@ -184,12 +199,25 @@ def load_guides() -> dict[str, dict]:
     return guides
 
 
+def compact_name(name: str) -> str:
+    """空白・末尾ピリオド・☆を落として同一機の表記ゆれを吸収する。"""
+    s = norm(name).replace("☆", "").replace("★", "")
+    s = re.sub(r"\s+", "", s)
+    return s.rstrip(".")
+
+
 def match_guide(model: str, guides: dict[str, dict]) -> dict | None:
     if model in guides:
         return guides[model]
     n = norm(model)
     if n in guides:
         return guides[n]
+    compact = compact_name(model)
+    for key, meta in guides.items():
+        if key != meta.get("name"):
+            continue
+        if compact_name(meta["name"]) == compact:
+            return meta
     best = None
     best_score = 0
     seen: set[int] = set()
@@ -199,19 +227,33 @@ def match_guide(model: str, guides: dict[str, dict]) -> dict | None:
         if key != meta.get("name"):
             continue
         seen.add(id(meta))
-        kn = norm(meta["name"])
-        if len(kn) < 6:
+        kn = compact_name(meta["name"])
+        if len(kn) < 8:
             continue
-        if kn in n or n in kn:
-            score = min(len(kn), len(n))
+        # 短い別名が長い別機種名に吸われないよう、包含は双方が十分長いときだけ
+        if kn in compact or compact in kn:
+            if min(len(kn), len(compact)) < 12:
+                continue
+            # カフェテラス vs ヒロインズ、東リベ vs 聖夜 のように片方が他方の拡張なら不一致
+            longer, shorter = (kn, compact) if len(kn) >= len(compact) else (compact, kn)
+            extra = longer.replace(shorter, "", 1)
+            if extra and extra not in {"ver", "ver.", "の"}:
+                continue
+            score = min(len(kn), len(compact))
             if score > best_score:
                 best_score = score
                 best = meta
     if best_score >= 12:
         return best
     for alias, full in GUIDE_ALIASES.items():
-        if alias in n and (full in guides or norm(full) in guides):
-            return guides.get(full) or guides.get(norm(full))
+        alias_n = norm(alias)
+        if alias_n in n or compact_name(alias) in compact:
+            if full in guides or norm(full) in guides:
+                return guides.get(full) or guides.get(norm(full))
+            # エイリアス先がこれから追加する攻略名のときも compact で探す
+            for meta in guides.values():
+                if compact_name(meta.get("name") or "") == compact_name(full):
+                    return meta
     return None
 
 

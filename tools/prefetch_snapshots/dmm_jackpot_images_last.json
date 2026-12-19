@@ -1,93 +1,32 @@
 {
   "ok": true,
   "blocked": false,
-  "fetched_at": "2026-12-08 18:03 JST",
-  "guides_total": 173,
-  "image_files": 321,
-  "detail_files": 160,
-  "flow_files": 161,
-  "detail_linked": 160,
-  "flow_linked": 161,
-  "guides_fully_linked": 160,
-  "failed_or_partial": [
+  "blocked_error": null,
+  "dry_run": false,
+  "guides_considered": 1,
+  "images_fetched": 2,
+  "images_linked": 2,
+  "guides_failed": 0,
+  "guides_skipped_existing": 0,
+  "detail_fetched": 1,
+  "flow_fetched": 1,
+  "detail_linked": 1,
+  "flow_linked": 1,
+  "results": [
     {
-      "guide": "P Re：ゼロから始める異世界生活season2 A10(129ver).md",
-      "detail": false,
-      "flow": false,
-      "machine_id": null
-    },
-    {
-      "guide": "PAスーパー海物語ＩＮ沖縄５ SBA.md",
-      "detail": false,
-      "flow": false,
-      "machine_id": null
-    },
-    {
-      "guide": "PAスーパー海物語ＩＮ沖縄５ YBA.md",
-      "detail": false,
-      "flow": false,
-      "machine_id": null
-    },
-    {
-      "guide": "PA大海物語アグネスプレミアRBA.md",
-      "detail": false,
-      "flow": false,
-      "machine_id": null
-    },
-    {
-      "guide": "PA大海物語５ ARBC.md",
-      "detail": false,
-      "flow": false,
-      "machine_id": null
-    },
-    {
-      "guide": "PF.機動戦士ガンダムユニコーンb.md",
-      "detail": false,
-      "flow": false,
-      "machine_id": null
-    },
-    {
-      "guide": "PF.炎炎ノ消防隊G.md",
-      "detail": false,
-      "flow": false,
-      "machine_id": null
-    },
-    {
-      "guide": "Pうる星やつら２ L2-K.md",
-      "detail": false,
-      "flow": false,
-      "machine_id": null
-    },
-    {
-      "guide": "Pニュートキオ ハカマタイプ.md",
-      "detail": false,
-      "flow": true,
-      "machine_id": "3899"
-    },
-    {
-      "guide": "PニュートキオV1.md",
-      "detail": false,
-      "flow": false,
-      "machine_id": null
-    },
-    {
-      "guide": "P真北斗無双FWQG.md",
-      "detail": false,
-      "flow": false,
-      "machine_id": null
-    },
-    {
-      "guide": "e Re：ゼロから始める異世界生活 season2 M13.md",
-      "detail": false,
-      "flow": false,
-      "machine_id": null
-    },
-    {
-      "guide": "e甲鉄城のカバネリ2 SCEA.md",
-      "detail": false,
-      "flow": false,
-      "machine_id": null
+      "guide": "PAフィーバークィーンII 新台Ver..md",
+      "stem": "PAフィーバークィーンII 新台Ver.",
+      "machine_id": "4995",
+      "machine_url": "https://p-town.dmm.com/machines/4995",
+      "match_method": "guide_link",
+      "dmm_title": "PフィーバークィーンⅡ",
+      "fetched_detail": true,
+      "fetched_flow": true,
+      "linked_detail": true,
+      "linked_flow": true,
+      "skipped_existing": false,
+      "failed": false,
+      "errors": []
     }
-  ],
-  "notes": "Cloudflare未ブロック。基板コード違い・DMM非掲載・hit_rate欠落は失敗としてプレースホルダのまま。"
+  ]
 }

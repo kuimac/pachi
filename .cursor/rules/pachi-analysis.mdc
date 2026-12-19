@@ -6,9 +6,9 @@ alwaysApply: true
 # 店舗分析ルール
 
 - 4円全台。天井／遊タイムは落とさない（`天井ある台`必須）。
-- 機種名＋台番号。通常測り順必須。おすすめは先入観なし。
-- **収集・分析・確率・派生CSVはスクリプト**（`run_pachi` / `hourly_update` / `analysis_exports`）。AIは MD・攻略・台CSV・`docs/` を開かない。
-- 読んでよいのは stdout JSON と `1時間おすすめ_*.csv` 等の要約CSV。`needs_ai=false` なら完了。exit 2 だけ例外確認。
+- 機種名＋台番号。通常測り順必須。おすすめは先入観なし。追加でプレイ結果を見ないおすすめと見たおすすめを各10台。
+- **収集・分析・確率・派生CSVはスクリプト**（`run_pachi` / `hourly_update` / `analysis_exports`）。AIは MD・攻略・台CSV・`docs/` を開かない。見たおすすめのときだけプレイ結果・日次収支を読む。
+- 読んでよいのは stdout JSON と `1時間おすすめ_*.csv` 等の要約CSV。`needs_ai=false` なら完了。exit 2 だけ例外確認。見ないおすすめは台データ・期待値・スペックだけ。
 - 指示の対応表は `解説/指示一覧.md`（Pages navbar「指示」）。
 - 1店は `--store`、複数は `--stores`（内部1店ずつ）。
 - BDは4パチ250玉基準・等価と28玉併記。天井台に座る基準を書く。

@@ -1,15 +1,15 @@
 {
   "store": "中山UNO",
   "ok": true,
-  "fetched_at": "2026-12-17 18:10",
-  "day": "2026-12-17",
+  "fetched_at": "2026-12-19 14:31",
+  "day": "2026-12-19",
   "models": 51,
   "units": 207,
   "rate": "4パチ",
   "errors": [],
   "retries_used": 0,
   "catalog_models": 51,
-  "csv": "data/stores/中山UNO/全台データ_2026-12-17.csv",
+  "csv": "data/stores/中山UNO/全台データ_2026-12-19.csv",
   "model_names": [
     "P Re：ゼロから始める異世界生活season2 A10(129ver)",
     "PAスーパー海物語ＩＮ沖縄５ SBA",

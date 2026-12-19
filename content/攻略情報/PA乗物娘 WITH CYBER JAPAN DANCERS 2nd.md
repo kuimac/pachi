@@ -14,6 +14,7 @@
 ![機種写真](images/machines/PA乗物娘 WITH CYBER JAPAN DANCERS 2nd.jpg)
 
 出典: [DMM P-town PA乗物娘 WITH CYBER JAPAN DANCERS 2nd](https://p-town.dmm.com/machines/4960)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -45,6 +46,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/PA乗物娘 WITH CYBER JAPAN DANCERS 2nd-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

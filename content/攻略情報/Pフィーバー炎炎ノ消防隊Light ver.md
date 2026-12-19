@@ -14,6 +14,7 @@
 ![機種写真](images/machines/Pフィーバー炎炎ノ消防隊Light ver.jpg)
 
 出典: [DMM P-town Pフィーバー炎炎ノ消防隊Light ver](https://p-town.dmm.com/machines/4543)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -45,6 +46,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/Pフィーバー炎炎ノ消防隊Light ver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

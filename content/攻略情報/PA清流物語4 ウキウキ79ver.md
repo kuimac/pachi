@@ -14,6 +14,7 @@
 ![機種写真](images/machines/PA清流物語4 ウキウキ79ver.jpg)
 
 出典: [DMM P-town PA清流物語4 ウキウキ79ver](https://p-town.dmm.com/machines/4919)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -42,6 +43,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/PA清流物語4 ウキウキ79ver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

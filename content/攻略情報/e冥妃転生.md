@@ -14,6 +14,7 @@
 ![機種写真](images/machines/e冥妃転生.jpg)
 
 出典: [DMM P-town e冥妃転生](https://p-town.dmm.com/machines/4997)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -41,6 +42,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/e冥妃転生-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

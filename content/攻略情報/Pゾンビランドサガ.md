@@ -14,6 +14,7 @@
 ![機種写真](images/machines/Pゾンビランドサガ.jpg)
 
 出典: [DMM P-town Pゾンビランドサガ](https://p-town.dmm.com/machines/4764)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -42,6 +43,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/Pゾンビランドサガ-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

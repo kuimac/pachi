@@ -14,6 +14,7 @@
 ![機種写真](images/machines/PA花の慶次〜傾奇一転 87ver.jpg)
 
 出典: [DMM P-town PA花の慶次〜傾奇一転 87ver](https://p-town.dmm.com/machines/5023)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -45,6 +46,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/PA花の慶次〜傾奇一転 87ver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

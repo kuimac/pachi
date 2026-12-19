@@ -14,6 +14,7 @@
 ![機種写真](images/machines/Pバンドリ！ Light ver.jpg)
 
 出典: [DMM P-town Pバンドリ！ Light ver](https://p-town.dmm.com/machines/4726)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -43,6 +44,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/Pバンドリ！ Light ver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 
@@ -144,7 +147,7 @@ Pバンドリ！ Light verはP機 / 甘デジ / STの台。通常の当たりや
 
 | 店舗 | 台数 | データ取得日時 |
 | --- | --- | --- |
-| 楽園渋谷駅前店 | 5 | 2026-11-13 09:57〜09:59（Asia/Tokyo） |
+| 楽園渋谷駅前店 | 2 | 2026-12-19 15:04（Asia/Tokyo） |
 
 ## 注意
 

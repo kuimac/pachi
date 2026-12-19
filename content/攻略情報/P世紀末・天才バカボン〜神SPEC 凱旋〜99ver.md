@@ -14,6 +14,7 @@
 ![機種写真](images/machines/P世紀末・天才バカボン〜神SPEC 凱旋〜99ver.jpg)
 
 出典: [DMM P-town P世紀末・天才バカボン〜神SPEC 凱旋〜99ver](https://p-town.dmm.com/machines/4703)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -45,6 +46,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/P世紀末・天才バカボン〜神SPEC 凱旋〜99ver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

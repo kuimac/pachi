@@ -14,6 +14,7 @@
 ![機種写真](images/machines/P009 RE:CYBORG ACCELERATOR EDITION.jpg)
 
 出典: [DMM P-town P009 RE:CYBORG ACCELERATOR EDITION](https://p-town.dmm.com/machines/4000)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -42,6 +43,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/P009 RE:CYBORG ACCELERATOR EDITION-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

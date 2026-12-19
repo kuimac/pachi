@@ -14,6 +14,7 @@
 ![機種写真](images/machines/P咲-Saki-全国編 テンパイ即リーver.jpg)
 
 出典: [DMM P-town P咲-Saki-全国編 テンパイ即リーver](https://p-town.dmm.com/machines/4507)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -42,6 +43,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/P咲-Saki-全国編 テンパイ即リーver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

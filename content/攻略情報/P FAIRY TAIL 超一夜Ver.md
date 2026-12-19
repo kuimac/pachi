@@ -14,6 +14,7 @@
 ![機種写真](images/machines/P FAIRY TAIL 超一夜Ver.jpg)
 
 出典: [DMM P-town P FAIRY TAIL 超一夜Ver](https://p-town.dmm.com/machines/4866)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -45,6 +46,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/P FAIRY TAIL 超一夜Ver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

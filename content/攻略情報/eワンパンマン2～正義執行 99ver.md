@@ -14,6 +14,7 @@
 ![機種写真](images/machines/eワンパンマン2～正義執行 99ver.jpg)
 
 出典: [DMM P-town eワンパンマン2～正義執行 99ver](https://p-town.dmm.com/machines/5123)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -43,6 +44,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/eワンパンマン2～正義執行 99ver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

@@ -14,6 +14,7 @@
 ![機種写真](images/machines/eリング 最恐領域.jpg)
 
 出典: [DMM P-town eリング 最恐領域](https://p-town.dmm.com/machines/4994)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -39,6 +40,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/eリング 最恐領域-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

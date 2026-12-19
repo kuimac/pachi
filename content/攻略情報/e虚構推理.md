@@ -14,6 +14,7 @@
 ![機種写真](images/machines/e虚構推理.jpg)
 
 出典: [DMM P-town e虚構推理](https://p-town.dmm.com/machines/5039)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -44,6 +45,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/e虚構推理-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

@@ -15,6 +15,7 @@
 ![機種写真](images/machines/e魔法少女リリカルなのは.jpg)
 
 出典: [DMM P-town e魔法少女リリカルなのは](https://p-town.dmm.com/machines/5017)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -60,6 +61,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/e魔法少女リリカルなのは-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

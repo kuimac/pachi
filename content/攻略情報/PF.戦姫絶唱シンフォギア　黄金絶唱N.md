@@ -15,6 +15,7 @@
 ![機種写真](images/machines/PF.戦姫絶唱シンフォギア　黄金絶唱N.jpg)
 
 出典: [DMM P-town PF.戦姫絶唱シンフォギア　黄金絶唱N](https://p-town.dmm.com/machines/4195)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -64,6 +65,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/PF.戦姫絶唱シンフォギア　黄金絶唱N-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

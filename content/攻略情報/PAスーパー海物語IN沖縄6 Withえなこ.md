@@ -14,6 +14,7 @@
 ![機種写真](images/machines/PAスーパー海物語IN沖縄6 Withえなこ.jpg)
 
 出典: [DMM P-town PAスーパー海物語IN沖縄6 Withえなこ](https://p-town.dmm.com/machines/5001)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -45,6 +46,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/PAスーパー海物語IN沖縄6 Withえなこ-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

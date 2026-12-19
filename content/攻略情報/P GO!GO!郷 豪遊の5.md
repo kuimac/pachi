@@ -14,6 +14,7 @@
 ![機種写真](images/machines/P GO!GO!郷 豪遊の5.jpg)
 
 出典: [DMM P-town P GO!GO!郷 豪遊の5](https://p-town.dmm.com/machines/4696)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -45,6 +46,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/P GO!GO!郷 豪遊の5-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

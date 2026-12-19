@@ -15,6 +15,7 @@
 ![機種写真](images/machines/e仮面ライダーBLACK デカヘソ Light Version.jpg)
 
 出典: [DMM P-town e仮面ライダーBLACK デカヘソ Light Version](https://p-town.dmm.com/machines/5122)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -47,6 +48,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/e仮面ライダーBLACK デカヘソ Light Version-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 
@@ -148,7 +151,8 @@ e仮面ライダーBLACK デカヘソ Light Versionはスマパチ / ライト�
 | 店舗 | 台数 | データ取得日時 |
 | --- | --- | --- |
 | 楽園池袋店 | 3 | 2026-11-28 16:05（Asia/Tokyo） |
-| 楽園渋谷道玄坂店 | 2 | 2026-11-13 16:35（Asia/Tokyo） |
+| 楽園渋谷道玄坂店 | 2 | 2026-12-19 15:05（Asia/Tokyo） |
+| 楽園渋谷駅前店 | 3 | 2026-12-19 15:04（Asia/Tokyo） |
 
 ## 注意
 

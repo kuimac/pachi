@@ -14,6 +14,7 @@
 ![機種写真](images/machines/eACわんわんパラダイスCELEBRATION.jpg)
 
 出典: [DMM P-town eACわんわんパラダイスCELEBRATION](https://p-town.dmm.com/machines/5072)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -46,6 +47,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/eACわんわんパラダイスCELEBRATION-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

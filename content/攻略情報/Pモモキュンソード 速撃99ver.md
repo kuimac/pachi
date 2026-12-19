@@ -14,6 +14,7 @@
 ![機種写真](images/machines/Pモモキュンソード 速撃99ver.jpg)
 
 出典: [DMM P-town Pモモキュンソード 速撃99ver](https://p-town.dmm.com/machines/4975)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -43,6 +44,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/Pモモキュンソード 速撃99ver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

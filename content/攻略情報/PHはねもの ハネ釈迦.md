@@ -14,6 +14,7 @@
 ![機種写真](images/machines/PHはねもの ハネ釈迦.jpg)
 
 出典: [DMM P-town PHはねもの ハネ釈迦](https://p-town.dmm.com/machines/5070)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -43,6 +44,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/PHはねもの ハネ釈迦-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

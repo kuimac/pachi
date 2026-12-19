@@ -14,6 +14,7 @@
 ![機種写真](images/machines/Pフィーバー彼女、お借りします LT-Light ver.jpg)
 
 出典: [DMM P-town Pフィーバー彼女、お借りします LT-Light ver](https://p-town.dmm.com/machines/4916)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -45,6 +46,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/Pフィーバー彼女、お借りします LT-Light ver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

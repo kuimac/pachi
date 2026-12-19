@@ -14,6 +14,7 @@
 ![機種写真](images/machines/eノーゲーム・ノーライフ 119Ver.jpg)
 
 出典: [DMM P-town eノーゲーム・ノーライフ 119Ver](https://p-town.dmm.com/machines/5078)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -45,6 +46,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/eノーゲーム・ノーライフ 119Ver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

@@ -14,6 +14,7 @@
 ![機種写真](images/machines/eシン・ウルトラマン 79ver.jpg)
 
 出典: [DMM P-town eシン・ウルトラマン 79ver](https://p-town.dmm.com/machines/5076)
+
 ## スペック
 
 | 項目 | 内容 |
@@ -43,6 +44,8 @@
 ## ゲームフロー
 
 ![ゲームフロー](images/jackpots/eシン・ウルトラマン 79ver-ゲームフロー.jpg)
+
+
 
 ## 出玉確率
 

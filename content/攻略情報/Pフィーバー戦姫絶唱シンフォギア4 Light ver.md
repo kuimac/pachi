@@ -186,7 +186,7 @@ SANKYO公式はLT-Light ver.とLight ver.を分けて掲載している。Light 
 
 | 店舗 | 台数 | データ取得日時 |
 | --- | --- | --- |
-| 中山UNO | 1 | 2026-12-19（DMM P-town 設置機種・Asia/Tokyo） |
+| 中山UNO | 1 | 2026-12-20（DMM P-town 設置機種・Asia/Tokyo） |
 
 ## 注意
 

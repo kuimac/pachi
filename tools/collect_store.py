@@ -269,6 +269,18 @@ def main() -> int:
     if code:
         return code
 
+    # 入れ替え前データはアーカイブし、分析対象から外す
+    archive_rc = run(
+        [
+            sys.executable,
+            "tools/archive_irekae.py",
+            "--store",
+            store,
+        ]
+    )
+    if archive_rc:
+        print(f"[warn] archive_irekae failed code={archive_rc}", flush=True)
+
     # データ取得したら全台確率＋店舗ランキングをスクリプトだけで毎回更新（AI不使用）
     rank = run(
         [

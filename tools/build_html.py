@@ -1683,14 +1683,28 @@ def list_machines(store: str) -> list[tuple[str, list[tuple[str, Path]]]]:
     store_path = _paths.store_dir(store)
     if not store_path.is_dir():
         return []
+    try:
+        from archive_irekae import folder_matches_current, lineup_for_analysis
+
+        lineup = lineup_for_analysis(store)
+    except Exception:  # noqa: BLE001
+        lineup = {}
+        folder_matches_current = None  # type: ignore[assignment]
     machines: list[tuple[str, list[tuple[str, Path]]]] = []
     for machine_dir in store_path.iterdir():
         if not machine_dir.is_dir() or DATE_RE.fullmatch(machine_dir.name):
             continue
+        if _paths.is_irekae_archive_path(machine_dir):
+            continue
         units = []
         for unit_dir in machine_dir.iterdir():
-            if unit_dir.is_dir() and unit_dir.name.isdigit():
-                units.append((unit_dir.name, unit_dir))
+            if not (unit_dir.is_dir() and unit_dir.name.isdigit()):
+                continue
+            if folder_matches_current is not None and not folder_matches_current(
+                store, unit_dir.name, unit_dir, lineup
+            ):
+                continue
+            units.append((unit_dir.name, unit_dir))
         units.sort(key=lambda item: int(item[0]))
         if units:
             machines.append((machine_dir.name, units))

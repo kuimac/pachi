@@ -293,7 +293,7 @@ def find_dated_csv(store: str, kind: str, day: str | None) -> Path | None:
         patterns.append(_paths.store_dir(store) / f"{kind}_{day}.csv")
         patterns.append(_paths.day_store_dir(day, store) / f"{kind}_{day}.csv")
         for path in patterns:
-            if path.exists():
+            if path.exists() and not _paths.is_irekae_archive_path(path):
                 return path
         return None
     found: list[Path] = []
@@ -312,6 +312,9 @@ def find_dated_csv(store: str, kind: str, day: str | None) -> Path | None:
         return m.group(1) if m else ""
 
     # 同じ日付なら店フォルダ（パスが短い方）を優先
+    found = [p for p in found if not _paths.is_irekae_archive_path(p)]
+    if not found:
+        return None
     found.sort(key=lambda p: (day_key(p), -len(p.parts)))
     return found[-1]
 
@@ -322,16 +325,31 @@ def read_rows(path: Path) -> list[dict[str, str]]:
 
 
 def index_unit_dirs(store: str) -> dict[str, Path]:
+    """現行機種の台フォルダだけ返す。入れ替え前フォルダと archive/irekae は見ない。"""
     base = _paths.store_dir(store)
     found: dict[str, Path] = {}
     if not base.is_dir():
         return found
+    try:
+        from archive_irekae import folder_matches_current, lineup_for_analysis
+
+        lineup = lineup_for_analysis(store)
+    except Exception:  # noqa: BLE001
+        lineup = {}
+        folder_matches_current = None  # type: ignore[assignment]
     for model_dir in base.iterdir():
         if not model_dir.is_dir():
             continue
+        if _paths.is_irekae_archive_path(model_dir):
+            continue
         for unit_dir in model_dir.iterdir():
-            if unit_dir.is_dir() and unit_dir.name.isdigit():
-                found.setdefault(unit_dir.name, unit_dir)
+            if not (unit_dir.is_dir() and unit_dir.name.isdigit()):
+                continue
+            if folder_matches_current is not None and not folder_matches_current(
+                store, unit_dir.name, unit_dir, lineup
+            ):
+                continue
+            found[unit_dir.name] = unit_dir
     return found
 
 
@@ -394,6 +412,8 @@ def load_units(store: str, day: str | None) -> tuple[list[dict], str]:
     note = str(source.relative_to(ROOT))
     if all_path is None:
         note += "（全台では無い。ランキングのみ）"
+    if _paths.is_irekae_archive_path(source):
+        raise SystemExit(f"入れ替え前アーカイブは分析に使わない: {source}")
     unit_dirs = index_unit_dirs(store)
     parsed = []
     for row in rows:

@@ -6,6 +6,7 @@
   data/stores/<店>/     … 台・全台CSV（旧 root/<店>/）
   data/days/YYYY-MM-DD/ … 判断MD・日次CSV（旧 root/YYYY-MM-DD/）
   data/archive/days/    … 古い日付
+  data/archive/irekae/  … 台入れ替え前データ（分析は読まない）
   content/              … 攻略・解説・templates・スマスロ・店舗画像
 """
 
@@ -21,6 +22,7 @@ DATA_DIR = ROOT / "data"
 DATA_STORES = DATA_DIR / "stores"
 DATA_DAYS = DATA_DIR / "days"
 DATA_ARCHIVE_DAYS = DATA_DIR / "archive" / "days"
+DATA_ARCHIVE_IREKAE = DATA_DIR / "archive" / "irekae"
 CONTENT_DIR = ROOT / "content"
 
 # content 配下（なければ旧 root をフォールバック）
@@ -77,6 +79,24 @@ def store_dir(store: str) -> Path:
     if legacy.is_dir():
         return legacy
     return preferred
+
+
+def irekae_archive_dir(store: str) -> Path:
+    """入れ替え前データのアーカイブ。分析・おすすめ・履歴集計はここを読まない。"""
+    return DATA_ARCHIVE_IREKAE / store
+
+
+def current_lineup_path(store: str) -> Path:
+    """現行機種と入れ替え日のマニフェスト（店フォルダ）。"""
+    return store_dir(store) / "入れ替え現行.json"
+
+
+def is_irekae_archive_path(path: Path) -> bool:
+    try:
+        path.resolve().relative_to(DATA_ARCHIVE_IREKAE.resolve())
+        return True
+    except (OSError, ValueError):
+        return False
 
 
 def day_dir(day: str) -> Path:

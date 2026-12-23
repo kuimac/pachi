@@ -7,6 +7,7 @@
   狙い順_YYYY-MM-DD.csv
   1時間おすすめ_YYYY-MM-DD.csv
   台データ履歴.csv … 新規スナップショット差分のみ append（過去行は再追加しない）
+                 現行機種と一致しない行は書かない。入れ替え前は archive_irekae が退避
 
 攻略キャッシュ:
   攻略情報/機種スペック.csv … 最新全台を店横断で全行書き込み（攻略BD・天井付き）
@@ -155,8 +156,18 @@ def compute_order_and_ceiling(store: str, day: str) -> dict | None:
 
 
 def append_unit_history(store: str, day: str, fetched_at: str, rows: list[dict], model_meta: dict) -> Path:
-    """新規 (fetched_at, 台番号) だけ append。過去スナップショットは再追加しない。"""
+    """新規 (fetched_at, 台番号) だけ append。過去スナップショットは再追加しない。
+
+    現行機種と一致しない行は書かない。入れ替え前データは archive_irekae が退避する。
+    """
     path = store_dir(store) / "台データ履歴.csv"
+    try:
+        from archive_irekae import history_row_is_current, lineup_for_analysis
+
+        lineup = lineup_for_analysis(store)
+    except Exception:  # noqa: BLE001
+        lineup = {}
+        history_row_is_current = None  # type: ignore[assignment]
     fields = [
         "fetched_at",
         "日付",
@@ -185,23 +196,24 @@ def append_unit_history(store: str, day: str, fetched_at: str, rows: list[dict],
         if key in existing:
             continue
         meta = model_meta.get(r.get("model") or "—", {})
-        new_rows.append(
-            {
-                "fetched_at": fetched_at,
-                "日付": day,
-                "店": store,
-                "台番号": unit,
-                "機種": r.get("model") or "",
-                "累計スタート": az.st_of(r) if az.st_of(r) is not None else "",
-                "大当り回数": az.hits_of(r) if az.hits_of(r) is not None else "",
-                "初当り回数": az.first_of(r) if az.first_of(r) is not None else "",
-                "差玉順位": r.get("rank") if r.get("rank") is not None else "",
-                "BD等価": meta.get("bd_eq") or "",
-                "BD28玉": meta.get("bd28") or "",
-                "天井": meta.get("ceiling") or "",
-                "遊タイム": meta.get("yutime") or "",
-            }
-        )
+        candidate = {
+            "fetched_at": fetched_at,
+            "日付": day,
+            "店": store,
+            "台番号": unit,
+            "機種": r.get("model") or "",
+            "累計スタート": az.st_of(r) if az.st_of(r) is not None else "",
+            "大当り回数": az.hits_of(r) if az.hits_of(r) is not None else "",
+            "初当り回数": az.first_of(r) if az.first_of(r) is not None else "",
+            "差玉順位": r.get("rank") if r.get("rank") is not None else "",
+            "BD等価": meta.get("bd_eq") or "",
+            "BD28玉": meta.get("bd28") or "",
+            "天井": meta.get("ceiling") or "",
+            "遊タイム": meta.get("yutime") or "",
+        }
+        if history_row_is_current is not None and not history_row_is_current(candidate, lineup):
+            continue
+        new_rows.append(candidate)
         existing.add(key)
 
     write_header = not path.is_file()
@@ -369,9 +381,29 @@ def sync_machine_specs(day: str | None = None) -> dict:
 
 
 def export_after_collect(store: str, day: str, fetched_at: str | None = None) -> dict:
+    archive_info: dict = {}
+    try:
+        from archive_irekae import archive_store
+
+        archive_info = archive_store(store)
+    except Exception as e:  # noqa: BLE001
+        archive_info = {"ok": False, "reason": str(e)}
     derived = write_store_derived(store, day, fetched_at=fetched_at)
     specs = sync_machine_specs(day)
-    return {"derived": derived, "specs": specs, "needs_ai": False}
+    history_rows = 0
+    try:
+        from archive_irekae import live_history_rows
+
+        history_rows = len(live_history_rows(store))
+    except Exception:  # noqa: BLE001
+        history_rows = 0
+    return {
+        "derived": derived,
+        "specs": specs,
+        "archive": archive_info,
+        "history_rows_current": history_rows,
+        "needs_ai": False,
+    }
 
 
 def main() -> int:

@@ -48,6 +48,7 @@ description: >-
 - 確率は `update_hit_rates`（AIで並べ替えない）。
 - 当日フォルダだけ追っかけ。過去日はスナップショット。
 - データ取得で **台入れ替え**があれば、当該店舗の台一覧（設置・Pages店舗下層など既存フロー）を更新し、チャットで **表形式**報告。
+- 台の**入れ替え**があった場合、入れ替え前データは削除せず **`data/archive/irekae/<店>/` へアーカイブ**し、分析・おすすめ・履歴集計では使わない。使うのは入れ替え後の現行機種データだけ（`python3 tools/archive_irekae.py --store <店>`。collect / analysis_exports からも実行）。
 - 「毎回／必ず／今後」系の運用指示は preferences に加え **agent／skill にも記載**。
 - 秘密・`.env` は commit しない。Site Seven は Mac 住宅 IP。
 - スマスロは `run_slot.py` 別系統。

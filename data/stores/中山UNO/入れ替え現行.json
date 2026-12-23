@@ -1,7 +1,7 @@
 {
   "store": "中山UNO",
-  "as_of": "2026-12-20",
-  "updated_at": "2026-12-23 13:02",
+  "as_of": "2026-12-23",
+  "updated_at": "2026-12-23 13:27",
   "archive": "data/archive/irekae/中山UNO",
   "units": {
     "62": {
@@ -677,46 +677,46 @@
       "replaced": false
     },
     "193": {
-      "model": "e バイオハザード6",
-      "model_key": "e バイオハザード6",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-12-23",
+      "previous": "e バイオハザード6",
+      "replaced": true
     },
     "194": {
-      "model": "e バイオハザード6",
-      "model_key": "e バイオハザード6",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-12-23",
+      "previous": "e バイオハザード6",
+      "replaced": true
     },
     "195": {
-      "model": "e バイオハザード6",
-      "model_key": "e バイオハザード6",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-12-23",
+      "previous": "e バイオハザード6",
+      "replaced": true
     },
     "196": {
-      "model": "e バイオハザード6",
-      "model_key": "e バイオハザード6",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-12-23",
+      "previous": "e バイオハザード6",
+      "replaced": true
     },
     "197": {
-      "model": "e EDENS ZERO ～究極LT～",
-      "model_key": "e EDENS ZERO ~究極LT~",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "ｅアサルトリリィ",
+      "model_key": "eアサルトリリィ",
+      "since": "2026-12-23",
+      "previous": "e EDENS ZERO ～究極LT～",
+      "replaced": true
     },
     "198": {
-      "model": "e EDENS ZERO ～究極LT～",
-      "model_key": "e EDENS ZERO ~究極LT~",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "ｅアサルトリリィ",
+      "model_key": "eアサルトリリィ",
+      "since": "2026-12-23",
+      "previous": "e EDENS ZERO ～究極LT～",
+      "replaced": true
     },
     "199": {
       "model": "e真・一騎当千～軍神覚醒～319大入りver.",
@@ -775,18 +775,18 @@
       "replaced": false
     },
     "207": {
-      "model": "e転生したらスライムだった件2",
-      "model_key": "e転生したらスライムだった件2",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "ｅ東京リベンジャーズ聖夜決戦編",
+      "model_key": "e東京リベンジャーズ聖夜決戦編",
+      "since": "2026-12-23",
+      "previous": "e転生したらスライムだった件2",
+      "replaced": true
     },
     "208": {
-      "model": "e転生したらスライムだった件2",
-      "model_key": "e転生したらスライムだった件2",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "ｅ東京リベンジャーズ聖夜決戦編",
+      "model_key": "e東京リベンジャーズ聖夜決戦編",
+      "since": "2026-12-23",
+      "previous": "e転生したらスライムだった件2",
+      "replaced": true
     },
     "209": {
       "model": "eラグナドール-妖しき皇帝と終焉の夜叉姫-",
@@ -873,25 +873,25 @@
       "replaced": false
     },
     "223": {
-      "model": "ｅぱちんこ押忍！番長 漢の頂",
-      "model_key": "eぱちんこ押忍!番長 漢の頂",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e バイオハザード6",
+      "model_key": "e バイオハザード6",
+      "since": "2026-12-23",
+      "previous": "ｅぱちんこ押忍！番長 漢の頂",
+      "replaced": true
     },
     "224": {
-      "model": "ｅぱちんこ押忍！番長 漢の頂",
-      "model_key": "eぱちんこ押忍!番長 漢の頂",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e バイオハザード6",
+      "model_key": "e バイオハザード6",
+      "since": "2026-12-23",
+      "previous": "ｅぱちんこ押忍！番長 漢の頂",
+      "replaced": true
     },
     "225": {
-      "model": "ｅぱちんこ押忍！番長 漢の頂",
-      "model_key": "eぱちんこ押忍!番長 漢の頂",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e バイオハザード6",
+      "model_key": "e バイオハザード6",
+      "since": "2026-12-23",
+      "previous": "ｅぱちんこ押忍！番長 漢の頂",
+      "replaced": true
     },
     "226": {
       "model": "e魔法少女まどか☆マギカ3 時間遡行～始まりの願い～",
@@ -1055,60 +1055,60 @@
       "replaced": false
     },
     "274": {
-      "model": "eとある魔術の禁書目録3",
-      "model_key": "eとある魔術の禁書目録3",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e ソードアート・オンライン ファントム・バレット",
+      "model_key": "e ソードアート・オンライン ファントム・バレット",
+      "since": "2026-12-23",
+      "previous": "eとある魔術の禁書目録3",
+      "replaced": true
     },
     "275": {
-      "model": "eとある魔術の禁書目録3",
-      "model_key": "eとある魔術の禁書目録3",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e ソードアート・オンライン ファントム・バレット",
+      "model_key": "e ソードアート・オンライン ファントム・バレット",
+      "since": "2026-12-23",
+      "previous": "eとある魔術の禁書目録3",
+      "replaced": true
     },
     "276": {
-      "model": "eとある魔術の禁書目録3",
-      "model_key": "eとある魔術の禁書目録3",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e ソードアート・オンライン ファントム・バレット",
+      "model_key": "e ソードアート・オンライン ファントム・バレット",
+      "since": "2026-12-23",
+      "previous": "eとある魔術の禁書目録3",
+      "replaced": true
     },
     "277": {
-      "model": "eとある魔術の禁書目録3",
-      "model_key": "eとある魔術の禁書目録3",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e ソードアート・オンライン ファントム・バレット",
+      "model_key": "e ソードアート・オンライン ファントム・バレット",
+      "since": "2026-12-23",
+      "previous": "eとある魔術の禁書目録3",
+      "replaced": true
     },
     "278": {
-      "model": "e ソードアート・オンライン アリシゼーション 夜空",
-      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eゴジラvsエヴァンゲリオン WIND BURST",
+      "model_key": "eゴジラvsエヴァンゲリオン WIND BURST",
+      "since": "2026-12-23",
+      "previous": "e ソードアート・オンライン アリシゼーション 夜空",
+      "replaced": true
     },
     "279": {
-      "model": "e ソードアート・オンライン アリシゼーション 夜空",
-      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eゴジラvsエヴァンゲリオン WIND BURST",
+      "model_key": "eゴジラvsエヴァンゲリオン WIND BURST",
+      "since": "2026-12-23",
+      "previous": "e ソードアート・オンライン アリシゼーション 夜空",
+      "replaced": true
     },
     "280": {
-      "model": "e ソードアート・オンライン アリシゼーション 夜空",
-      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eゴジラvsエヴァンゲリオン WIND BURST",
+      "model_key": "eゴジラvsエヴァンゲリオン WIND BURST",
+      "since": "2026-12-23",
+      "previous": "e ソードアート・オンライン アリシゼーション 夜空",
+      "replaced": true
     },
     "281": {
-      "model": "e ソードアート・オンライン アリシゼーション 夜空",
-      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eゴジラvsエヴァンゲリオン WIND BURST",
+      "model_key": "eゴジラvsエヴァンゲリオン WIND BURST",
+      "since": "2026-12-23",
+      "previous": "e ソードアート・オンライン アリシゼーション 夜空",
+      "replaced": true
     },
     "282": {
       "model": "e花の慶次 雲のかなたに",
@@ -1139,60 +1139,60 @@
       "replaced": true
     },
     "286": {
-      "model": "e東京喰種",
-      "model_key": "e東京喰種",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e牙狼13-ハガネを継ぐ者-",
+      "model_key": "e牙狼13-ハガネを継ぐ者-",
+      "since": "2026-12-23",
+      "previous": "e東京喰種",
+      "replaced": true
     },
     "287": {
-      "model": "e東京喰種",
-      "model_key": "e東京喰種",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e牙狼13-ハガネを継ぐ者-",
+      "model_key": "e牙狼13-ハガネを継ぐ者-",
+      "since": "2026-12-23",
+      "previous": "e東京喰種",
+      "replaced": true
     },
     "288": {
-      "model": "e東京喰種",
-      "model_key": "e東京喰種",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e牙狼13-ハガネを継ぐ者-",
+      "model_key": "e牙狼13-ハガネを継ぐ者-",
+      "since": "2026-12-23",
+      "previous": "e東京喰種",
+      "replaced": true
     },
     "289": {
-      "model": "e東京喰種",
-      "model_key": "e東京喰種",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e牙狼13-ハガネを継ぐ者-",
+      "model_key": "e牙狼13-ハガネを継ぐ者-",
+      "since": "2026-12-23",
+      "previous": "e東京喰種",
+      "replaced": true
     },
     "290": {
-      "model": "e東京喰種",
-      "model_key": "e東京喰種",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e牙狼13-ハガネを継ぐ者-",
+      "model_key": "e牙狼13-ハガネを継ぐ者-",
+      "since": "2026-12-23",
+      "previous": "e東京喰種",
+      "replaced": true
     },
     "291": {
-      "model": "e東京喰種",
-      "model_key": "e東京喰種",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e牙狼13-ハガネを継ぐ者-",
+      "model_key": "e牙狼13-ハガネを継ぐ者-",
+      "since": "2026-12-23",
+      "previous": "e東京喰種",
+      "replaced": true
     },
     "292": {
-      "model": "e東京喰種",
-      "model_key": "e東京喰種",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e牙狼13-ハガネを継ぐ者-",
+      "model_key": "e牙狼13-ハガネを継ぐ者-",
+      "since": "2026-12-23",
+      "previous": "e東京喰種",
+      "replaced": true
     },
     "293": {
-      "model": "e東京喰種",
-      "model_key": "e東京喰種",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e牙狼13-ハガネを継ぐ者-",
+      "model_key": "e牙狼13-ハガネを継ぐ者-",
+      "since": "2026-12-23",
+      "previous": "e東京喰種",
+      "replaced": true
     },
     "294": {
       "model": "e東京喰種",
@@ -1342,25 +1342,25 @@
       "replaced": false
     },
     "380": {
-      "model": "ｅ東京リベンジャーズ聖夜決戦編",
-      "model_key": "e東京リベンジャーズ聖夜決戦編",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eとある魔術の禁書目録3",
+      "model_key": "eとある魔術の禁書目録3",
+      "since": "2026-12-23",
+      "previous": "ｅ東京リベンジャーズ聖夜決戦編",
+      "replaced": true
     },
     "381": {
-      "model": "ｅ東京リベンジャーズ聖夜決戦編",
-      "model_key": "e東京リベンジャーズ聖夜決戦編",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eとある魔術の禁書目録3",
+      "model_key": "eとある魔術の禁書目録3",
+      "since": "2026-12-23",
+      "previous": "ｅ東京リベンジャーズ聖夜決戦編",
+      "replaced": true
     },
     "382": {
-      "model": "ｅ東京リベンジャーズ聖夜決戦編",
-      "model_key": "e東京リベンジャーズ聖夜決戦編",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eとある魔術の禁書目録3",
+      "model_key": "eとある魔術の禁書目録3",
+      "since": "2026-12-23",
+      "previous": "ｅ東京リベンジャーズ聖夜決戦編",
+      "replaced": true
     },
     "383": {
       "model": "eF.機動戦士ガンダムSEED CLIMAX",
@@ -1398,32 +1398,32 @@
       "replaced": false
     },
     "388": {
-      "model": "ｅアサルトリリィ",
-      "model_key": "eアサルトリリィ",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e ソードアート・オンライン アリシゼーション 夜空",
+      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
+      "since": "2026-12-23",
+      "previous": "ｅアサルトリリィ",
+      "replaced": true
     },
     "389": {
-      "model": "ｅアサルトリリィ",
-      "model_key": "eアサルトリリィ",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e ソードアート・オンライン アリシゼーション 夜空",
+      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
+      "since": "2026-12-23",
+      "previous": "ｅアサルトリリィ",
+      "replaced": true
     },
     "390": {
-      "model": "ｅアサルトリリィ",
-      "model_key": "eアサルトリリィ",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e ソードアート・オンライン アリシゼーション 夜空",
+      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
+      "since": "2026-12-23",
+      "previous": "ｅアサルトリリィ",
+      "replaced": true
     },
     "391": {
-      "model": "ｅアサルトリリィ",
-      "model_key": "eアサルトリリィ",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e ソードアート・オンライン アリシゼーション 夜空",
+      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
+      "since": "2026-12-23",
+      "previous": "ｅアサルトリリィ",
+      "replaced": true
     },
     "392": {
       "model": "e獣王-獅子の一撃-",

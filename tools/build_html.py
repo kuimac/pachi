@@ -4785,22 +4785,43 @@ def decorate_tables(fragment: str) -> str:
     return re.sub(r"<tr>(.*?)</tr>", row, fragment, flags=re.S)
 
 
+_UNIT_VALUE_SUFFIX = re.compile(r"^(回転|回|%|％|個|玉|発|円|連)")
+
+
+def _unit_link_allowed(text: str, start: int, end: int) -> bool:
+    """台番号として書いた数字だけリンクする。小数・回転・出玉・確率は対象外。"""
+    before = text[:start]
+    after = text[end:]
+    if before.endswith(".") or after.startswith("."):
+        return False
+    if _UNIT_VALUE_SUFFIX.match(after):
+        return False
+    if before.endswith("/") or before.upper().endswith("ST"):
+        return False
+    return True
+
+
 def link_units(fragment: str, mapping: dict[str, str]) -> str:
     if not mapping:
         return fragment
     pattern = re.compile(r"(?<!\d)(" + "|".join(sorted(mapping, key=len, reverse=True)) + r")(?!\d)")
     parts = re.split(r"(<[^>]+>)", fragment)
 
-    def replace(match: re.Match[str]) -> str:
-        number = match.group(1)
-        return f'<a class="unit-link" href="{escape(mapping[number], quote=True)}">{number}</a>'
+    def replace_in(text: str):
+        def replace(match: re.Match[str]) -> str:
+            number = match.group(1)
+            if not _unit_link_allowed(text, match.start(), match.end()):
+                return number
+            return f'<a class="unit-link" href="{escape(mapping[number], quote=True)}">{number}</a>'
+
+        return pattern.sub(replace, text)
 
     output = []
     for part in parts:
         if part.startswith("<"):
             output.append(part)
         else:
-            output.append(pattern.sub(replace, part))
+            output.append(replace_in(part))
     return "".join(output)
 
 

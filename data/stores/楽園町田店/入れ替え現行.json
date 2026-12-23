@@ -1,0 +1,2269 @@
+{
+  "store": "楽園町田店",
+  "as_of": "2026-12-13",
+  "updated_at": "2026-12-23 13:02",
+  "archive": "data/archive/irekae/楽園町田店",
+  "units": {
+    "1024": {
+      "model": "P 魔法少女まどか☆マギカ3 キュゥべえver.",
+      "model_key": "P 魔法少女まどか☆マギカ3 キュゥべえver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1025": {
+      "model": "P 魔法少女まどか☆マギカ3 キュゥべえver.",
+      "model_key": "P 魔法少女まどか☆マギカ3 キュゥべえver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1026": {
+      "model": "P Re：ゼロから始める異世界生活season2 A10(129ver)",
+      "model_key": "P Re:ゼロから始める異世界生活season2 A10(129ver)",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1027": {
+      "model": "P Re：ゼロから始める異世界生活season2 A10(129ver)",
+      "model_key": "P Re:ゼロから始める異世界生活season2 A10(129ver)",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1028": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮Y",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮Y",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1029": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮Y",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮Y",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1030": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮Y",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮Y",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1031": {
+      "model": "e真・一騎当千～軍神覚醒～319大入りver.",
+      "model_key": "e真・一騎当千~軍神覚醒~319大入りver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1032": {
+      "model": "e真・一騎当千～軍神覚醒～319大入りver.",
+      "model_key": "e真・一騎当千~軍神覚醒~319大入りver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1033": {
+      "model": "e真・一騎当千～軍神覚醒～319大入りver.",
+      "model_key": "e真・一騎当千~軍神覚醒~319大入りver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1034": {
+      "model": "e獣王-獅子の一撃-",
+      "model_key": "e獣王-獅子の一撃-",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1035": {
+      "model": "e獣王-獅子の一撃-",
+      "model_key": "e獣王-獅子の一撃-",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1036": {
+      "model": "ｅ一方通行　最狂",
+      "model_key": "e一方通行 最狂",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1037": {
+      "model": "ｅ一方通行　最狂",
+      "model_key": "e一方通行 最狂",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1038": {
+      "model": "ｅ一方通行　最狂",
+      "model_key": "e一方通行 最狂",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1039": {
+      "model": "ｅ地獄少女 7500Ver.",
+      "model_key": "e地獄少女 7500Ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1040": {
+      "model": "ｅ地獄少女 7500Ver.",
+      "model_key": "e地獄少女 7500Ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1041": {
+      "model": "e女神のカフェテラス",
+      "model_key": "e女神のカフェテラス",
+      "since": "2026-12-08",
+      "previous": "eフィーバー 彼女、お借りします",
+      "replaced": true
+    },
+    "1042": {
+      "model": "e女神のカフェテラス",
+      "model_key": "e女神のカフェテラス",
+      "since": "2026-12-08",
+      "previous": "eフィーバー 彼女、お借りします",
+      "replaced": true
+    },
+    "1043": {
+      "model": "e女神のカフェテラス",
+      "model_key": "e女神のカフェテラス",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1044": {
+      "model": "e女神のカフェテラスヒロインsコレクション",
+      "model_key": "e女神のカフェテラスヒロインsコレクション",
+      "since": "2026-12-08",
+      "previous": "e女神のカフェテラス",
+      "replaced": true
+    },
+    "1045": {
+      "model": "e女神のカフェテラスヒロインsコレクション",
+      "model_key": "e女神のカフェテラスヒロインsコレクション",
+      "since": "2026-12-08",
+      "previous": "e女神のカフェテラス",
+      "replaced": true
+    },
+    "1046": {
+      "model": "e女神のカフェテラスヒロインsコレクション",
+      "model_key": "e女神のカフェテラスヒロインsコレクション",
+      "since": "2026-12-08",
+      "previous": "e女神のカフェテラス",
+      "replaced": true
+    },
+    "1047": {
+      "model": "e女神のカフェテラスヒロインsコレクション",
+      "model_key": "e女神のカフェテラスヒロインsコレクション",
+      "since": "2026-12-08",
+      "previous": "e虚構推理",
+      "replaced": true
+    },
+    "1048": {
+      "model": "e女神のカフェテラスヒロインsコレクション",
+      "model_key": "e女神のカフェテラスヒロインsコレクション",
+      "since": "2026-12-08",
+      "previous": "e虚構推理",
+      "replaced": true
+    },
+    "1049": {
+      "model": "ひきこまり吸血姫の悶々",
+      "model_key": "ひきこまり吸血姫の悶々",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1050": {
+      "model": "ひきこまり吸血姫の悶々",
+      "model_key": "ひきこまり吸血姫の悶々",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1051": {
+      "model": "e／ガンゲイル・オンライン／M08",
+      "model_key": "e/ガンゲイル・オンライン/M08",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1052": {
+      "model": "e／ガンゲイル・オンライン／M08",
+      "model_key": "e/ガンゲイル・オンライン/M08",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1053": {
+      "model": "eフィーバーブルーロック",
+      "model_key": "eフィーバーブルーロック",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1054": {
+      "model": "eフィーバーブルーロック",
+      "model_key": "eフィーバーブルーロック",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1055": {
+      "model": "eフィーバーブルーロック",
+      "model_key": "eフィーバーブルーロック",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1056": {
+      "model": "eフィーバーブルーロック",
+      "model_key": "eフィーバーブルーロック",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1057": {
+      "model": "e七つの大罪3",
+      "model_key": "e七つの大罪3",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1058": {
+      "model": "e七つの大罪3",
+      "model_key": "e七つの大罪3",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1059": {
+      "model": "eプリンセス・プリンシパル",
+      "model_key": "eプリンセス・プリンシパル",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1060": {
+      "model": "eプリンセス・プリンシパル",
+      "model_key": "eプリンセス・プリンシパル",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1061": {
+      "model": "eプリンセス・プリンシパル",
+      "model_key": "eプリンセス・プリンシパル",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1062": {
+      "model": "eプリンセス・プリンシパル",
+      "model_key": "eプリンセス・プリンシパル",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1063": {
+      "model": "ｅ東京リベンジャーズ聖夜決戦編",
+      "model_key": "e東京リベンジャーズ聖夜決戦編",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1064": {
+      "model": "ｅ東京リベンジャーズ聖夜決戦編",
+      "model_key": "e東京リベンジャーズ聖夜決戦編",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1065": {
+      "model": "ｅ無職転生～異世界行ったら本気だす～",
+      "model_key": "e無職転生~異世界行ったら本気だす~",
+      "since": "2026-12-08",
+      "previous": "ｅようこそ実力至上主義の教室へ",
+      "replaced": true
+    },
+    "1066": {
+      "model": "ｅ無職転生～異世界行ったら本気だす～",
+      "model_key": "e無職転生~異世界行ったら本気だす~",
+      "since": "2026-12-08",
+      "previous": "ｅようこそ実力至上主義の教室へ",
+      "replaced": true
+    },
+    "1067": {
+      "model": "P Re：ゼロから始める異世界生活 season2 249Ver.",
+      "model_key": "P Re:ゼロから始める異世界生活 season2 249Ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1068": {
+      "model": "P Re：ゼロから始める異世界生活 season2 249Ver.",
+      "model_key": "P Re:ゼロから始める異世界生活 season2 249Ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1069": {
+      "model": "P Re：ゼロから始める異世界生活 season2 249Ver.",
+      "model_key": "P Re:ゼロから始める異世界生活 season2 249Ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1070": {
+      "model": "P Re：ゼロから始める異世界生活 season2 249Ver.",
+      "model_key": "P Re:ゼロから始める異世界生活 season2 249Ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1071": {
+      "model": "Pドラムde電音部 超ドラ熱4500Ver.",
+      "model_key": "Pドラムde電音部 超ドラ熱4500Ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1072": {
+      "model": "Pドラムde電音部 超ドラ熱4500Ver.",
+      "model_key": "Pドラムde電音部 超ドラ熱4500Ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1073": {
+      "model": "PA海物語 極JAPAN Withナギナミ",
+      "model_key": "PA海物語 極JAPAN Withナギナミ",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1074": {
+      "model": "PA海物語 極JAPAN Withナギナミ",
+      "model_key": "PA海物語 極JAPAN Withナギナミ",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1075": {
+      "model": "Ｐスーパー海物語ＩＮ 沖縄６ Ｗｉｔｈ えなこ",
+      "model_key": "Pスーパー海物語IN 沖縄6 With えなこ",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1076": {
+      "model": "Ｐスーパー海物語ＩＮ 沖縄６ Ｗｉｔｈ えなこ",
+      "model_key": "Pスーパー海物語IN 沖縄6 With えなこ",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1077": {
+      "model": "PAスーパー海物語ＩＮ沖縄５ YBA",
+      "model_key": "PAスーパー海物語IN沖縄5 YBA",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1078": {
+      "model": "PAスーパー海物語ＩＮ沖縄５ YBA",
+      "model_key": "PAスーパー海物語IN沖縄5 YBA",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1080": {
+      "model": "P貞子FMD",
+      "model_key": "P貞子FMD",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1081": {
+      "model": "P貞子FMD",
+      "model_key": "P貞子FMD",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1089": {
+      "model": "e魔法少女まどか☆マギカ3 時間遡行～始まりの願い～",
+      "model_key": "e魔法少女まどか☆マギカ3 時間遡行~始まりの願い~",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1090": {
+      "model": "e魔法少女まどか☆マギカ3 時間遡行～始まりの願い～",
+      "model_key": "e魔法少女まどか☆マギカ3 時間遡行~始まりの願い~",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1091": {
+      "model": "e魔法少女まどか☆マギカ3 時間遡行～始まりの願い～",
+      "model_key": "e魔法少女まどか☆マギカ3 時間遡行~始まりの願い~",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1092": {
+      "model": "e Re：ゼロから始める異世界生活 season2 M13",
+      "model_key": "e Re:ゼロから始める異世界生活 season2 M13",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1093": {
+      "model": "e Re：ゼロから始める異世界生活 season2 M13",
+      "model_key": "e Re:ゼロから始める異世界生活 season2 M13",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1094": {
+      "model": "e Re：ゼロから始める異世界生活 season2 M13",
+      "model_key": "e Re:ゼロから始める異世界生活 season2 M13",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1095": {
+      "model": "eフィーバー 彼女、お借りします",
+      "model_key": "eフィーバー 彼女、お借りします",
+      "since": "2026-12-08",
+      "previous": "デカスタeベルセルク無双 第2章 10連撃299Ver.",
+      "replaced": true
+    },
+    "1096": {
+      "model": "eフィーバー 彼女、お借りします",
+      "model_key": "eフィーバー 彼女、お借りします",
+      "since": "2026-12-08",
+      "previous": "デカスタeベルセルク無双 第2章 10連撃299Ver.",
+      "replaced": true
+    },
+    "1097": {
+      "model": "eタクトオーパス-takt op.- Destiny",
+      "model_key": "eタクトオーパス-takt op.- Destiny",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1098": {
+      "model": "eタクトオーパス-takt op.- Destiny",
+      "model_key": "eタクトオーパス-takt op.- Destiny",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1099": {
+      "model": "eタクトオーパス-takt op.- Destiny",
+      "model_key": "eタクトオーパス-takt op.- Destiny",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1100": {
+      "model": "ｅ魔女と野獣",
+      "model_key": "e魔女と野獣",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1101": {
+      "model": "ｅ魔女と野獣",
+      "model_key": "e魔女と野獣",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1102": {
+      "model": "ｅ魔女と野獣",
+      "model_key": "e魔女と野獣",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1103": {
+      "model": "P閃乱カグラ 189大入りver",
+      "model_key": "P閃乱カグラ 189大入りver",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1104": {
+      "model": "P閃乱カグラ 189大入りver",
+      "model_key": "P閃乱カグラ 189大入りver",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1105": {
+      "model": "Pフィーバー彼女、お借りします LT-Light ver.",
+      "model_key": "Pフィーバー彼女、お借りします LT-Light ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1106": {
+      "model": "Pフィーバー彼女、お借りします LT-Light ver.",
+      "model_key": "Pフィーバー彼女、お借りします LT-Light ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1107": {
+      "model": "eとある魔術の禁書目録3",
+      "model_key": "eとある魔術の禁書目録3",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1108": {
+      "model": "eとある魔術の禁書目録3",
+      "model_key": "eとある魔術の禁書目録3",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1109": {
+      "model": "eとある魔術の禁書目録3",
+      "model_key": "eとある魔術の禁書目録3",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1110": {
+      "model": "eとある魔術の禁書目録3",
+      "model_key": "eとある魔術の禁書目録3",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1111": {
+      "model": "eとある魔術の禁書目録3",
+      "model_key": "eとある魔術の禁書目録3",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1112": {
+      "model": "eF.機動戦士ガンダムSEED CLIMAX",
+      "model_key": "eF.機動戦士ガンダムSEED CLIMAX",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1113": {
+      "model": "eF.機動戦士ガンダムSEED CLIMAX",
+      "model_key": "eF.機動戦士ガンダムSEED CLIMAX",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1114": {
+      "model": "eF.機動戦士ガンダムSEED CLIMAX",
+      "model_key": "eF.機動戦士ガンダムSEED CLIMAX",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1115": {
+      "model": "eF.機動戦士ガンダムSEED CLIMAX",
+      "model_key": "eF.機動戦士ガンダムSEED CLIMAX",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1116": {
+      "model": "eF.機動戦士ガンダムSEED CLIMAX",
+      "model_key": "eF.機動戦士ガンダムSEED CLIMAX",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1117": {
+      "model": "eF.機動戦士ガンダムSEED CLIMAX",
+      "model_key": "eF.機動戦士ガンダムSEED CLIMAX",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1118": {
+      "model": "eF.機動戦士ガンダムSEED CLIMAX",
+      "model_key": "eF.機動戦士ガンダムSEED CLIMAX",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1119": {
+      "model": "e ソードアート・オンライン アリシゼーション 夜空",
+      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1120": {
+      "model": "e ソードアート・オンライン アリシゼーション 夜空",
+      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1121": {
+      "model": "e ソードアート・オンライン アリシゼーション 夜空",
+      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1122": {
+      "model": "e ソードアート・オンライン アリシゼーション 夜空",
+      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1123": {
+      "model": "e ソードアート・オンライン アリシゼーション 夜空",
+      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1124": {
+      "model": "eソードアート・オンライン 閃光の軌跡",
+      "model_key": "eソードアート・オンライン 閃光の軌跡",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1125": {
+      "model": "eソードアート・オンライン 閃光の軌跡",
+      "model_key": "eソードアート・オンライン 閃光の軌跡",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1126": {
+      "model": "eソードアート・オンライン 閃光の軌跡",
+      "model_key": "eソードアート・オンライン 閃光の軌跡",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1127": {
+      "model": "eソードアート・オンライン 閃光の軌跡",
+      "model_key": "eソードアート・オンライン 閃光の軌跡",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1128": {
+      "model": "eソードアート・オンライン 閃光の軌跡",
+      "model_key": "eソードアート・オンライン 閃光の軌跡",
+      "since": "2026-11-21",
+      "previous": "ｅアサルトリリィ",
+      "replaced": true
+    },
+    "1129": {
+      "model": "eソードアート・オンライン 閃光の軌跡",
+      "model_key": "eソードアート・オンライン 閃光の軌跡",
+      "since": "2026-11-21",
+      "previous": "ｅアサルトリリィ",
+      "replaced": true
+    },
+    "1130": {
+      "model": "eグランベルム-プリンセプスのふたり- 249Ver.",
+      "model_key": "eグランベルム-プリンセプスのふたり- 249Ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1131": {
+      "model": "eグランベルム-プリンセプスのふたり- 249Ver.",
+      "model_key": "eグランベルム-プリンセプスのふたり- 249Ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1132": {
+      "model": "PA大海物語5ブラックLT99ver.",
+      "model_key": "PA大海物語5ブラックLT99ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1133": {
+      "model": "PA大海物語5ブラックLT99ver.",
+      "model_key": "PA大海物語5ブラックLT99ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1134": {
+      "model": "PAスーパー海物語ＩＮ沖縄５ YBA",
+      "model_key": "PAスーパー海物語IN沖縄5 YBA",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1135": {
+      "model": "PAスーパー海物語ＩＮ沖縄５ YBA",
+      "model_key": "PAスーパー海物語IN沖縄5 YBA",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1136": {
+      "model": "PAスーパー海物語ＩＮ沖縄５ YBA",
+      "model_key": "PAスーパー海物語IN沖縄5 YBA",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1137": {
+      "model": "PAスーパー海物語ＩＮ沖縄５ YBA",
+      "model_key": "PAスーパー海物語IN沖縄5 YBA",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1138": {
+      "model": "PAスーパー海物語ＩＮ沖縄５ YBA",
+      "model_key": "PAスーパー海物語IN沖縄5 YBA",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1139": {
+      "model": "PAスーパー海物語ＩＮ沖縄５ YBA",
+      "model_key": "PAスーパー海物語IN沖縄5 YBA",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1140": {
+      "model": "PAスーパー海物語ＩＮ沖縄５ YBA",
+      "model_key": "PAスーパー海物語IN沖縄5 YBA",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1141": {
+      "model": "PA大海物語５ ARBC",
+      "model_key": "PA大海物語5 ARBC",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1142": {
+      "model": "PA大海物語５ ARBC",
+      "model_key": "PA大海物語5 ARBC",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1143": {
+      "model": "PA大海物語５ ARBC",
+      "model_key": "PA大海物語5 ARBC",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1144": {
+      "model": "PA大海物語５ ARBC",
+      "model_key": "PA大海物語5 ARBC",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1145": {
+      "model": "PA大海物語アグネスプレミアRBA",
+      "model_key": "PA大海物語アグネスプレミアRBA",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1146": {
+      "model": "PA大海物語アグネスプレミアRBA",
+      "model_key": "PA大海物語アグネスプレミアRBA",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1147": {
+      "model": "PA大海物語アグネスプレミアRBA",
+      "model_key": "PA大海物語アグネスプレミアRBA",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1148": {
+      "model": "PA大海物語アグネスプレミアRBA",
+      "model_key": "PA大海物語アグネスプレミアRBA",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1149": {
+      "model": "PA大海物語アグネスプレミアRBA",
+      "model_key": "PA大海物語アグネスプレミアRBA",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1150": {
+      "model": "e 必殺仕事人VI",
+      "model_key": "e 必殺仕事人VI",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1151": {
+      "model": "e 必殺仕事人VI",
+      "model_key": "e 必殺仕事人VI",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1152": {
+      "model": "e 必殺仕事人VI",
+      "model_key": "e 必殺仕事人VI",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1153": {
+      "model": "e 必殺仕事人VI",
+      "model_key": "e 必殺仕事人VI",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1154": {
+      "model": "e 必殺仕事人VI",
+      "model_key": "e 必殺仕事人VI",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1155": {
+      "model": "eミリオンゴッド天空の雷撃",
+      "model_key": "eミリオンゴッド天空の雷撃",
+      "since": "2026-12-08",
+      "previous": "e バイオハザード6",
+      "replaced": true
+    },
+    "1156": {
+      "model": "eミリオンゴッド天空の雷撃",
+      "model_key": "eミリオンゴッド天空の雷撃",
+      "since": "2026-12-08",
+      "previous": "e バイオハザード6",
+      "replaced": true
+    },
+    "1157": {
+      "model": "eミリオンゴッド天空の雷撃",
+      "model_key": "eミリオンゴッド天空の雷撃",
+      "since": "2026-12-08",
+      "previous": "e バイオハザード6",
+      "replaced": true
+    },
+    "1158": {
+      "model": "e ソードアート・オンライン アリシゼーション 夜空",
+      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1159": {
+      "model": "e ソードアート・オンライン アリシゼーション 夜空",
+      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1160": {
+      "model": "e ソードアート・オンライン アリシゼーション 夜空",
+      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1161": {
+      "model": "e ソードアート・オンライン アリシゼーション 夜空",
+      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1162": {
+      "model": "e ソードアート・オンライン アリシゼーション 夜空",
+      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1163": {
+      "model": "ｅ 新世紀エヴァンゲリオン ～はじまりの記憶～",
+      "model_key": "e 新世紀エヴァンゲリオン ~はじまりの記憶~",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1164": {
+      "model": "ｅ 新世紀エヴァンゲリオン ～はじまりの記憶～",
+      "model_key": "e 新世紀エヴァンゲリオン ~はじまりの記憶~",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1165": {
+      "model": "ｅ 新世紀エヴァンゲリオン ～はじまりの記憶～",
+      "model_key": "e 新世紀エヴァンゲリオン ~はじまりの記憶~",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1166": {
+      "model": "ｅ 新世紀エヴァンゲリオン ～はじまりの記憶～",
+      "model_key": "e 新世紀エヴァンゲリオン ~はじまりの記憶~",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1167": {
+      "model": "ｅ 新世紀エヴァンゲリオン ～はじまりの記憶～",
+      "model_key": "e 新世紀エヴァンゲリオン ~はじまりの記憶~",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1168": {
+      "model": "ｅ 新世紀エヴァンゲリオン ～はじまりの記憶～",
+      "model_key": "e 新世紀エヴァンゲリオン ~はじまりの記憶~",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1169": {
+      "model": "ｅ 新世紀エヴァンゲリオン ～はじまりの記憶～",
+      "model_key": "e 新世紀エヴァンゲリオン ~はじまりの記憶~",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1170": {
+      "model": "eとある魔術の禁書目録3",
+      "model_key": "eとある魔術の禁書目録3",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1171": {
+      "model": "eとある魔術の禁書目録3",
+      "model_key": "eとある魔術の禁書目録3",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1172": {
+      "model": "eとある魔術の禁書目録3",
+      "model_key": "eとある魔術の禁書目録3",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1173": {
+      "model": "eとある魔術の禁書目録3",
+      "model_key": "eとある魔術の禁書目録3",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1174": {
+      "model": "eとある魔術の禁書目録3",
+      "model_key": "eとある魔術の禁書目録3",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1175": {
+      "model": "eリコリス・リコイルM3",
+      "model_key": "eリコリス・リコイルM3",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1176": {
+      "model": "eリコリス・リコイルM3",
+      "model_key": "eリコリス・リコイルM3",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1177": {
+      "model": "eリコリス・リコイルM3",
+      "model_key": "eリコリス・リコイルM3",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1178": {
+      "model": "eリコリス・リコイルM3",
+      "model_key": "eリコリス・リコイルM3",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1179": {
+      "model": "eリコリス・リコイルM3",
+      "model_key": "eリコリス・リコイルM3",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1180": {
+      "model": "eリコリス・リコイルM3",
+      "model_key": "eリコリス・リコイルM3",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1181": {
+      "model": "eリコリス・リコイルM3",
+      "model_key": "eリコリス・リコイルM3",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1182": {
+      "model": "eリコリス・リコイルM3",
+      "model_key": "eリコリス・リコイルM3",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1183": {
+      "model": "e牙狼12黄金騎士極限",
+      "model_key": "e牙狼12黄金騎士極限",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1184": {
+      "model": "e牙狼12黄金騎士極限",
+      "model_key": "e牙狼12黄金騎士極限",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1185": {
+      "model": "e牙狼12黄金騎士極限",
+      "model_key": "e牙狼12黄金騎士極限",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1186": {
+      "model": "e牙狼12黄金騎士極限",
+      "model_key": "e牙狼12黄金騎士極限",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1187": {
+      "model": "e牙狼12黄金騎士極限",
+      "model_key": "e牙狼12黄金騎士極限",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1188": {
+      "model": "P大海物語５ MTE2",
+      "model_key": "P大海物語5 MTE2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1189": {
+      "model": "P大海物語５ MTE2",
+      "model_key": "P大海物語5 MTE2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1190": {
+      "model": "P大海物語５ MTE2",
+      "model_key": "P大海物語5 MTE2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1191": {
+      "model": "P大海物語５ MTE2",
+      "model_key": "P大海物語5 MTE2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1192": {
+      "model": "P大海物語５ MTE2",
+      "model_key": "P大海物語5 MTE2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1193": {
+      "model": "Pスーパー海物語IN沖縄6",
+      "model_key": "Pスーパー海物語IN沖縄6",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1194": {
+      "model": "Pスーパー海物語IN沖縄6",
+      "model_key": "Pスーパー海物語IN沖縄6",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1195": {
+      "model": "Pスーパー海物語IN沖縄6",
+      "model_key": "Pスーパー海物語IN沖縄6",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1196": {
+      "model": "Pスーパー海物語IN沖縄6",
+      "model_key": "Pスーパー海物語IN沖縄6",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1197": {
+      "model": "Pスーパー海物語IN沖縄6",
+      "model_key": "Pスーパー海物語IN沖縄6",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1198": {
+      "model": "Pスーパー海物語IN沖縄6",
+      "model_key": "Pスーパー海物語IN沖縄6",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1199": {
+      "model": "Pスーパー海物語IN沖縄6",
+      "model_key": "Pスーパー海物語IN沖縄6",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1200": {
+      "model": "Pスーパー海物語IN沖縄6",
+      "model_key": "Pスーパー海物語IN沖縄6",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1201": {
+      "model": "Pスーパー海物語IN沖縄6",
+      "model_key": "Pスーパー海物語IN沖縄6",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1202": {
+      "model": "Pスーパー海物語IN沖縄6",
+      "model_key": "Pスーパー海物語IN沖縄6",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1203": {
+      "model": "Pスーパー海物語IN沖縄6",
+      "model_key": "Pスーパー海物語IN沖縄6",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1204": {
+      "model": "Pスーパー海物語IN沖縄6",
+      "model_key": "Pスーパー海物語IN沖縄6",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1205": {
+      "model": "Pスーパー海物語IN沖縄6",
+      "model_key": "Pスーパー海物語IN沖縄6",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1206": {
+      "model": "P大海物語４スペシャルSCA",
+      "model_key": "P大海物語4スペシャルSCA",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1207": {
+      "model": "P大海物語４スペシャルSCA",
+      "model_key": "P大海物語4スペシャルSCA",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1208": {
+      "model": "P大海物語５ HCL",
+      "model_key": "P大海物語5 HCL",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1209": {
+      "model": "P大海物語５ HCL",
+      "model_key": "P大海物語5 HCL",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1210": {
+      "model": "P大海物語５ HCL",
+      "model_key": "P大海物語5 HCL",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1211": {
+      "model": "e牙狼12黄金騎士極限",
+      "model_key": "e牙狼12黄金騎士極限",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1212": {
+      "model": "e牙狼12黄金騎士極限",
+      "model_key": "e牙狼12黄金騎士極限",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1213": {
+      "model": "e牙狼12黄金騎士極限",
+      "model_key": "e牙狼12黄金騎士極限",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1214": {
+      "model": "e牙狼12黄金騎士極限",
+      "model_key": "e牙狼12黄金騎士極限",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1215": {
+      "model": "e牙狼12黄金騎士極限",
+      "model_key": "e牙狼12黄金騎士極限",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1216": {
+      "model": "e86-エイティシックス-",
+      "model_key": "e86-エイティシックス-",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1217": {
+      "model": "e86-エイティシックス-",
+      "model_key": "e86-エイティシックス-",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1218": {
+      "model": "e86-エイティシックス-",
+      "model_key": "e86-エイティシックス-",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1219": {
+      "model": "eシャングリラ・フロンティア",
+      "model_key": "eシャングリラ・フロンティア",
+      "since": "2026-12-08",
+      "previous": "ｅ無職転生～異世界行ったら本気だす～",
+      "replaced": true
+    },
+    "1220": {
+      "model": "eシャングリラ・フロンティア",
+      "model_key": "eシャングリラ・フロンティア",
+      "since": "2026-12-08",
+      "previous": "ｅ無職転生～異世界行ったら本気だす～",
+      "replaced": true
+    },
+    "1221": {
+      "model": "eシャングリラ・フロンティア",
+      "model_key": "eシャングリラ・フロンティア",
+      "since": "2026-12-08",
+      "previous": "ｅ無職転生～異世界行ったら本気だす～",
+      "replaced": true
+    },
+    "1222": {
+      "model": "eF妖怪ウォッチ",
+      "model_key": "eF妖怪ウォッチ",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1223": {
+      "model": "eF妖怪ウォッチ",
+      "model_key": "eF妖怪ウォッチ",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1224": {
+      "model": "eF妖怪ウォッチ",
+      "model_key": "eF妖怪ウォッチ",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1225": {
+      "model": "ｅ 東京喰種 超デカ超一撃ver.",
+      "model_key": "e 東京喰種 超デカ超一撃ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1226": {
+      "model": "ｅ 東京喰種 超デカ超一撃ver.",
+      "model_key": "e 東京喰種 超デカ超一撃ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1227": {
+      "model": "ｅ 東京喰種 超デカ超一撃ver.",
+      "model_key": "e 東京喰種 超デカ超一撃ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1228": {
+      "model": "ｅ 東京喰種 超デカ超一撃ver.",
+      "model_key": "e 東京喰種 超デカ超一撃ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1229": {
+      "model": "ｅ 東京喰種 超デカ超一撃ver.",
+      "model_key": "e 東京喰種 超デカ超一撃ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1230": {
+      "model": "ｅ 東京喰種 超デカ超一撃ver.",
+      "model_key": "e 東京喰種 超デカ超一撃ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1231": {
+      "model": "ｅ 東京喰種 超デカ超一撃ver.",
+      "model_key": "e 東京喰種 超デカ超一撃ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1232": {
+      "model": "ｅ 東京喰種 超デカ超一撃ver.",
+      "model_key": "e 東京喰種 超デカ超一撃ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1233": {
+      "model": "ｅ 東京喰種 超デカ超一撃ver.",
+      "model_key": "e 東京喰種 超デカ超一撃ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1234": {
+      "model": "ｅ 東京喰種 超デカ超一撃ver.",
+      "model_key": "e 東京喰種 超デカ超一撃ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1235": {
+      "model": "ｅ 東京喰種 超デカ超一撃ver.",
+      "model_key": "e 東京喰種 超デカ超一撃ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1236": {
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1237": {
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1238": {
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1239": {
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1240": {
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1241": {
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1242": {
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1243": {
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1244": {
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1245": {
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1246": {
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1247": {
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1248": {
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1249": {
+      "model": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "model_key": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1250": {
+      "model": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "model_key": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1251": {
+      "model": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "model_key": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1252": {
+      "model": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "model_key": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1253": {
+      "model": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "model_key": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1254": {
+      "model": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "model_key": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1255": {
+      "model": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "model_key": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1256": {
+      "model": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "model_key": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1257": {
+      "model": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "model_key": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1258": {
+      "model": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "model_key": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1259": {
+      "model": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "model_key": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1260": {
+      "model": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "model_key": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1261": {
+      "model": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "model_key": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1262": {
+      "model": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "model_key": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1263": {
+      "model": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "model_key": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1264": {
+      "model": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "model_key": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1265": {
+      "model": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "model_key": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1266": {
+      "model": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "model_key": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1267": {
+      "model": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "model_key": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1268": {
+      "model": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "model_key": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1269": {
+      "model": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "model_key": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1270": {
+      "model": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "model_key": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1271": {
+      "model": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "model_key": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1272": {
+      "model": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "model_key": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1273": {
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1274": {
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1275": {
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1276": {
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1277": {
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1278": {
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1279": {
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1280": {
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1281": {
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1282": {
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1283": {
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1284": {
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1285": {
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1286": {
+      "model": "ｅ 東京喰種 超デカ超一撃ver.",
+      "model_key": "e 東京喰種 超デカ超一撃ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1287": {
+      "model": "ｅ 東京喰種 超デカ超一撃ver.",
+      "model_key": "e 東京喰種 超デカ超一撃ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1288": {
+      "model": "ｅ 東京喰種 超デカ超一撃ver.",
+      "model_key": "e 東京喰種 超デカ超一撃ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1289": {
+      "model": "ｅ 東京喰種 超デカ超一撃ver.",
+      "model_key": "e 東京喰種 超デカ超一撃ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1290": {
+      "model": "ｅ 東京喰種 超デカ超一撃ver.",
+      "model_key": "e 東京喰種 超デカ超一撃ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1291": {
+      "model": "ｅ 東京喰種 超デカ超一撃ver.",
+      "model_key": "e 東京喰種 超デカ超一撃ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1292": {
+      "model": "ｅ 東京喰種 超デカ超一撃ver.",
+      "model_key": "e 東京喰種 超デカ超一撃ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1293": {
+      "model": "ｅ 東京喰種 超デカ超一撃ver.",
+      "model_key": "e 東京喰種 超デカ超一撃ver.",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1294": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1295": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1296": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1297": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1298": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1299": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1300": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1301": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1302": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1303": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1304": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1305": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1306": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1307": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1308": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1309": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1310": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1311": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1312": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1313": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1314": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1315": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1316": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1317": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1318": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1319": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1320": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1321": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1322": {
+      "model": "Pポチッと一発おだてブタ２ V1",
+      "model_key": "Pポチッと一発おだてブタ2 V1",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1323": {
+      "model": "Pポチッと一発おだてブタ２ V1",
+      "model_key": "Pポチッと一発おだてブタ2 V1",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1324": {
+      "model": "Pポチッと一発おだてブタ２ V1",
+      "model_key": "Pポチッと一発おだてブタ2 V1",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1325": {
+      "model": "Pポチッと一発おだてブタ２ V1",
+      "model_key": "Pポチッと一発おだてブタ2 V1",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1326": {
+      "model": "Pポチッと一発おだてブタ２ V1",
+      "model_key": "Pポチッと一発おだてブタ2 V1",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1327": {
+      "model": "Pポチッと一発おだてブタ２ V1",
+      "model_key": "Pポチッと一発おだてブタ2 V1",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1328": {
+      "model": "Ｐ 新世紀エヴァンゲリオン -319 RED-",
+      "model_key": "P 新世紀エヴァンゲリオン -319 RED-",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1329": {
+      "model": "Ｐ 新世紀エヴァンゲリオン -319 RED-",
+      "model_key": "P 新世紀エヴァンゲリオン -319 RED-",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1330": {
+      "model": "Ｐ 新世紀エヴァンゲリオン -319 RED-",
+      "model_key": "P 新世紀エヴァンゲリオン -319 RED-",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1331": {
+      "model": "Ｐ 新世紀エヴァンゲリオン -319 RED-",
+      "model_key": "P 新世紀エヴァンゲリオン -319 RED-",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1332": {
+      "model": "Ｐ 新世紀エヴァンゲリオン -319 RED-",
+      "model_key": "P 新世紀エヴァンゲリオン -319 RED-",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1333": {
+      "model": "Ｐ 新世紀エヴァンゲリオン -319 RED-",
+      "model_key": "P 新世紀エヴァンゲリオン -319 RED-",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1334": {
+      "model": "Ｐ 新世紀エヴァンゲリオン -319 RED-",
+      "model_key": "P 新世紀エヴァンゲリオン -319 RED-",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1335": {
+      "model": "Ｐ 新世紀エヴァンゲリオン -319 RED-",
+      "model_key": "P 新世紀エヴァンゲリオン -319 RED-",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1336": {
+      "model": "Ｐ 新世紀エヴァンゲリオン -319 RED-",
+      "model_key": "P 新世紀エヴァンゲリオン -319 RED-",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1337": {
+      "model": "Ｐ 新世紀エヴァンゲリオン -319 RED-",
+      "model_key": "P 新世紀エヴァンゲリオン -319 RED-",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1338": {
+      "model": "Ｐ 新世紀エヴァンゲリオン -319 RED-",
+      "model_key": "P 新世紀エヴァンゲリオン -319 RED-",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1339": {
+      "model": "Ｐ 新世紀エヴァンゲリオン -319 RED-",
+      "model_key": "P 新世紀エヴァンゲリオン -319 RED-",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1340": {
+      "model": "Ｐ 新世紀エヴァンゲリオン -319 RED-",
+      "model_key": "P 新世紀エヴァンゲリオン -319 RED-",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1341": {
+      "model": "Ｐ 新世紀エヴァンゲリオン -319 RED-",
+      "model_key": "P 新世紀エヴァンゲリオン -319 RED-",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1342": {
+      "model": "Ｐ 新世紀エヴァンゲリオン -319 RED-",
+      "model_key": "P 新世紀エヴァンゲリオン -319 RED-",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1343": {
+      "model": "Ｐ 新世紀エヴァンゲリオン -319 RED-",
+      "model_key": "P 新世紀エヴァンゲリオン -319 RED-",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1344": {
+      "model": "Ｐ 新世紀エヴァンゲリオン -319 RED-",
+      "model_key": "P 新世紀エヴァンゲリオン -319 RED-",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1345": {
+      "model": "PニュートキオV1",
+      "model_key": "PニュートキオV1",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1346": {
+      "model": "PニュートキオV1",
+      "model_key": "PニュートキオV1",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1347": {
+      "model": "PニュートキオV1",
+      "model_key": "PニュートキオV1",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1348": {
+      "model": "PニュートキオV1",
+      "model_key": "PニュートキオV1",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1349": {
+      "model": "PニュートキオV1",
+      "model_key": "PニュートキオV1",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1350": {
+      "model": "PHはねものシャカRUSH2",
+      "model_key": "PHはねものシャカRUSH2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1351": {
+      "model": "PHはねものシャカRUSH2",
+      "model_key": "PHはねものシャカRUSH2",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1352": {
+      "model": "Pハネモノ ファミリースタジアム",
+      "model_key": "Pハネモノ ファミリースタジアム",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1353": {
+      "model": "Pハネモノ ファミリースタジアム",
+      "model_key": "Pハネモノ ファミリースタジアム",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1355": {
+      "model": "e東京喰種",
+      "model_key": "e東京喰種",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    }
+  }
+}

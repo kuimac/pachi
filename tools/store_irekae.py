@@ -31,6 +31,21 @@ COMPLETE_RATIO = 0.95
 DEFAULT_LIMIT = 6
 
 
+def _store_data_dir(store: str, root: Path = ROOT) -> Path:
+    preferred = root / "data" / "stores" / store
+    if preferred.is_dir():
+        return preferred
+    return root / store
+
+
+def _day_bases(root: Path = ROOT) -> list[Path]:
+    bases: list[Path] = []
+    for path in (root / "data" / "days", root / "data" / "archive" / "days", root):
+        if path.is_dir():
+            bases.append(path)
+    return bases
+
+
 @dataclass(frozen=True)
 class IncomingMachine:
     day: str
@@ -49,25 +64,33 @@ def csv_day(path: Path) -> str:
 
 
 def all_unit_csv_paths(store: str, root: Path = ROOT) -> list[tuple[str, Path]]:
-    """店の全台CSVを日付昇順で返す（同日は店フォルダ優先）。"""
+    """店の全台CSVを日付昇順で返す（同日は店フォルダ優先）。
+
+    `data/stores` と `data/days` を読む。`data/archive/irekae` は見ない。
+    """
     by_day: dict[str, Path] = {}
-    store_dir = root / store
+    store_dir = _store_data_dir(store, root)
     if store_dir.is_dir():
         for path in store_dir.glob(f"{ALL_UNITS_KIND}_*.csv"):
             day = csv_day(path)
             if day:
                 by_day[day] = path
-    for day_dir in root.glob("20??-??-??"):
-        nested = day_dir / store
-        if not nested.is_dir():
-            continue
-        for path in nested.glob(f"{ALL_UNITS_KIND}_*.csv"):
-            day = csv_day(path)
-            if not day:
+    seen_days: set[str] = set()
+    for base in _day_bases(root):
+        for day_dir in base.glob("20??-??-??"):
+            if base == root and day_dir.name in seen_days:
                 continue
-            # 店フォルダ側が既にある日はそちらを優先
-            if day not in by_day or by_day[day].parent.name.startswith("20"):
-                by_day[day] = path
+            nested = day_dir / store
+            if not nested.is_dir():
+                continue
+            seen_days.add(day_dir.name)
+            for path in nested.glob(f"{ALL_UNITS_KIND}_*.csv"):
+                day = csv_day(path)
+                if not day:
+                    continue
+                # 店フォルダ側が既にある日はそちらを優先
+                if day not in by_day or by_day[day].parent.name.startswith("20"):
+                    by_day[day] = path
     return sorted(by_day.items())
 
 
@@ -202,14 +225,143 @@ def latest_incoming(
     return out
 
 
+@dataclass(frozen=True)
+class UnitReplacement:
+    day: str
+    unit: str
+    old_model: str
+    new_model: str
+    old_display: str
+    new_display: str
+
+
+def load_unit_models(path: Path) -> tuple[dict[str, str], dict[str, str], int]:
+    """台番号 → 正規化機種、台番号 → 表示名、行数。"""
+    models: dict[str, str] = {}
+    display: dict[str, str] = {}
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    for row in rows:
+        unit = (row.get("台番号") or "").strip()
+        raw = (row.get("機種") or "").strip()
+        if not unit or not raw:
+            continue
+        models[unit] = nfkc(raw)
+        display[unit] = raw
+    return models, display, len(rows)
+
+
+def complete_unit_snapshots(
+    store: str,
+    root: Path = ROOT,
+    *,
+    ratio: float = COMPLETE_RATIO,
+) -> list[tuple[str, dict[str, str], dict[str, str], int]]:
+    """欠測日を飛ばした (day, models, display, nrows)。"""
+    loaded: list[tuple[str, dict[str, str], dict[str, str], int]] = []
+    for day, path in all_unit_csv_paths(store, root):
+        models, display, nrows = load_unit_models(path)
+        loaded.append((day, models, display, nrows))
+    if not loaded:
+        return []
+    out: list[tuple[str, dict[str, str], dict[str, str], int]] = []
+    prev_nrows: int | None = None
+    for day, models, display, nrows in loaded:
+        if prev_nrows is not None and prev_nrows > 0 and nrows < prev_nrows * ratio:
+            continue
+        out.append((day, models, display, nrows))
+        prev_nrows = nrows
+    return out
+
+
+def detect_unit_replacements(
+    store: str,
+    root: Path = ROOT,
+    *,
+    ratio: float = COMPLETE_RATIO,
+) -> list[UnitReplacement]:
+    """同じ台番号の機種が変わった入れ替え（古い→新しい）。欠測日は飛ばす。"""
+    snaps = complete_unit_snapshots(store, root, ratio=ratio)
+    events: list[UnitReplacement] = []
+    prev: tuple[str, dict[str, str], dict[str, str], int] | None = None
+    for snap in snaps:
+        day, models, display, _nrows = snap
+        if prev is not None:
+            _prev_day, prev_models, prev_display, _prev_n = prev
+            for unit, new_key in models.items():
+                old_key = prev_models.get(unit)
+                if not old_key or old_key == new_key:
+                    continue
+                events.append(
+                    UnitReplacement(
+                        day=day,
+                        unit=unit,
+                        old_model=old_key,
+                        new_model=new_key,
+                        old_display=prev_display.get(unit, old_key),
+                        new_display=display.get(unit, new_key),
+                    )
+                )
+        prev = snap
+    events.sort(key=lambda item: (item.day, int(item.unit) if item.unit.isdigit() else 0, item.unit))
+    return events
+
+
+def current_lineup_state(
+    store: str,
+    root: Path = ROOT,
+    *,
+    ratio: float = COMPLETE_RATIO,
+) -> dict[str, dict[str, str]]:
+    """台番号 → 現行機種・開始日・直前機種。開始日は現行機種が連続している最初の十分日。"""
+    snaps = complete_unit_snapshots(store, root, ratio=ratio)
+    if not snaps:
+        return {}
+    latest_day, latest_models, latest_display, _n = snaps[-1]
+    state: dict[str, dict[str, str]] = {}
+    for unit, model in latest_models.items():
+        since = latest_day
+        previous = ""
+        previous_display = ""
+        for day, models, display, _nrows in reversed(snaps):
+            key = models.get(unit)
+            if not key:
+                break
+            if key != model:
+                previous = key
+                previous_display = display.get(unit, key)
+                break
+            since = day
+        state[unit] = {
+            "model": model,
+            "display": latest_display.get(unit, model),
+            "since": since,
+            "previous": previous,
+            "previous_display": previous_display,
+            "replaced": "yes" if previous else "",
+            "as_of": latest_day,
+        }
+    return state
+
+
 def stores_with_all_units(root: Path = ROOT) -> list[str]:
     names: set[str] = set()
-    for path in root.glob(f"*/{ALL_UNITS_KIND}_*.csv"):
-        if not path.parent.name.startswith("20"):
+    stores_root = root / "data" / "stores"
+    search_store_roots = [stores_root] if stores_root.is_dir() else []
+    search_store_roots.append(root)
+    for store_root in search_store_roots:
+        if not store_root.is_dir():
+            continue
+        for path in store_root.glob(f"*/{ALL_UNITS_KIND}_*.csv"):
+            if path.parent.name.startswith("20"):
+                continue
+            if path.parent.name in {"data", "HTML", "tools", "content"}:
+                continue
             names.add(path.parent.name)
-    for day_dir in root.glob("20??-??-??"):
-        for path in day_dir.glob(f"*/{ALL_UNITS_KIND}_*.csv"):
-            names.add(path.parent.name)
+    for base in _day_bases(root):
+        for day_dir in base.glob("20??-??-??"):
+            for path in day_dir.glob(f"*/{ALL_UNITS_KIND}_*.csv"):
+                names.add(path.parent.name)
     return sorted(names)
 
 
@@ -229,7 +381,8 @@ def main() -> int:
     for store in stores:
         events = detect_irekae_events(store, ratio=args.ratio)
         incoming = latest_incoming(store, limit=args.limit, ratio=args.ratio)
-        if not events:
+        unit_events = detect_unit_replacements(store, ratio=args.ratio)
+        if not events and not unit_events:
             continue
         shown += 1
         print(f"## {store}")
@@ -242,6 +395,14 @@ def main() -> int:
                 print(
                     f"    - {machine.day} / {machine.display_model} "
                     f"(台数 {machine.count})"
+                )
+        if unit_events:
+            print("  台入れ替え:")
+            print("  | 台番号 | 旧機種 | 新機種 | 入れ替え日 |")
+            print("  | --- | --- | --- | --- |")
+            for item in unit_events:
+                print(
+                    f"  | {item.unit} | {item.old_display} | {item.new_display} | {item.day} |"
                 )
         print()
     if shown == 0:

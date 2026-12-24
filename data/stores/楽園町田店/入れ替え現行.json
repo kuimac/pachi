@@ -1,7 +1,7 @@
 {
   "store": "楽園町田店",
-  "as_of": "2026-12-13",
-  "updated_at": "2026-12-23 13:02",
+  "as_of": "2026-12-24",
+  "updated_at": "2026-12-24 10:19",
   "archive": "data/archive/irekae/楽園町田店",
   "units": {
     "1024": {
@@ -75,18 +75,18 @@
       "replaced": false
     },
     "1034": {
-      "model": "e獣王-獅子の一撃-",
-      "model_key": "e獣王-獅子の一撃-",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "デカスタe GODZILLA-超震撼-",
+      "model_key": "デカスタe GODZILLA-超震撼-",
+      "since": "2026-12-24",
+      "previous": "e獣王-獅子の一撃-",
+      "replaced": true
     },
     "1035": {
-      "model": "e獣王-獅子の一撃-",
-      "model_key": "e獣王-獅子の一撃-",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "デカスタe GODZILLA-超震撼-",
+      "model_key": "デカスタe GODZILLA-超震撼-",
+      "since": "2026-12-24",
+      "previous": "e獣王-獅子の一撃-",
+      "replaced": true
     },
     "1036": {
       "model": "ｅ一方通行　最狂",
@@ -231,20 +231,6 @@
     "1056": {
       "model": "eフィーバーブルーロック",
       "model_key": "eフィーバーブルーロック",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
-    },
-    "1057": {
-      "model": "e七つの大罪3",
-      "model_key": "e七つの大罪3",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
-    },
-    "1058": {
-      "model": "e七つの大罪3",
-      "model_key": "e七つの大罪3",
       "since": "2026-11-09",
       "previous": "",
       "replaced": false
@@ -530,123 +516,88 @@
       "replaced": false
     },
     "1107": {
-      "model": "eとある魔術の禁書目録3",
-      "model_key": "eとある魔術の禁書目録3",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eゴジラvsエヴァンゲリオン WIND BURST",
+      "model_key": "eゴジラvsエヴァンゲリオン WIND BURST",
+      "since": "2026-12-24",
+      "previous": "eとある魔術の禁書目録3",
+      "replaced": true
     },
     "1108": {
-      "model": "eとある魔術の禁書目録3",
-      "model_key": "eとある魔術の禁書目録3",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eゴジラvsエヴァンゲリオン WIND BURST",
+      "model_key": "eゴジラvsエヴァンゲリオン WIND BURST",
+      "since": "2026-12-24",
+      "previous": "eとある魔術の禁書目録3",
+      "replaced": true
     },
     "1109": {
-      "model": "eとある魔術の禁書目録3",
-      "model_key": "eとある魔術の禁書目録3",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eゴジラvsエヴァンゲリオン WIND BURST",
+      "model_key": "eゴジラvsエヴァンゲリオン WIND BURST",
+      "since": "2026-12-24",
+      "previous": "eとある魔術の禁書目録3",
+      "replaced": true
     },
     "1110": {
-      "model": "eとある魔術の禁書目録3",
-      "model_key": "eとある魔術の禁書目録3",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eゴジラvsエヴァンゲリオン WIND BURST",
+      "model_key": "eゴジラvsエヴァンゲリオン WIND BURST",
+      "since": "2026-12-24",
+      "previous": "eとある魔術の禁書目録3",
+      "replaced": true
     },
     "1111": {
-      "model": "eとある魔術の禁書目録3",
-      "model_key": "eとある魔術の禁書目録3",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eゴジラvsエヴァンゲリオン WIND BURST",
+      "model_key": "eゴジラvsエヴァンゲリオン WIND BURST",
+      "since": "2026-12-24",
+      "previous": "eとある魔術の禁書目録3",
+      "replaced": true
     },
     "1112": {
-      "model": "eF.機動戦士ガンダムSEED CLIMAX",
-      "model_key": "eF.機動戦士ガンダムSEED CLIMAX",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eとある魔術の禁書目録3",
+      "model_key": "eとある魔術の禁書目録3",
+      "since": "2026-12-24",
+      "previous": "eF.機動戦士ガンダムSEED CLIMAX",
+      "replaced": true
     },
     "1113": {
-      "model": "eF.機動戦士ガンダムSEED CLIMAX",
-      "model_key": "eF.機動戦士ガンダムSEED CLIMAX",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eとある魔術の禁書目録3",
+      "model_key": "eとある魔術の禁書目録3",
+      "since": "2026-12-24",
+      "previous": "eF.機動戦士ガンダムSEED CLIMAX",
+      "replaced": true
     },
     "1114": {
-      "model": "eF.機動戦士ガンダムSEED CLIMAX",
-      "model_key": "eF.機動戦士ガンダムSEED CLIMAX",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eとある魔術の禁書目録3",
+      "model_key": "eとある魔術の禁書目録3",
+      "since": "2026-12-24",
+      "previous": "eF.機動戦士ガンダムSEED CLIMAX",
+      "replaced": true
     },
     "1115": {
-      "model": "eF.機動戦士ガンダムSEED CLIMAX",
-      "model_key": "eF.機動戦士ガンダムSEED CLIMAX",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eとある魔術の禁書目録3",
+      "model_key": "eとある魔術の禁書目録3",
+      "since": "2026-12-24",
+      "previous": "eF.機動戦士ガンダムSEED CLIMAX",
+      "replaced": true
     },
     "1116": {
-      "model": "eF.機動戦士ガンダムSEED CLIMAX",
-      "model_key": "eF.機動戦士ガンダムSEED CLIMAX",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eとある魔術の禁書目録3",
+      "model_key": "eとある魔術の禁書目録3",
+      "since": "2026-12-24",
+      "previous": "eF.機動戦士ガンダムSEED CLIMAX",
+      "replaced": true
     },
     "1117": {
-      "model": "eF.機動戦士ガンダムSEED CLIMAX",
-      "model_key": "eF.機動戦士ガンダムSEED CLIMAX",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eとある魔術の禁書目録3",
+      "model_key": "eとある魔術の禁書目録3",
+      "since": "2026-12-24",
+      "previous": "eF.機動戦士ガンダムSEED CLIMAX",
+      "replaced": true
     },
     "1118": {
-      "model": "eF.機動戦士ガンダムSEED CLIMAX",
-      "model_key": "eF.機動戦士ガンダムSEED CLIMAX",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
-    },
-    "1119": {
-      "model": "e ソードアート・オンライン アリシゼーション 夜空",
-      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
-    },
-    "1120": {
-      "model": "e ソードアート・オンライン アリシゼーション 夜空",
-      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
-    },
-    "1121": {
-      "model": "e ソードアート・オンライン アリシゼーション 夜空",
-      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
-    },
-    "1122": {
-      "model": "e ソードアート・オンライン アリシゼーション 夜空",
-      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
-    },
-    "1123": {
-      "model": "e ソードアート・オンライン アリシゼーション 夜空",
-      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eとある魔術の禁書目録3",
+      "model_key": "eとある魔術の禁書目録3",
+      "since": "2026-12-24",
+      "previous": "eF.機動戦士ガンダムSEED CLIMAX",
+      "replaced": true
     },
     "1124": {
       "model": "eソードアート・オンライン 閃光の軌跡",
@@ -866,81 +817,46 @@
       "replaced": false
     },
     "1155": {
-      "model": "eミリオンゴッド天空の雷撃",
-      "model_key": "eミリオンゴッド天空の雷撃",
-      "since": "2026-12-08",
-      "previous": "e バイオハザード6",
+      "model": "e86-エイティシックス-",
+      "model_key": "e86-エイティシックス-",
+      "since": "2026-12-24",
+      "previous": "eミリオンゴッド天空の雷撃",
       "replaced": true
     },
     "1156": {
-      "model": "eミリオンゴッド天空の雷撃",
-      "model_key": "eミリオンゴッド天空の雷撃",
-      "since": "2026-12-08",
-      "previous": "e バイオハザード6",
+      "model": "e86-エイティシックス-",
+      "model_key": "e86-エイティシックス-",
+      "since": "2026-12-24",
+      "previous": "eミリオンゴッド天空の雷撃",
       "replaced": true
     },
     "1157": {
-      "model": "eミリオンゴッド天空の雷撃",
-      "model_key": "eミリオンゴッド天空の雷撃",
-      "since": "2026-12-08",
-      "previous": "e バイオハザード6",
+      "model": "e86-エイティシックス-",
+      "model_key": "e86-エイティシックス-",
+      "since": "2026-12-24",
+      "previous": "eミリオンゴッド天空の雷撃",
       "replaced": true
     },
-    "1158": {
-      "model": "e ソードアート・オンライン アリシゼーション 夜空",
-      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
-    },
-    "1159": {
-      "model": "e ソードアート・オンライン アリシゼーション 夜空",
-      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
-    },
-    "1160": {
-      "model": "e ソードアート・オンライン アリシゼーション 夜空",
-      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
-    },
-    "1161": {
-      "model": "e ソードアート・オンライン アリシゼーション 夜空",
-      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
-    },
-    "1162": {
-      "model": "e ソードアート・オンライン アリシゼーション 夜空",
-      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
-    },
     "1163": {
-      "model": "ｅ 新世紀エヴァンゲリオン ～はじまりの記憶～",
-      "model_key": "e 新世紀エヴァンゲリオン ~はじまりの記憶~",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eF妖怪ウォッチ",
+      "model_key": "eF妖怪ウォッチ",
+      "since": "2026-12-24",
+      "previous": "ｅ 新世紀エヴァンゲリオン ～はじまりの記憶～",
+      "replaced": true
     },
     "1164": {
-      "model": "ｅ 新世紀エヴァンゲリオン ～はじまりの記憶～",
-      "model_key": "e 新世紀エヴァンゲリオン ~はじまりの記憶~",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eF妖怪ウォッチ",
+      "model_key": "eF妖怪ウォッチ",
+      "since": "2026-12-24",
+      "previous": "ｅ 新世紀エヴァンゲリオン ～はじまりの記憶～",
+      "replaced": true
     },
     "1165": {
-      "model": "ｅ 新世紀エヴァンゲリオン ～はじまりの記憶～",
-      "model_key": "e 新世紀エヴァンゲリオン ~はじまりの記憶~",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eF妖怪ウォッチ",
+      "model_key": "eF妖怪ウォッチ",
+      "since": "2026-12-24",
+      "previous": "ｅ 新世紀エヴァンゲリオン ～はじまりの記憶～",
+      "replaced": true
     },
     "1166": {
       "model": "ｅ 新世紀エヴァンゲリオン ～はじまりの記憶～",
@@ -971,39 +887,39 @@
       "replaced": false
     },
     "1170": {
-      "model": "eとある魔術の禁書目録3",
-      "model_key": "eとある魔術の禁書目録3",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "ｅ 新世紀エヴァンゲリオン ～はじまりの記憶～",
+      "model_key": "e 新世紀エヴァンゲリオン ~はじまりの記憶~",
+      "since": "2026-12-24",
+      "previous": "eとある魔術の禁書目録3",
+      "replaced": true
     },
     "1171": {
-      "model": "eとある魔術の禁書目録3",
-      "model_key": "eとある魔術の禁書目録3",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "ｅ 新世紀エヴァンゲリオン ～はじまりの記憶～",
+      "model_key": "e 新世紀エヴァンゲリオン ~はじまりの記憶~",
+      "since": "2026-12-24",
+      "previous": "eとある魔術の禁書目録3",
+      "replaced": true
     },
     "1172": {
-      "model": "eとある魔術の禁書目録3",
-      "model_key": "eとある魔術の禁書目録3",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "ｅ 新世紀エヴァンゲリオン ～はじまりの記憶～",
+      "model_key": "e 新世紀エヴァンゲリオン ~はじまりの記憶~",
+      "since": "2026-12-24",
+      "previous": "eとある魔術の禁書目録3",
+      "replaced": true
     },
     "1173": {
-      "model": "eとある魔術の禁書目録3",
-      "model_key": "eとある魔術の禁書目録3",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "ｅ 新世紀エヴァンゲリオン ～はじまりの記憶～",
+      "model_key": "e 新世紀エヴァンゲリオン ~はじまりの記憶~",
+      "since": "2026-12-24",
+      "previous": "eとある魔術の禁書目録3",
+      "replaced": true
     },
     "1174": {
-      "model": "eとある魔術の禁書目録3",
-      "model_key": "eとある魔術の禁書目録3",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "ｅ 新世紀エヴァンゲリオン ～はじまりの記憶～",
+      "model_key": "e 新世紀エヴァンゲリオン ~はじまりの記憶~",
+      "since": "2026-12-24",
+      "previous": "eとある魔術の禁書目録3",
+      "replaced": true
     },
     "1175": {
       "model": "eリコリス・リコイルM3",
@@ -1062,39 +978,39 @@
       "replaced": false
     },
     "1183": {
-      "model": "e牙狼12黄金騎士極限",
-      "model_key": "e牙狼12黄金騎士極限",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e獣王-獅子の一撃-",
+      "model_key": "e獣王-獅子の一撃-",
+      "since": "2026-12-24",
+      "previous": "e牙狼12黄金騎士極限",
+      "replaced": true
     },
     "1184": {
-      "model": "e牙狼12黄金騎士極限",
-      "model_key": "e牙狼12黄金騎士極限",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e獣王-獅子の一撃-",
+      "model_key": "e獣王-獅子の一撃-",
+      "since": "2026-12-24",
+      "previous": "e牙狼12黄金騎士極限",
+      "replaced": true
     },
     "1185": {
-      "model": "e牙狼12黄金騎士極限",
-      "model_key": "e牙狼12黄金騎士極限",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eミリオンゴッド天空の雷撃",
+      "model_key": "eミリオンゴッド天空の雷撃",
+      "since": "2026-12-24",
+      "previous": "e牙狼12黄金騎士極限",
+      "replaced": true
     },
     "1186": {
-      "model": "e牙狼12黄金騎士極限",
-      "model_key": "e牙狼12黄金騎士極限",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eミリオンゴッド天空の雷撃",
+      "model_key": "eミリオンゴッド天空の雷撃",
+      "since": "2026-12-24",
+      "previous": "e牙狼12黄金騎士極限",
+      "replaced": true
     },
     "1187": {
-      "model": "e牙狼12黄金騎士極限",
-      "model_key": "e牙狼12黄金騎士極限",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eミリオンゴッド天空の雷撃",
+      "model_key": "eミリオンゴッド天空の雷撃",
+      "since": "2026-12-24",
+      "previous": "e牙狼12黄金騎士極限",
+      "replaced": true
     },
     "1188": {
       "model": "P大海物語５ MTE2",
@@ -1293,67 +1209,67 @@
       "replaced": false
     },
     "1216": {
-      "model": "e86-エイティシックス-",
-      "model_key": "e86-エイティシックス-",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eF.機動戦士ガンダムSEED CLIMAX",
+      "model_key": "eF.機動戦士ガンダムSEED CLIMAX",
+      "since": "2026-12-24",
+      "previous": "e86-エイティシックス-",
+      "replaced": true
     },
     "1217": {
-      "model": "e86-エイティシックス-",
-      "model_key": "e86-エイティシックス-",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eF.機動戦士ガンダムSEED CLIMAX",
+      "model_key": "eF.機動戦士ガンダムSEED CLIMAX",
+      "since": "2026-12-24",
+      "previous": "e86-エイティシックス-",
+      "replaced": true
     },
     "1218": {
-      "model": "e86-エイティシックス-",
-      "model_key": "e86-エイティシックス-",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eF.機動戦士ガンダムSEED CLIMAX",
+      "model_key": "eF.機動戦士ガンダムSEED CLIMAX",
+      "since": "2026-12-24",
+      "previous": "e86-エイティシックス-",
+      "replaced": true
     },
     "1219": {
-      "model": "eシャングリラ・フロンティア",
-      "model_key": "eシャングリラ・フロンティア",
-      "since": "2026-12-08",
-      "previous": "ｅ無職転生～異世界行ったら本気だす～",
+      "model": "eF.機動戦士ガンダムSEED CLIMAX",
+      "model_key": "eF.機動戦士ガンダムSEED CLIMAX",
+      "since": "2026-12-24",
+      "previous": "eシャングリラ・フロンティア",
       "replaced": true
     },
     "1220": {
-      "model": "eシャングリラ・フロンティア",
-      "model_key": "eシャングリラ・フロンティア",
-      "since": "2026-12-08",
-      "previous": "ｅ無職転生～異世界行ったら本気だす～",
+      "model": "eF.機動戦士ガンダムSEED CLIMAX",
+      "model_key": "eF.機動戦士ガンダムSEED CLIMAX",
+      "since": "2026-12-24",
+      "previous": "eシャングリラ・フロンティア",
       "replaced": true
     },
     "1221": {
-      "model": "eシャングリラ・フロンティア",
-      "model_key": "eシャングリラ・フロンティア",
-      "since": "2026-12-08",
-      "previous": "ｅ無職転生～異世界行ったら本気だす～",
+      "model": "eF.機動戦士ガンダムSEED CLIMAX",
+      "model_key": "eF.機動戦士ガンダムSEED CLIMAX",
+      "since": "2026-12-24",
+      "previous": "eシャングリラ・フロンティア",
       "replaced": true
     },
     "1222": {
-      "model": "eF妖怪ウォッチ",
-      "model_key": "eF妖怪ウォッチ",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eシャングリラ・フロンティア",
+      "model_key": "eシャングリラ・フロンティア",
+      "since": "2026-12-24",
+      "previous": "eF妖怪ウォッチ",
+      "replaced": true
     },
     "1223": {
-      "model": "eF妖怪ウォッチ",
-      "model_key": "eF妖怪ウォッチ",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eシャングリラ・フロンティア",
+      "model_key": "eシャングリラ・フロンティア",
+      "since": "2026-12-24",
+      "previous": "eF妖怪ウォッチ",
+      "replaced": true
     },
     "1224": {
-      "model": "eF妖怪ウォッチ",
-      "model_key": "eF妖怪ウォッチ",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "eシャングリラ・フロンティア",
+      "model_key": "eシャングリラ・フロンティア",
+      "since": "2026-12-24",
+      "previous": "eF妖怪ウォッチ",
+      "replaced": true
     },
     "1225": {
       "model": "ｅ 東京喰種 超デカ超一撃ver.",
@@ -1482,46 +1398,46 @@
       "replaced": false
     },
     "1243": {
-      "model": "e東京喰種",
-      "model_key": "e東京喰種",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e牙狼13-ハガネを継ぐ者-",
+      "model_key": "e牙狼13-ハガネを継ぐ者-",
+      "since": "2026-12-24",
+      "previous": "e東京喰種",
+      "replaced": true
     },
     "1244": {
-      "model": "e東京喰種",
-      "model_key": "e東京喰種",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e牙狼13-ハガネを継ぐ者-",
+      "model_key": "e牙狼13-ハガネを継ぐ者-",
+      "since": "2026-12-24",
+      "previous": "e東京喰種",
+      "replaced": true
     },
     "1245": {
-      "model": "e東京喰種",
-      "model_key": "e東京喰種",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e牙狼13-ハガネを継ぐ者-",
+      "model_key": "e牙狼13-ハガネを継ぐ者-",
+      "since": "2026-12-24",
+      "previous": "e東京喰種",
+      "replaced": true
     },
     "1246": {
-      "model": "e東京喰種",
-      "model_key": "e東京喰種",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e牙狼13-ハガネを継ぐ者-",
+      "model_key": "e牙狼13-ハガネを継ぐ者-",
+      "since": "2026-12-24",
+      "previous": "e東京喰種",
+      "replaced": true
     },
     "1247": {
-      "model": "e東京喰種",
-      "model_key": "e東京喰種",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e牙狼13-ハガネを継ぐ者-",
+      "model_key": "e牙狼13-ハガネを継ぐ者-",
+      "since": "2026-12-24",
+      "previous": "e東京喰種",
+      "replaced": true
     },
     "1248": {
-      "model": "e東京喰種",
-      "model_key": "e東京喰種",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e牙狼13-ハガネを継ぐ者-",
+      "model_key": "e牙狼13-ハガネを継ぐ者-",
+      "since": "2026-12-24",
+      "previous": "e東京喰種",
+      "replaced": true
     },
     "1249": {
       "model": "e Re:ゼロから始める異世界生活 鬼がかり2",
@@ -1692,46 +1608,46 @@
       "replaced": false
     },
     "1273": {
-      "model": "e東京喰種",
-      "model_key": "e東京喰種",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e牙狼13-ハガネを継ぐ者-",
+      "model_key": "e牙狼13-ハガネを継ぐ者-",
+      "since": "2026-12-24",
+      "previous": "e東京喰種",
+      "replaced": true
     },
     "1274": {
-      "model": "e東京喰種",
-      "model_key": "e東京喰種",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e牙狼13-ハガネを継ぐ者-",
+      "model_key": "e牙狼13-ハガネを継ぐ者-",
+      "since": "2026-12-24",
+      "previous": "e東京喰種",
+      "replaced": true
     },
     "1275": {
-      "model": "e東京喰種",
-      "model_key": "e東京喰種",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e牙狼13-ハガネを継ぐ者-",
+      "model_key": "e牙狼13-ハガネを継ぐ者-",
+      "since": "2026-12-24",
+      "previous": "e東京喰種",
+      "replaced": true
     },
     "1276": {
-      "model": "e東京喰種",
-      "model_key": "e東京喰種",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e牙狼13-ハガネを継ぐ者-",
+      "model_key": "e牙狼13-ハガネを継ぐ者-",
+      "since": "2026-12-24",
+      "previous": "e東京喰種",
+      "replaced": true
     },
     "1277": {
-      "model": "e東京喰種",
-      "model_key": "e東京喰種",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e牙狼13-ハガネを継ぐ者-",
+      "model_key": "e牙狼13-ハガネを継ぐ者-",
+      "since": "2026-12-24",
+      "previous": "e東京喰種",
+      "replaced": true
     },
     "1278": {
-      "model": "e東京喰種",
-      "model_key": "e東京喰種",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e牙狼13-ハガネを継ぐ者-",
+      "model_key": "e牙狼13-ハガネを継ぐ者-",
+      "since": "2026-12-24",
+      "previous": "e東京喰種",
+      "replaced": true
     },
     "1279": {
       "model": "e東京喰種",
@@ -1979,60 +1895,60 @@
       "replaced": false
     },
     "1314": {
-      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
-      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e ソードアート・オンライン ファントム・バレット",
+      "model_key": "e ソードアート・オンライン ファントム・バレット",
+      "since": "2026-12-24",
+      "previous": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "replaced": true
     },
     "1315": {
-      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
-      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e ソードアート・オンライン ファントム・バレット",
+      "model_key": "e ソードアート・オンライン ファントム・バレット",
+      "since": "2026-12-24",
+      "previous": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "replaced": true
     },
     "1316": {
-      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
-      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e ソードアート・オンライン ファントム・バレット",
+      "model_key": "e ソードアート・オンライン ファントム・バレット",
+      "since": "2026-12-24",
+      "previous": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "replaced": true
     },
     "1317": {
-      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
-      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e ソードアート・オンライン ファントム・バレット",
+      "model_key": "e ソードアート・オンライン ファントム・バレット",
+      "since": "2026-12-24",
+      "previous": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "replaced": true
     },
     "1318": {
-      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
-      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e ソードアート・オンライン ファントム・バレット",
+      "model_key": "e ソードアート・オンライン ファントム・バレット",
+      "since": "2026-12-24",
+      "previous": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "replaced": true
     },
     "1319": {
-      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
-      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e ソードアート・オンライン ファントム・バレット",
+      "model_key": "e ソードアート・オンライン ファントム・バレット",
+      "since": "2026-12-24",
+      "previous": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "replaced": true
     },
     "1320": {
-      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
-      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e ソードアート・オンライン ファントム・バレット",
+      "model_key": "e ソードアート・オンライン ファントム・バレット",
+      "since": "2026-12-24",
+      "previous": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "replaced": true
     },
     "1321": {
-      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮",
-      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮",
-      "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
+      "model": "e ソードアート・オンライン ファントム・バレット",
+      "model_key": "e ソードアート・オンライン ファントム・バレット",
+      "since": "2026-12-24",
+      "previous": "P新世紀エヴァンゲリオン１５　未来への咆哮",
+      "replaced": true
     },
     "1322": {
       "model": "Pポチッと一発おだてブタ２ V1",
@@ -2262,6 +2178,34 @@
       "model": "e東京喰種",
       "model_key": "e東京喰種",
       "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "2026": {
+      "model": "P宇宙戦艦ヤマト２２０２　ＯＮＬＹ　ＯＮＥ YR",
+      "model_key": "P宇宙戦艦ヤマト2202 ONLY ONE YR",
+      "since": "2026-12-24",
+      "previous": "",
+      "replaced": false
+    },
+    "2027": {
+      "model": "P宇宙戦艦ヤマト２２０２　ＯＮＬＹ　ＯＮＥ YR",
+      "model_key": "P宇宙戦艦ヤマト2202 ONLY ONE YR",
+      "since": "2026-12-24",
+      "previous": "",
+      "replaced": false
+    },
+    "2028": {
+      "model": "P宇宙戦艦ヤマト２２０２　ＯＮＬＹ　ＯＮＥ YR",
+      "model_key": "P宇宙戦艦ヤマト2202 ONLY ONE YR",
+      "since": "2026-12-24",
+      "previous": "",
+      "replaced": false
+    },
+    "2029": {
+      "model": "P宇宙戦艦ヤマト２２０２　ＯＮＬＹ　ＯＮＥ YR",
+      "model_key": "P宇宙戦艦ヤマト2202 ONLY ONE YR",
+      "since": "2026-12-24",
       "previous": "",
       "replaced": false
     }

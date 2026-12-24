@@ -16,7 +16,7 @@
 
 ![機種写真](images/machines/eゴジラvsエヴァンゲリオン WIND BURST.jpg)
 
-出典: [P-WORLD e ゴジラ対エヴァンゲリオン ～WIND BURST～](https://www.p-world.co.jp/machine/database/10620)
+出典: [DMM P-town e ゴジラ対エヴァンゲリオン 〜WIND BURST〜](https://p-town.dmm.com/machines/5155)
 
 ## スペック
 
@@ -49,7 +49,11 @@
 
 ## 大当り詳細
 
-振り分け・出玉は公開解析の概数。DMMの大当り詳細画像は未掲載のため、P-WORLD・なな徹・ちょんぼりすたの振り分けを表にした。
+振り分け・出玉の拡大図（DMM P-town の大当り詳細画像）。公開解析の概数は下表。
+
+![大当り詳細](images/jackpots/eゴジラvsエヴァンゲリオン WIND BURST-大当り詳細.jpg)
+
+出典: [DMM P-town e ゴジラ対エヴァンゲリオン 〜WIND BURST〜](https://p-town.dmm.com/machines/5155)
 
 ### 通常時（ヘソ）
 
@@ -90,7 +94,7 @@
 
 ![ゲームフロー](images/jackpots/eゴジラvsエヴァンゲリオン WIND BURST-ゲームフロー.jpg)
 
-出典: [P-WORLD e ゴジラ対エヴァンゲリオン ～WIND BURST～](https://www.p-world.co.jp/machine/database/10620)
+出典: [DMM P-town e ゴジラ対エヴァンゲリオン 〜WIND BURST〜](https://p-town.dmm.com/machines/5155)
 
 通常時は図柄揃い約1/399.9。約半分でG-BATTLE RUSH。RUSHは30回＋αで、継続のたびに怪獣が変わる。終了後は暴風ZONE 40回転。ZONE中にRUSHへ戻れなければ通常へ。
 

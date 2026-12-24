@@ -15,7 +15,7 @@
 
 ![機種写真](images/machines/P宇宙戦艦ヤマト２２０２　ＯＮＬＹ　ＯＮＥ YR.jpg)
 
-出典: [P-WORLD P宇宙戦艦ヤマト2202 -ONLY ONE- LIGHT Ver.](https://www.p-world.co.jp/machine/database/9791)
+出典: [DMM P-town P宇宙戦艦ヤマト２２０２　ＯＮＬＹ　ＯＮＥ YR](https://p-town.dmm.com/machines/4309)
 
 ## スペック
 
@@ -58,7 +58,7 @@
 
 ![大当り詳細](images/jackpots/P宇宙戦艦ヤマト２２０２　ＯＮＬＹ　ＯＮＥ YR-大当り詳細.jpg)
 
-出典: [DMM P-town P宇宙戦艦ヤマト２２０２　ＯＮＬＹ　ＯＮＥ YR](https://p-town.dmm.com/machines/4968)
+出典: [DMM P-town P宇宙戦艦ヤマト２２０２　ＯＮＬＹ　ＯＮＥ YR](https://p-town.dmm.com/machines/4309)
 
 - 初当り約99%が2R BONUS。約1%が10R＋金ヤマトRUSH直行。
 - BONUS後の専用演出でRUSH成功→超波動RUSH、失敗→通常。
@@ -216,7 +216,7 @@ NEO STELLA系。右打ちはすべて電チュー1回転勝負。
 
 遊タイム255は深いが、浅い残からなら期待差玉がプラスになる。フル消化ハイエナは表上かなりマイナスなので、残り回転が見える店では線入りだけを狙う。連チャン重視の好みには合うが、回転率が18.8を切る店では厳しい。
 
-出典: [P-WORLD](https://www.p-world.co.jp/machine/database/9791)、[パチンコスペック解析](https://pachinko-spec.info/spec/101722/)、[パチンコビスタ](https://www.pachinkovista.com/pfactory/model.php?km=1&nid=23017)、[DMM P-town](https://p-town.dmm.com/machines/4968)
+出典: [P-WORLD](https://www.p-world.co.jp/machine/database/9791)、[パチンコスペック解析](https://pachinko-spec.info/spec/101722/)、[パチンコビスタ](https://www.pachinkovista.com/pfactory/model.php?km=1&nid=23017)、[DMM P-town](https://p-town.dmm.com/machines/4309)
 
 ## 設置店舗
 

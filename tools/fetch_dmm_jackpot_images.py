@@ -245,7 +245,19 @@ def resolve_machine(stem: str, text: str) -> tuple[str, str, str]:
     """Return (machine_id, match_method, dmm_title_or_empty)."""
     mid = existing_machine_id(text)
     if mid:
-        return mid, "guide_link", ""
+        try:
+            _, _, _, page_title = machine_page(mid)
+            short_title = page_title.split("（")[0].split("|")[0].strip()
+            targets = [stem]
+            type_name = guide_type_name(text)
+            if type_name:
+                targets.append(type_name)
+            sc = max(score_name(t, short_title) for t in targets)
+            if sc >= 78:
+                return mid, "guide_link", short_title
+        except RuntimeError:
+            pass
+        # 記載URLが別機種を指しているときは検索にフォールバック
 
     type_name = guide_type_name(text)
     short = re.sub(r"\s+", " ", nfkc(stem)).strip()

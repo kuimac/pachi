@@ -16,7 +16,7 @@
 
 ![機種写真](images/machines/デカスタe GODZILLA-超震撼-.jpg)
 
-出典: [DMM P-town デカスタe GODZILLA-超震撼-](https://p-town.dmm.com/machines/5162)
+出典: [DMM P-town デカスタe GODZILLA-超震撼-](https://p-town.dmm.com/machines/5092)
 
 ## スペック
 
@@ -54,7 +54,7 @@
 
 ![大当り詳細](images/jackpots/デカスタe GODZILLA-超震撼--大当り詳細.jpg)
 
-出典: [DMM P-town デカスタe GODZILLA-超震撼-](https://p-town.dmm.com/machines/5162)
+出典: [DMM P-town デカスタe GODZILLA-超震撼-](https://p-town.dmm.com/machines/5092)
 
 - 震撼ジャッジメントは約1/59で発生。S入賞で成功率約42%、その後約1/9.9で図柄揃い。
 - G-CHARGEは約1/275で300個。合算で約1/229.95。
@@ -207,7 +207,7 @@ LEUKOS・デカスタ筐体。役物チャレンジは回転体2個。
 
 遊タイムがないのでハマり救済はない。楽園町田（28玉）は29.3回転/千円が分かれ目。演出は派手だが、回転率が足りない日はすぐマイナスになる。
 
-出典: [P-WORLD](https://www.p-world.co.jp/machine/database/10562)、[パチンコスペック解析](https://pachinko-spec.info/spec/173164/)、[パチ＆スロ必勝本](https://p.hisshobon.jp/machine/4823/1/1)、[DMM P-town](https://p-town.dmm.com/machines/5162)
+出典: [P-WORLD](https://www.p-world.co.jp/machine/database/10562)、[パチンコスペック解析](https://pachinko-spec.info/spec/173164/)、[パチ＆スロ必勝本](https://p.hisshobon.jp/machine/4823/1/1)、[DMM P-town](https://p-town.dmm.com/machines/5092)
 
 ## 設置店舗
 

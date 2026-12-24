@@ -16,7 +16,7 @@
 
 ![機種写真](images/machines/e ソードアート・オンライン ファントム・バレット.jpg)
 
-出典: [P-WORLD e ソードアート・オンライン ファントム・バレット](https://www.p-world.co.jp/machine/database/10594)
+出典: [DMM P-town e ソードアート・オンライン ファントム・バレット](https://p-town.dmm.com/machines/5133)
 
 ## スペック
 
@@ -47,7 +47,11 @@
 
 ## 大当り詳細
 
-振り分け・出玉は公開解析の概数。DMMの大当り詳細画像は未掲載のため、なな徹・P-WORLD・ちょんぼりすたの振り分けを表にした。
+振り分け・出玉の拡大図（DMM P-town の大当り詳細画像）。公開解析の概数は下表。
+
+![大当り詳細](images/jackpots/e ソードアート・オンライン ファントム・バレット-大当り詳細.jpg)
+
+出典: [DMM P-town e ソードアート・オンライン ファントム・バレット](https://p-town.dmm.com/machines/5133)
 
 ### 通常時（設定1）
 
@@ -109,7 +113,7 @@
 
 ![ゲームフロー](images/jackpots/e ソードアート・オンライン ファントム・バレット-ゲームフロー.jpg)
 
-出典: [P-WORLD e ソードアート・オンライン ファントム・バレット](https://www.p-world.co.jp/machine/database/10594)
+出典: [DMM P-town e ソードアート・オンライン ファントム・バレット](https://p-town.dmm.com/machines/5133)
 
 通常時に当て、約半分で BoB予選へ。予選中の1500個の一部で VSキリトへ入り、終了後は BoB FINALS。FINALS中の1500個の一部で VSデス・ガン、その1500個の約1/6でジ・エンド。PHANTOMモード中の450個は FINALS直行。
 

@@ -1,22 +1,22 @@
 {
   "ok": true,
-  "fetched_at": "2026-12-24 07:24:17",
+  "fetched_at": "2026-12-24 08:01:55",
   "guides": 1,
-  "fetched": 0,
+  "fetched": 1,
   "linked": 1,
   "failed": [],
   "results": [
     {
-      "guide": "デカスタe GODZILLA-超震撼-.md",
-      "stem": "デカスタe GODZILLA-超震撼-",
-      "machine_id": "5162",
-      "fetched": false,
+      "guide": "P宇宙戦艦ヤマト２２０２　ＯＮＬＹ　ＯＮＥ YR.md",
+      "stem": "P宇宙戦艦ヤマト２２０２　ＯＮＬＹ　ＯＮＥ YR",
+      "machine_id": "4309",
+      "fetched": true,
       "linked": true,
-      "skipped_existing": true,
+      "skipped_existing": false,
       "failed": false,
       "error": "",
       "match": "guide_link",
-      "dmm_title": ""
+      "dmm_title": "P宇宙戦艦ヤマト2202-ONLY ONE-LIGHT Ver."
     }
   ]
 }

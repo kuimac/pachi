@@ -1,7 +1,7 @@
 {
   "store": "楽園町田店",
   "as_of": "2026-12-24",
-  "updated_at": "2026-12-24 10:19",
+  "updated_at": "2026-12-24 18:34",
   "archive": "data/archive/irekae/楽園町田店",
   "units": {
     "1024": {
@@ -599,6 +599,41 @@
       "previous": "eF.機動戦士ガンダムSEED CLIMAX",
       "replaced": true
     },
+    "1119": {
+      "model": "e ソードアート・オンライン アリシゼーション 夜空",
+      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1120": {
+      "model": "e ソードアート・オンライン アリシゼーション 夜空",
+      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1121": {
+      "model": "e ソードアート・オンライン アリシゼーション 夜空",
+      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1122": {
+      "model": "e ソードアート・オンライン アリシゼーション 夜空",
+      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1123": {
+      "model": "e ソードアート・オンライン アリシゼーション 夜空",
+      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
     "1124": {
       "model": "eソードアート・オンライン 閃光の軌跡",
       "model_key": "eソードアート・オンライン 閃光の軌跡",
@@ -836,6 +871,41 @@
       "since": "2026-12-24",
       "previous": "eミリオンゴッド天空の雷撃",
       "replaced": true
+    },
+    "1158": {
+      "model": "e ソードアート・オンライン アリシゼーション 夜空",
+      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1159": {
+      "model": "e ソードアート・オンライン アリシゼーション 夜空",
+      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1160": {
+      "model": "e ソードアート・オンライン アリシゼーション 夜空",
+      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1161": {
+      "model": "e ソードアート・オンライン アリシゼーション 夜空",
+      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "1162": {
+      "model": "e ソードアート・オンライン アリシゼーション 夜空",
+      "model_key": "e ソードアート・オンライン アリシゼーション 夜空",
+      "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
     },
     "1163": {
       "model": "eF妖怪ウォッチ",
@@ -2178,34 +2248,6 @@
       "model": "e東京喰種",
       "model_key": "e東京喰種",
       "since": "2026-11-09",
-      "previous": "",
-      "replaced": false
-    },
-    "2026": {
-      "model": "P宇宙戦艦ヤマト２２０２　ＯＮＬＹ　ＯＮＥ YR",
-      "model_key": "P宇宙戦艦ヤマト2202 ONLY ONE YR",
-      "since": "2026-12-24",
-      "previous": "",
-      "replaced": false
-    },
-    "2027": {
-      "model": "P宇宙戦艦ヤマト２２０２　ＯＮＬＹ　ＯＮＥ YR",
-      "model_key": "P宇宙戦艦ヤマト2202 ONLY ONE YR",
-      "since": "2026-12-24",
-      "previous": "",
-      "replaced": false
-    },
-    "2028": {
-      "model": "P宇宙戦艦ヤマト２２０２　ＯＮＬＹ　ＯＮＥ YR",
-      "model_key": "P宇宙戦艦ヤマト2202 ONLY ONE YR",
-      "since": "2026-12-24",
-      "previous": "",
-      "replaced": false
-    },
-    "2029": {
-      "model": "P宇宙戦艦ヤマト２２０２　ＯＮＬＹ　ＯＮＥ YR",
-      "model_key": "P宇宙戦艦ヤマト2202 ONLY ONE YR",
-      "since": "2026-12-24",
       "previous": "",
       "replaced": false
     }

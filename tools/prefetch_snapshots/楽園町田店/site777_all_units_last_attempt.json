@@ -1,15 +1,15 @@
 {
   "store": "楽園町田店",
   "ok": true,
-  "fetched_at": "2026-12-24 18:34",
-  "day": "2026-12-24",
+  "fetched_at": "2026-12-25 18:14",
+  "day": "2026-12-25",
   "models": 61,
   "units": 321,
   "rate": "4パチ",
   "errors": [],
   "retries_used": 0,
   "catalog_models": 61,
-  "csv": "data/stores/楽園町田店/全台データ_2026-12-24.csv",
+  "csv": "data/stores/楽園町田店/全台データ_2026-12-25.csv",
   "model_names": [
     "P Re：ゼロから始める異世界生活 season2 249Ver.",
     "P Re：ゼロから始める異世界生活season2 A10(129ver)",

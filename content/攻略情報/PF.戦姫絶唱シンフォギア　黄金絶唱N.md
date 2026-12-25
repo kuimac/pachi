@@ -5,16 +5,16 @@
 | 項目 | 内容 |
 | --- | --- |
 | メーカー | SANKYO |
-| 型式の目安 | 調査中（ホール表記 PF.戦姫絶唱シンフォギア　黄金絶唱N）|
+| 型式名 | PAフィーバー戦姫絶唱シンフォギア4AR（ホール表記 PF.戦姫絶唱シンフォギア　黄金絶唱N） |
 | タイプ | 甘デジ / 1種2種混合 / ヘソ3個賞球 |
 | 導入日 | 2025年8月4日 |
-| 備考 | ホール表記の黄金絶唱N。公開スペックは系列のLight帯を仮置き。現地・公式で要確認 |
+| 商品名 | Pフィーバー戦姫絶唱シンフォギア4 Light ver. |
 
 ## 機種写真
 
 ![機種写真](images/machines/PF.戦姫絶唱シンフォギア　黄金絶唱N.jpg)
 
-出典: [DMM P-town PF.戦姫絶唱シンフォギア　黄金絶唱N](https://p-town.dmm.com/machines/4195)
+出典: [DMM P-town PF.戦姫絶唱シンフォギア　黄金絶唱N](https://p-town.dmm.com/machines/4826)
 
 ## スペック
 
@@ -52,7 +52,7 @@
 
 ![大当り詳細](images/jackpots/PF.戦姫絶唱シンフォギア　黄金絶唱N-大当り詳細.jpg)
 
-出典: [DMM P-town PF.戦姫絶唱シンフォギア　黄金絶唱N](https://p-town.dmm.com/machines/4195)
+出典: [DMM P-town PF.戦姫絶唱シンフォギア　黄金絶唱N](https://p-town.dmm.com/machines/4826)
 
 - 大当り確率: 通常時 約1/99.9
 - 絶唱RUSH・超絶唱RUSH: 図柄揃い 約1/38

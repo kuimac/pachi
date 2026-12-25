@@ -13,7 +13,7 @@
 
 ![機種写真](images/machines/P大海物語４スペシャルSCA.jpg)
 
-出典: [DMM P-town P大海物語４スペシャルSCA](https://p-town.dmm.com/machines/3770)
+出典: [DMM P-town P大海物語４スペシャルSCA](https://p-town.dmm.com/machines/3882)
 
 ## スペック
 
@@ -34,7 +34,7 @@
 
 ![大当り詳細](images/jackpots/P大海物語４スペシャルSCA-大当り詳細.jpg)
 
-出典: [DMM P-town P大海物語４スペシャルSCA](https://p-town.dmm.com/machines/3770)
+出典: [DMM P-town P大海物語４スペシャルSCA](https://p-town.dmm.com/machines/3882)
 
 - 大当り確率: 通常 約1/199.8、ST中 約1/40.6
 - 賞球: 3&2&2&4&15

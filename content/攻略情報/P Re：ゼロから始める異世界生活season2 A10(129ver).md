@@ -15,7 +15,7 @@
 
 ![機種写真](images/machines/P Re：ゼロから始める異世界生活season2 A10(129ver).jpg)
 
-出典: [DMM P-town P Re：ゼロから始める異世界生活season2 A10(129ver)](https://p-town.dmm.com/machines/4457)
+出典: [DMM P-town P Re:ゼロから始める異世界生活 season2 129ver.](https://p-town.dmm.com/machines/4971)
 
 ## スペック
 
@@ -45,9 +45,11 @@
 
 ## 大当り詳細
 
-振り分け・出玉の拡大図（DMM P-town 等の公開解析の概数）。
+振り分け・出玉の拡大図（DMM P-town の大当り詳細画像）。公開解析の概数。
 
-（画像未取得・調査中）
+![大当り詳細](images/jackpots/P Re：ゼロから始める異世界生活season2 A10(129ver)-大当り詳細.jpg)
+
+出典: [DMM P-town P Re:ゼロから始める異世界生活 season2 129ver.](https://p-town.dmm.com/machines/4971)
 
 - 大当り確率: 通常時 1/129.9
 - 大当り確率（RUSH中）: 1/99.9
@@ -56,18 +58,16 @@
 - 電サポ: ST120回、または0回
 - 賞球: 1&4&15
 - 通常時の初当りはすべて約300個。その半分がRUSH、半分が通常戻り。
+- RUSH中は約300個 20%、約750個 55%、約1500個 25%。1500個のうち50%で超強欲PREMIUM BONUS（LT）。
 - 出玉は払い出し設計値。V入賞が条件。
 
 ## ゲームフロー
 
-調査中。一般的な流れは次のとおり（機種差あり）。
+![ゲームフロー](images/jackpots/P Re：ゼロから始める異世界生活season2 A10(129ver)-ゲームフロー.jpg)
 
-1. 通常時（左打ち）
-2. 初当り → 出玉消化
-3. RUSH / 電サポ / 時短（右打ち指示に従う）
-4. 終了後は通常復帰。回転率を見て継続かやめを決める
+出典: [DMM P-town P Re:ゼロから始める異世界生活 season2 129ver.](https://p-town.dmm.com/machines/4971)
 
-天井・遊タイムがある機種は液晶の残り表示を優先。
+通常時は左打ち。1/129.9で強欲チャレンジBONUS（約300個）。成功で強欲RUSH（ST120）。RUSH中の約1500個は50%でLTへ。LTは約300個のループで、終了後はRUSHへ戻る。
 
 
 

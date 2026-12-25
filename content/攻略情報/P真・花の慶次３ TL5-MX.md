@@ -13,7 +13,7 @@
 
 ![機種写真](images/machines/P真・花の慶次３ TL5-MX.jpg)
 
-出典: [DMM P-town P真・花の慶次３ TL5-MX](https://p-town.dmm.com/machines/4045)
+出典: [DMM P-town P真・花の慶次３ TL5-MX](https://p-town.dmm.com/machines/4261)
 
 ## スペック
 
@@ -23,8 +23,8 @@
 | RUSH / ST | RUSH突入 50% / 継続 約72% |
 | 賞球 | 1&2&6&15 |
 | 出玉 | 約300〜4500個 |
-| ラウンド | 2or6or10R×10カウント 確変突入率 55%／135回転まで（ヘソ） |
-| 電サポ | 100or135回転 |
+| ラウンド | 2R or 10R。通常時の50%が10R×3（約4500個）＋RUSH |
+| 電サポ | RUSHは時短10回転＋残保留1個 |
 
 公開解析の概数。ホール表示と差があれば現地優先。
 
@@ -34,7 +34,7 @@
 
 ![大当り詳細](images/jackpots/P真・花の慶次３ TL5-MX-大当り詳細.jpg)
 
-出典: [DMM P-town P真・花の慶次３ TL5-MX](https://p-town.dmm.com/machines/4045)
+出典: [DMM P-town P真・花の慶次３ TL5-MX](https://p-town.dmm.com/machines/4261)
 
 - 大当り確率: 通常 約1/319.68、RUSH中 約1/9.25
 - RUSH / ST: RUSH突入 50% / 継続 約72%

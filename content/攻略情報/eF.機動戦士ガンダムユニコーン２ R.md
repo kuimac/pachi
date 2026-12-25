@@ -9,6 +9,24 @@
 | タイプ | スマパチ / ハイミドル / LT |
 | 導入日 | 2024年8月5日 |
 
+## 機種写真
+
+![機種写真](images/machines/eF.機動戦士ガンダムユニコーン２ R.jpg)
+
+出典: [DMM P-town eフィーバー機動戦士ガンダムユニコーン2再来](https://p-town.dmm.com/machines/4615)
+
+## 大当り詳細
+
+![大当り詳細](images/jackpots/eF.機動戦士ガンダムユニコーン２ R-大当り詳細.jpg)
+
+出典: [DMM P-town eフィーバー機動戦士ガンダムユニコーン2再来](https://p-town.dmm.com/machines/4615)
+
+## ゲームフロー
+
+![ゲームフロー](images/jackpots/eF.機動戦士ガンダムユニコーン２ R-ゲームフロー.jpg)
+
+出典: [DMM P-town eフィーバー機動戦士ガンダムユニコーン2再来](https://p-town.dmm.com/machines/4615)
+
 ## スペック
 
 | 項目 | 内容 |

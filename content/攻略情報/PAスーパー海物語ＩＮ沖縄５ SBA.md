@@ -13,9 +13,9 @@
 
 ![機種写真](images/machines/PAスーパー海物語ＩＮ沖縄５ SBA.jpg)
 
-出典: [DMM P-town PAスーパー海物語ＩＮ沖縄５ SBA](https://p-town.dmm.com/machines/3934)
+出典: [DMM P-town PAスーパー海物語 IN 沖縄5 with アイマリン](https://p-town.dmm.com/machines/3934)
 
-※筐体写真は同系列のDMM掲載機（machines/3934）を使用。基板コード違いの外観差がある場合あり。
+DMMの型式名は PAスーパー海物語IN沖縄5SBA。商品名は with アイマリン。
 
 ## スペック
 
@@ -32,9 +32,11 @@
 
 ## 大当り詳細
 
-振り分け・出玉の拡大図（DMM P-town 等の公開解析の概数）。
+振り分け・出玉の拡大図（DMM P-town の大当り詳細画像）。公開解析の概数。
 
-（画像未取得・調査中）
+![大当り詳細](images/jackpots/PAスーパー海物語ＩＮ沖縄５ SBA-大当り詳細.jpg)
+
+出典: [DMM P-town PAスーパー海物語 IN 沖縄5 with アイマリン](https://p-town.dmm.com/machines/3934)
 
 - 大当り確率: 通常 約1/99.9、ST中 約1/9.9
 - 電サポ: 25 or 50 or 100回転
@@ -44,12 +46,9 @@
 
 ## ゲームフロー
 
-調査中。一般的な流れは次のとおり（機種差あり）。
+![ゲームフロー](images/jackpots/PAスーパー海物語ＩＮ沖縄５ SBA-ゲームフロー.jpg)
 
-1. 通常時（左打ち）
-2. 初当り → 出玉消化
-3. RUSH / 電サポ / 時短（右打ち指示に従う）
-4. 終了後は通常復帰。回転率を見て継続かやめを決める
+出典: [DMM P-town PAスーパー海物語 IN 沖縄5 with アイマリン](https://p-town.dmm.com/machines/3934)
 
 天井・遊タイムがある機種は液晶の残り表示を優先。
 

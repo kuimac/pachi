@@ -14,9 +14,9 @@
 
 ![機種写真](images/machines/e甲鉄城のカバネリ2 SCEA.jpg)
 
-出典: [DMM P-town e甲鉄城のカバネリ2 SCEA](https://p-town.dmm.com/machines/4935)
+出典: [DMM P-town e 甲鉄城のカバネリ2 輪廻の果報119ver.](https://p-town.dmm.com/machines/5043)
 
-※筐体写真は同系列のDMM掲載機（machines/4935）を使用。基板コード違いの外観差がある場合あり。
+型式 SCEA の商品名は輪廻の果報119ver.。咲かせや燦然（DMM 4935、型式 GFEA）とは別機種。
 
 ## スペック
 
@@ -44,9 +44,11 @@
 
 ## 大当り詳細
 
-振り分け・出玉の拡大図（DMM P-town 等の公開解析の概数）。
+振り分け・出玉の拡大図（DMM P-town の大当り詳細画像）。公開解析の概数。
 
-（画像未取得・調査中）
+![大当り詳細](images/jackpots/e甲鉄城のカバネリ2 SCEA-大当り詳細.jpg)
+
+出典: [DMM P-town e 甲鉄城のカバネリ2 輪廻の果報119ver.](https://p-town.dmm.com/machines/5043)
 
 - 大当り確率: 通常時 約1/119.8
 - 大当り確率（RUSH中）: 約1/89.7
@@ -58,14 +60,9 @@
 
 ## ゲームフロー
 
-調査中。一般的な流れは次のとおり（機種差あり）。
+![ゲームフロー](images/jackpots/e甲鉄城のカバネリ2 SCEA-ゲームフロー.jpg)
 
-1. 通常時（左打ち）
-2. 初当り → 出玉消化
-3. RUSH / 電サポ / 時短（右打ち指示に従う）
-4. 終了後は通常復帰。回転率を見て継続かやめを決める
-
-天井・遊タイムがある機種は液晶の残り表示を優先。
+出典: [DMM P-town e 甲鉄城のカバネリ2 輪廻の果報119ver.](https://p-town.dmm.com/machines/5043)
 
 
 

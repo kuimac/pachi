@@ -15,9 +15,9 @@
 
 ![機種写真](images/machines/PニュートキオV1.jpg)
 
-出典: [DMM P-town PニュートキオV1](https://p-town.dmm.com/machines/3900)
+出典: [DMM P-town Pニュートキオ ハカマタイプ](https://p-town.dmm.com/machines/3899)
 
-※筐体写真は同系列のDMM掲載機（machines/3900）を使用。基板コード違いの外観差がある場合あり。
+3900 はヘソタイプ。本機はハカマタイプ（DMM 3899）。
 
 ## スペック
 
@@ -36,7 +36,9 @@
 
 振り分け・出玉の拡大図（DMM P-town 等の公開解析の概数）。
 
-（画像未取得・調査中）
+（画像未取得・DMMに大当り詳細画像なし）
+
+出典: [DMM P-town Pニュートキオ ハカマタイプ](https://p-town.dmm.com/machines/3899)
 
 - 賞球: 5&14
 - ラウンド: 3R/5R/10R（各約1/3）
@@ -45,7 +47,9 @@
 
 ## ゲームフロー
 
-調査中。一般的な流れは次のとおり（機種差あり）。
+![ゲームフロー](images/jackpots/PニュートキオV1-ゲームフロー.jpg)
+
+出典: [DMM P-town Pニュートキオ ハカマタイプ](https://p-town.dmm.com/machines/3899)
 
 1. 通常時（左打ち）
 2. 初当り → 出玉消化

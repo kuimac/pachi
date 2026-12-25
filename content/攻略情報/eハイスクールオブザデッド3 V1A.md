@@ -9,6 +9,24 @@
 | タイプ | スマパチ / ミドル / LT |
 | 導入日 | 2026年6月8日 |
 
+## 機種写真
+
+![機種写真](images/machines/eハイスクールオブザデッド3 V1A.jpg)
+
+出典: [DMM P-town e 学園黙示録ハイスクール・オブ・ザ・デッド3](https://p-town.dmm.com/machines/4998)
+
+## 大当り詳細
+
+![大当り詳細](images/jackpots/eハイスクールオブザデッド3 V1A-大当り詳細.jpg)
+
+出典: [DMM P-town e 学園黙示録ハイスクール・オブ・ザ・デッド3](https://p-town.dmm.com/machines/4998)
+
+## ゲームフロー
+
+![ゲームフロー](images/jackpots/eハイスクールオブザデッド3 V1A-ゲームフロー.jpg)
+
+出典: [DMM P-town e 学園黙示録ハイスクール・オブ・ザ・デッド3](https://p-town.dmm.com/machines/4998)
+
 ## スペック
 
 | 項目 | 内容 |

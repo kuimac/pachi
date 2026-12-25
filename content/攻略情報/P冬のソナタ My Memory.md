@@ -9,6 +9,24 @@
 | タイプ | ミドル / 確変ループ |
 | 導入日 | 2025年2月3日 |
 
+## 機種写真
+
+![機種写真](images/machines/P冬のソナタ My Memory.jpg)
+
+出典: [DMM P-town P 冬のソナタ My Memory](https://p-town.dmm.com/machines/4732)
+
+## 大当り詳細
+
+![大当り詳細](images/jackpots/P冬のソナタ My Memory-大当り詳細.jpg)
+
+出典: [DMM P-town P 冬のソナタ My Memory](https://p-town.dmm.com/machines/4732)
+
+## ゲームフロー
+
+![ゲームフロー](images/jackpots/P冬のソナタ My Memory-ゲームフロー.jpg)
+
+出典: [DMM P-town P 冬のソナタ My Memory](https://p-town.dmm.com/machines/4732)
+
 ## スペック
 
 | 項目 | 内容 |

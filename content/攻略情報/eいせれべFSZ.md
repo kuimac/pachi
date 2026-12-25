@@ -9,6 +9,24 @@
 | タイプ | スマパチ / ライトミドル / LT |
 | 導入日 | 2026年2月2日 |
 
+## 機種写真
+
+![機種写真](images/machines/eいせれべFSZ.jpg)
+
+出典: [DMM P-town e異世界でチート能力を手にした俺は現実世界をも無双する](https://p-town.dmm.com/machines/4947)
+
+## 大当り詳細
+
+![大当り詳細](images/jackpots/eいせれべFSZ-大当り詳細.jpg)
+
+出典: [DMM P-town e異世界でチート能力を手にした俺は現実世界をも無双する](https://p-town.dmm.com/machines/4947)
+
+## ゲームフロー
+
+![ゲームフロー](images/jackpots/eいせれべFSZ-ゲームフロー.jpg)
+
+出典: [DMM P-town e異世界でチート能力を手にした俺は現実世界をも無双する](https://p-town.dmm.com/machines/4947)
+
 ## スペック
 
 | 項目 | 内容 |

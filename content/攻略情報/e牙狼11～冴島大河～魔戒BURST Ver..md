@@ -9,6 +9,24 @@
 | タイプ | スマパチ / ミドル / LT |
 | 導入日 | 2026年3月2日 |
 
+## 機種写真
+
+![機種写真](images/machines/e牙狼11～冴島大河～魔戒BURST Ver..jpg)
+
+出典: [DMM P-town e牙狼11〜冴島大河〜魔戒BURST Ver.](https://p-town.dmm.com/machines/4968)
+
+## 大当り詳細
+
+![大当り詳細](images/jackpots/e牙狼11～冴島大河～魔戒BURST Ver.-大当り詳細.jpg)
+
+出典: [DMM P-town e牙狼11〜冴島大河〜魔戒BURST Ver.](https://p-town.dmm.com/machines/4968)
+
+## ゲームフロー
+
+![ゲームフロー](images/jackpots/e牙狼11～冴島大河～魔戒BURST Ver.-ゲームフロー.jpg)
+
+出典: [DMM P-town e牙狼11〜冴島大河〜魔戒BURST Ver.](https://p-town.dmm.com/machines/4968)
+
 ## スペック
 
 | 項目 | 内容 |

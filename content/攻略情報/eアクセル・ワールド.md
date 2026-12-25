@@ -9,6 +9,24 @@
 | タイプ | スマパチ / ライトミドル / LT |
 | 導入日 | 2026年8月3日 |
 
+## 機種写真
+
+![機種写真](images/machines/eアクセル・ワールド.jpg)
+
+出典: [DMM P-town eアクセル・ワールド](https://p-town.dmm.com/machines/5051)
+
+## 大当り詳細
+
+![大当り詳細](images/jackpots/eアクセル・ワールド-大当り詳細.jpg)
+
+出典: [DMM P-town eアクセル・ワールド](https://p-town.dmm.com/machines/5051)
+
+## ゲームフロー
+
+![ゲームフロー](images/jackpots/eアクセル・ワールド-ゲームフロー.jpg)
+
+出典: [DMM P-town eアクセル・ワールド](https://p-town.dmm.com/machines/5051)
+
 ## スペック
 
 | 項目 | 内容 |

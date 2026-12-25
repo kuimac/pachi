@@ -15,7 +15,7 @@
 
 ![機種写真](images/machines/P大海物語５ HCL.jpg)
 
-出典: [DMM P-town P大海物語５ HCL](https://p-town.dmm.com/machines/4293)
+出典: [DMM P-town P大海物語５ HCL](https://p-town.dmm.com/machines/4444)
 
 ## スペック
 
@@ -36,7 +36,7 @@ ST終了後は通常に戻ったら回転率で判断。深いハマりは拾わ
 
 ![大当り詳細](images/jackpots/P大海物語５ HCL-大当り詳細.jpg)
 
-出典: [DMM P-town P大海物語５ HCL](https://p-town.dmm.com/machines/4293)
+出典: [DMM P-town P大海物語５ HCL](https://p-town.dmm.com/machines/4444)
 
 - 大当り確率: 通常 約1/199.8、右打ち中 約1/44.0
 - GOLDパールRUSH: ST中約4% / 86+残保留4 / 継続 約87%

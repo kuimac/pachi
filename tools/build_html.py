@@ -383,11 +383,13 @@ def play_roi_script() -> str:
 
 
 def play_result_rows() -> list[dict[str, object]]:
-    """収支または投資がある行を明細対象にする。累計収支は収支がある行だけ。"""
+    """収支・投資・換金のいずれかがある行を明細対象にする。累計収支は収支がある行だけ。"""
     return [
         row
         for row in load_play_records()
-        if row.get("profit") is not None or row.get("invest") is not None
+        if row.get("profit") is not None
+        or row.get("invest") is not None
+        or row.get("cashout") is not None
     ]
 
 

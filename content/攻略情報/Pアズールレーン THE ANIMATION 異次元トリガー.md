@@ -148,7 +148,7 @@ Pアズールレーン THE ANIMATION 異次元トリガーはP機 / ライトミ
 
 | 店舗 | 台数 | データ取得日時 |
 | --- | --- | --- |
-| 中山UNO | 1 | 2026-12-23（DMM P-town 設置機種・Asia/Tokyo） |
+| 中山UNO | 1 | 2026-12-26（DMM P-town 設置機種・Asia/Tokyo） |
 
 ## 注意
 

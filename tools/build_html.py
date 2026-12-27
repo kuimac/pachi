@@ -2193,6 +2193,8 @@ def load_machine_borders() -> list[dict[str, object]]:
             "name": title,
             "border": border,
             "find": aliases_for(title),
+            # 表示名ではなく攻略ファイルの stem。HTML 化は site_name(stem)。
+            "stem": path.stem,
         }
         for field, label in rate_rows:
             if field == "border":
@@ -2230,10 +2232,36 @@ def load_slot_machines() -> list[dict[str, object]]:
                 "low": float(match.group(1)),
                 "high": float(match.group(2)),
                 "rank": int(rank_m.group(1)) if rank_m else 99,
+                "stem": path.stem,
             }
         )
     items.sort(key=lambda row: (int(row["rank"]), str(row["name"])))
     return items
+
+
+def machines_with_guide_hrefs(
+    machines: list[dict[str, object]],
+    dest: Path,
+    *,
+    slot: bool = False,
+) -> list[dict[str, object]]:
+    """機種行に、既存の攻略／スマスロ HTML への相対パスを付ける。無いときは空文字。"""
+    folder = "スマスロ" if slot else "攻略情報"
+    source_dir = SLOT_DIR if slot else _paths.guides_dir()
+    rows: list[dict[str, object]] = []
+    for row in machines:
+        item = {key: value for key, value in row.items() if key != "stem"}
+        stem = str(row.get("stem") or "")
+        guide_href = ""
+        if stem:
+            source = source_dir / f"{stem}.md"
+            page = OUT / folder / f"{site_name(stem)}.html"
+            # 推測のファイル名は作らない。元 MD があるときだけ既存 HTML パスを出す。
+            if source.is_file():
+                guide_href = href(dest, page)
+        item["guide"] = guide_href
+        rows.append(item)
+    return rows
 
 
 def _parse_pct_cell(raw: str) -> float | None:
@@ -3409,10 +3437,13 @@ def exchange_profit_markup(
     machines: list[dict[str, object]] | None = None,
     stores: list[dict[str, object]] | None = None,
     compact: bool = False,
+    dest: Path | None = None,
 ) -> str:
     """4パチ・交換率ごとの期待収支。機種名サジェストと店舗ごとの交換率。"""
     machines = machines if machines is not None else load_machine_borders()
     stores = stores if stores is not None else load_store_exchanges()
+    dest = dest if dest is not None else OUT / "index.html"
+    machines = machines_with_guide_hrefs(machines, dest)
     machines_json = json.dumps(machines, ensure_ascii=False)
     stores_json = json.dumps(stores, ensure_ascii=False)
     store_options = ['<option value="">店舗を選ぶ（任意）</option>']
@@ -3483,6 +3514,7 @@ def exchange_profit_markup(
       <ul id="profit-suggest-list" class="suggest-list" role="listbox" hidden></ul>
     </div>
     <p class="calc-picked" id="profit-picked" hidden></p>
+    <p class="calc-guide" id="profit-guide" hidden></p>
   </div>
   <div class="calc-grid calc-grid-profit">
     <label class="calc-field">
@@ -3549,6 +3581,7 @@ def exchange_profit_markup(
   const suggestRoot = document.getElementById('profit-suggest');
   const suggestList = document.getElementById('profit-suggest-list');
   const pickedEl = document.getElementById('profit-picked');
+  const guideEl = document.getElementById('profit-guide');
   const body = document.getElementById('profit-body');
   const eqBorder = document.getElementById('profit-eq-border');
   const focusBalls = document.getElementById('profit-focus-balls');
@@ -3739,12 +3772,32 @@ def exchange_profit_markup(
     }}
   }};
 
+  const renderGuideLink = (machine) => {{
+    if (!guideEl) return;
+    guideEl.replaceChildren();
+    if (!machine) {{
+      guideEl.hidden = true;
+      return;
+    }}
+    guideEl.hidden = false;
+    const href = String(machine.guide || '').trim();
+    if (href) {{
+      const link = document.createElement('a');
+      link.href = href;
+      link.textContent = 'この機種の攻略を開く';
+      guideEl.appendChild(link);
+    }} else {{
+      guideEl.textContent = 'この機種の攻略ページはありません';
+    }}
+  }};
+
   const pickMachine = (m) => {{
     if (!m) return;
     selectedMachine = m;
     if (machineEl) machineEl.value = m.name;
     hideSuggest();
     syncBorderField();
+    renderGuideLink(m);
     render();
     rateEl.focus();
   }};
@@ -3906,6 +3959,7 @@ def exchange_profit_markup(
         pickedEl.hidden = true;
         pickedEl.textContent = '';
       }}
+      renderGuideLink(null);
       if (borderLabel) borderLabel.textContent = '等価ボーダー';
       showSuggest(filterMachines(machineEl.value));
     }});
@@ -4065,18 +4119,25 @@ def exchange_profit_markup(
 """
 
 
-def slot_tools_markup(compact: bool = False, more_href: str = "") -> str:
+def slot_tools_markup(
+    compact: bool = False,
+    more_href: str = "",
+    dest: Path | None = None,
+) -> str:
     """スマスロ用。パチンコの玉計算とは入力も式も分ける。"""
-    machines = load_slot_machines()
+    dest = dest if dest is not None else OUT / "index.html"
+    machines = machines_with_guide_hrefs(load_slot_machines(), dest, slot=True)
     options = ['<option value="">機種を選ぶ（任意）</option>']
     for machine in machines:
         low = float(machine["low"])
         high = float(machine["high"])
         rank = int(machine["rank"])
         name = str(machine["name"])
+        guide = str(machine.get("guide") or "")
         label = f"{rank}. {name}（{low:g}〜{high:g}%）" if rank < 99 else name
         options.append(
-            f'<option value="{escape(name)}" data-low="{low}" data-high="{high}">'
+            f'<option value="{escape(name)}" data-low="{low}" data-high="{high}" '
+            f'data-guide="{escape(guide, quote=True)}">'
             f"{escape(label)}</option>"
         )
     extra = ""
@@ -4211,6 +4272,7 @@ def slot_tools_markup(compact: bool = False, more_href: str = "") -> str:
     </label>
   </div>
   <p class="calc-note" id="slot-border-note">機種を選ぶと公表幅が入る。幅のどこが何設定かは入っていない。</p>
+  <p class="calc-guide" id="slot-guide" hidden></p>
 </section>
 {extra}
 {more}
@@ -4225,6 +4287,7 @@ def slot_tools_markup(compact: bool = False, more_href: str = "") -> str:
   const lowEl = document.getElementById('slot-low');
   const highEl = document.getElementById('slot-high');
   const noteEl = document.getElementById('slot-border-note');
+  const slotGuideEl = document.getElementById('slot-guide');
   const gamesEl = document.getElementById('slot-games');
   const payoutEl = document.getElementById('slot-payout');
   const betEl = document.getElementById('slot-bet');
@@ -4343,9 +4406,29 @@ def slot_tools_markup(compact: bool = False, more_href: str = "") -> str:
     }}
   }};
 
+  const renderSlotGuide = (opt) => {{
+    if (!slotGuideEl) return;
+    slotGuideEl.replaceChildren();
+    if (!opt || !opt.value) {{
+      slotGuideEl.hidden = true;
+      return;
+    }}
+    slotGuideEl.hidden = false;
+    const href = String(opt.dataset.guide || '').trim();
+    if (href) {{
+      const link = document.createElement('a');
+      link.href = href;
+      link.textContent = 'この機種の攻略を開く';
+      slotGuideEl.appendChild(link);
+    }} else {{
+      slotGuideEl.textContent = 'この機種の攻略ページはありません';
+    }}
+  }};
+
   if (machineEl) {{
     machineEl.addEventListener('change', () => {{
       const opt = machineEl.selectedOptions[0];
+      renderSlotGuide(opt);
       if (!opt || !opt.value) return;
       if (lowEl && opt.dataset.low) lowEl.value = opt.dataset.low;
       if (highEl && opt.dataset.high) highEl.value = opt.dataset.high;
@@ -4388,10 +4471,10 @@ def build_tools_page(
 <h2 id="pachinko-tools">パチンコ</h2>
 {cashout_markup(stores, compact=False)}
 {rotation_calc_markup(compact=False)}
-{exchange_profit_markup(machines, stores, compact=False)}
+{exchange_profit_markup(machines, stores, compact=False, dest=dest)}
 <h2>スマスロ</h2>
 <p class="intro">20円貸し・5.6枚交換が初期値。機種の機械割は公表の最低〜最高で、設定ごとの表ではありません。</p>
-{slot_tools_markup(compact=False)}
+{slot_tools_markup(compact=False, dest=dest)}
 """,
         wide=True,
     )
@@ -7281,7 +7364,7 @@ def build_index(
             "遊び方、選び方、用語、人気機種。計算は枚数と機械割で、玉の回転率は使わない。</p>"
             f'<div class="cards" id="slot-cards">{"".join(slot_html)}</div>'
             f'<p class="related"><a href="{href(dest, slot_home)}">スマスロのページ一覧</a></p>'
-            f"{slot_tools_markup(compact=True, more_href=href(dest, tool_page, '#slot-ev'))}"
+            f"{slot_tools_markup(compact=True, more_href=href(dest, tool_page, '#slot-ev'), dest=dest)}"
         )
     machines = load_machine_borders()
     stores = load_store_exchanges()
@@ -7289,7 +7372,7 @@ def build_index(
         '<p class="section-label" id="tools">ツール</p>'
         f'{cashout_markup(stores, compact=True)}'
         f'{rotation_calc_markup(compact=True)}'
-        f'{exchange_profit_markup(machines, stores, compact=True)}'
+        f'{exchange_profit_markup(machines, stores, compact=True, dest=dest)}'
         f'<p class="calc-more"><a href="{href(dest, tool_page)}">計算ツールを開く</a></p>'
     )
 

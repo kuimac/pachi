@@ -945,6 +945,16 @@ summary::-webkit-details-marker { color: var(--accent); }
   color: var(--good);
   font-size: 0.82rem;
 }
+.calc-guide {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.calc-guide a {
+  display: inline-block;
+  max-width: 100%;
+}
 .calc-presets {
   display: flex;
   flex-wrap: wrap;

@@ -175,9 +175,14 @@ def parse_mochidama_spend(note: str, invest: object) -> dict[str, object]:
     mixed_cash = bool(_MOCHI_WORD_RE.search(text)) and (
         "現金" in text or (isinstance(invest, int) and invest > 0)
     )
+    # 投資欄の円は現金使用のことがある。玉使用の申告円だとメモが残している行だけ消費金額に使う。
+    ball_yen_declared = bool(
+        re.search(r"(?:玉|発)から(?:使用額|円)を再計算していない", text)
+    )
     yen_known = (
         isinstance(invest, int)
         and invest > 0
+        and ball_yen_declared
         and not mixed_cash
         and "円の使用額は未記載" not in text
     )

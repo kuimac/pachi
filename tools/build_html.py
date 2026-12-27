@@ -209,6 +209,70 @@ def format_mochidama_spend(row: dict[str, object]) -> tuple[str, str]:
     return balls_text, yen_text
 
 
+def play_spend_summary(rows: list[dict[str, object]]) -> dict[str, object]:
+    """機種などグループの持ち玉消費合計。円が未記載の行があれば金額合計も未記載。"""
+    unit_totals: dict[str, int] = {}
+    unit_order: list[str] = []
+    yen_sum = 0
+    yen_unknown = False
+    has_spend = False
+    for row in rows:
+        parts = row.get("spend_parts")
+        if not isinstance(parts, list) or not parts:
+            continue
+        has_spend = True
+        for item in parts:
+            if not isinstance(item, tuple) or len(item) != 2:
+                continue
+            count, unit = item
+            if not isinstance(count, int):
+                continue
+            unit_key = str(unit) or "玉"
+            if unit_key not in unit_totals:
+                unit_order.append(unit_key)
+                unit_totals[unit_key] = 0
+            unit_totals[unit_key] += count
+        if row.get("spend_yen_known") and isinstance(row.get("spend_yen"), int):
+            yen_sum += int(row["spend_yen"])
+        else:
+            yen_unknown = True
+    if not has_spend:
+        return {
+            "spend_balls_text": "—",
+            "spend_yen_text": "—",
+            "spend_has": False,
+            "spend_yen_known": False,
+            "spend_yen": None,
+        }
+    balls_text = "・".join(f"{unit_totals[unit]:,}{unit}" for unit in unit_order) or "—"
+    if yen_unknown:
+        yen_text = "未記載"
+        yen_known = False
+        yen_value = None
+    else:
+        yen_text = f"{yen_sum:,}円"
+        yen_known = True
+        yen_value = yen_sum
+    return {
+        "spend_balls_text": balls_text,
+        "spend_yen_text": yen_text,
+        "spend_has": True,
+        "spend_yen_known": yen_known,
+        "spend_yen": yen_value,
+    }
+
+
+def spend_parts_attr(row: dict[str, object]) -> str:
+    parts = row.get("spend_parts")
+    if not isinstance(parts, list) or not parts:
+        return ""
+    bits = []
+    for item in parts:
+        if isinstance(item, tuple) and len(item) == 2 and isinstance(item[0], int):
+            bits.append(f"{item[0]}:{item[1]}")
+    return ",".join(bits)
+
+
 def _play_from_row(cells: list[str]) -> dict[str, object] | None:
     if len(cells) < 3:
         return None
@@ -572,6 +636,9 @@ def play_result_card_html(dest: Path, row: dict[str, object]) -> str:
         f'data-store="{escape(store)}" data-machine="{escape(machine_label)}" '
         f'data-date="{escape(day)}" data-profit="{profit_attr}" '
         f'data-invest="{invest_v}" data-cashout="{cashout_v}" '
+        f'data-spend-parts="{escape(spend_parts_attr(row))}" '
+        f'data-spend-yen="{row["spend_yen"] if row.get("spend_yen_known") and isinstance(row.get("spend_yen"), int) else ""}" '
+        f'data-spend-known="{"1" if row.get("spend_yen_known") else "0"}" '
         f'href="{href(dest, href_target)}">'
         f'<span class="kicker">{escape(date_label(day))} · {escape(store)}</span>'
         f"<h3>{escape(number_label)} {escape(machine_label)}</h3>"
@@ -591,7 +658,7 @@ def play_day_totals(rows: list[dict[str, object]]) -> list[tuple[str, dict[str, 
 
 def play_group_totals(
     rows: list[dict[str, object]], key: str
-) -> list[tuple[str, dict[str, int]]]:
+) -> list[tuple[str, dict[str, object]]]:
     groups: dict[str, list[dict[str, object]]] = {}
     for row in rows:
         if key == "store":
@@ -603,16 +670,22 @@ def play_group_totals(
         groups.items(),
         key=lambda item: (-play_totals(item[1])["profit"], item[0]),
     )
-    return [(label, play_totals(items)) for label, items in ordered]
+    grouped = []
+    for label, items in ordered:
+        total = play_totals(items)
+        total.update(play_spend_summary(items))
+        grouped.append((label, total))
+    return grouped
 
 
 def play_group_table_html(
     title: str,
     table_id: str,
-    rows: list[tuple[str, dict[str, int]]],
+    rows: list[tuple[str, dict[str, object]]],
     label_header: str,
     *,
     with_total: bool = False,
+    with_spend: bool = False,
 ) -> str:
     if not rows:
         return ""
@@ -620,6 +693,12 @@ def play_group_table_html(
     sum_count = sum_invest = sum_cashout = sum_profit = 0
     for label, total in rows:
         cls = "pos" if total["profit"] > 0 else "neg" if total["profit"] < 0 else ""
+        spend_cells = ""
+        if with_spend:
+            spend_cells = (
+                f"<td>{escape(str(total.get('spend_balls_text') or '—'))}</td>"
+                f"<td>{escape(str(total.get('spend_yen_text') or '—'))}</td>"
+            )
         body_rows.append(
             "<tr>"
             f"<td>{escape(label)}</td>"
@@ -628,6 +707,7 @@ def play_group_table_html(
             f"<td>{total['cashout']:,}</td>"
             f'<td class="{cls}">{escape(fmt_signed_yen(total["profit"]))}</td>'
             f'<td class="num {cls}">{play_roi_placeholder(total["profit"], total["invest"])}</td>'
+            f"{spend_cells}"
             "</tr>"
         )
         sum_count += total["count"]
@@ -651,7 +731,9 @@ def play_group_table_html(
         f'<p class="section-label">{escape(title)}</p>'
         f'<div class="table-wrap"><table class="data play-day-table" id="{escape(table_id)}">'
         f"<thead><tr><th>{escape(label_header)}</th><th>件数</th><th>投資</th>"
-        "<th>換金</th><th>収支</th><th>収支率</th></tr></thead>"
+        "<th>換金</th><th>収支</th><th>収支率</th>"
+        f"{'<th>消費玉</th><th>消費金額</th>' if with_spend else ''}"
+        "</tr></thead>"
         f"<tbody>{''.join(body_rows)}</tbody>{foot}</table></div>"
     )
 
@@ -941,7 +1023,18 @@ def play_filter_script() -> str:
   const cards = () => [...cardsRoot.querySelectorAll('.play-result')];
 
   // day: ISO日付の新しい順。store/machine: 収支の高い順
-  const fillTable = (tbody, groups, labelFn, { sortMode = 'profit', withTotal = false } = {}) => {
+  const spendBallsText = (g) => {
+    if (!g || !g.spendHas) return '—';
+    const units = g.spendUnits || [];
+    if (!units.length) return '—';
+    return units.map((unit) => `${Number(g.spendCounts[unit] || 0).toLocaleString('ja-JP')}${unit}`).join('・');
+  };
+  const spendYenText = (g) => {
+    if (!g || !g.spendHas) return '—';
+    if (g.spendYenUnknown) return '未記載';
+    return `${Number(g.spendYen || 0).toLocaleString('ja-JP')}円`;
+  };
+  const fillTable = (tbody, groups, labelFn, { sortMode = 'profit', withTotal = false, withSpend = false } = {}) => {
     if (!tbody) return;
     const table = tbody.closest('table');
     const entries = Object.entries(groups).sort((a, b) => {
@@ -957,7 +1050,10 @@ def play_filter_script() -> str:
       sumInvest += g.invest;
       sumCashout += g.cashout;
       sumPnl += g.profit;
-      return `<tr><td>${labelFn(label)}</td><td>${g.count}</td><td>${g.invest.toLocaleString('ja-JP')}</td><td>${g.cashout.toLocaleString('ja-JP')}</td><td class="${cls}">${yen(g.profit)}</td>${roiCell(g.profit, g.invest, cls)}</tr>`;
+      const spendCells = withSpend
+        ? `<td>${spendBallsText(g)}</td><td>${spendYenText(g)}</td>`
+        : '';
+      return `<tr><td>${labelFn(label)}</td><td>${g.count}</td><td>${g.invest.toLocaleString('ja-JP')}</td><td>${g.cashout.toLocaleString('ja-JP')}</td><td class="${cls}">${yen(g.profit)}</td>${roiCell(g.profit, g.invest, cls)}${spendCells}</tr>`;
     }).join('');
     if (table) {
       let foot = table.querySelector('tfoot');
@@ -1011,11 +1107,32 @@ def play_filter_script() -> str:
       const st = card.dataset.store || '';
       const mc = card.dataset.machine || '機種不明';
       for (const [bucket, key] of [[dayGroups, day], [storeGroups, st], [machineGroups, mc]]) {
-        if (!bucket[key]) bucket[key] = {count:0, invest:0, cashout:0, profit:0};
+        if (!bucket[key]) bucket[key] = {count:0, invest:0, cashout:0, profit:0, spendHas:false, spendYen:0, spendYenUnknown:false, spendUnits:[], spendCounts:{}};
         bucket[key].count += 1;
         bucket[key].invest += inv;
         bucket[key].cashout += cas;
         if (hasProfit) bucket[key].profit += p;
+      }
+      const parts = (card.dataset.spendParts || '').split(',').filter(Boolean);
+      if (parts.length) {
+        const g = machineGroups[mc];
+        g.spendHas = true;
+        parts.forEach((part) => {
+          const sep = part.lastIndexOf(':');
+          const count = Number(sep >= 0 ? part.slice(0, sep) : part);
+          const unit = sep >= 0 ? part.slice(sep + 1) : '玉';
+          if (!Number.isFinite(count) || count <= 0) return;
+          if (!g.spendCounts[unit]) {
+            g.spendUnits.push(unit);
+            g.spendCounts[unit] = 0;
+          }
+          g.spendCounts[unit] += count;
+        });
+        if (card.dataset.spendKnown === '1' && card.dataset.spendYen !== '') {
+          g.spendYen += Number(card.dataset.spendYen || 0);
+        } else {
+          g.spendYenUnknown = true;
+        }
       }
     });
 
@@ -1034,7 +1151,7 @@ def play_filter_script() -> str:
 
     fillTable(dayBody, dayGroups, dateLabel, { sortMode: 'date' });
     fillTable(storeBody, storeGroups, (v) => v, { sortMode: 'profit', withTotal: true });
-    fillTable(machineBody, machineGroups, (v) => v, { sortMode: 'profit' });
+    fillTable(machineBody, machineGroups, (v) => v, { sortMode: 'profit', withSpend: true });
     if (empty) empty.hidden = shown > 0;
   };
 
@@ -1127,7 +1244,11 @@ def build_plays_page() -> Path:
         with_total=True,
     )
     machine_table = play_group_table_html(
-        "機種別収支", "play-machine-table", play_group_totals(rows, "machine"), "機種"
+        "機種別収支",
+        "play-machine-table",
+        play_group_totals(rows, "machine"),
+        "機種",
+        with_spend=True,
     )
     filter_bar = (
         '<div class="play-filters" role="group" aria-label="プレイ結果の絞り込み">'

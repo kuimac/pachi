@@ -1261,6 +1261,8 @@ def build_plays_page() -> Path:
         f"{''.join(store_opts)}</select></label>"
         '<label>機種 <select id="play-filter-machine">'
         f"{''.join(machine_opts)}</select></label>"
+        '<label>検索 <input class="search" id="q" type="search" '
+        'placeholder="日付、店舗、台番号、機種名" autocomplete="off"></label>'
         "</div>"
     )
     if cards:
@@ -1281,7 +1283,7 @@ def build_plays_page() -> Path:
     store_pnl_page = OUT / "店舗別収支" / "index.html"
     body = f"""
 <h1>プレイ結果</h1>
-<p class="intro">自分が打った台の収支一覧と累計です。店舗・機種で絞り込めます。初期表示は全店舗・全機種。元データは <code>プレイ履歴.md</code>。店舗カードだけ見る場合は <a href="{href(dest, store_pnl_page)}">店舗別収支</a>。</p>
+<p class="intro">自分が打った台の収支一覧と累計です。店舗・機種と検索で絞り込めます。初期表示は全店舗・全機種。元データは <code>プレイ履歴.md</code>。店舗カードだけ見る場合は <a href="{href(dest, store_pnl_page)}">店舗別収支</a>。</p>
 {filter_bar}
 {totals_block}
 {store_cards}
@@ -1289,7 +1291,6 @@ def build_plays_page() -> Path:
 {store_table}
 {machine_table}
 {list_block}
-<input class="search" id="q" type="search" placeholder="日付、店舗、台番号、機種名" autocomplete="off">
 <p id="empty" class="empty" hidden>一致する結果がありません。</p>
 <p class="foot">表示を作り直すときは <code>python3 tools/build_html.py</code></p>
 {scripts}

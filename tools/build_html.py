@@ -119,6 +119,96 @@ def resolve_unit_machine(store: str, number: str) -> str:
     return ""
 
 
+_LOAN_BALL_RE = re.compile(
+    r"(?:使用|貸出|投資)?\s*[\d,]+\s*(?:玉|発)\s*[=＝]\s*(?:投資\s*)?[\d,]+"
+)
+_RETURN_BALL_RE = re.compile(
+    r"[\d,]+\s*(?:玉|発)\s*(?:返却|戻り|出玉)|"
+    r"出玉\s*[\d,]+\s*(?:玉|発)|"
+    r"[\d,]+\s*玉を交換|"
+    r"交換して"
+)
+_MOCHI_WORD_RE = re.compile(r"持玉|持ち玉|もち玉")
+
+
+def _ball_count(raw: str) -> int:
+    return int(raw.replace(",", ""))
+
+
+def parse_mochidama_spend(note: str, invest: object) -> dict[str, object]:
+    """メモから持ち玉消費の玉数と、申告がある場合の円を取り出す。玉から円は作らない。"""
+    text = note or ""
+    cleaned = _LOAN_BALL_RE.sub(" ", text)
+    cleaned = _RETURN_BALL_RE.sub(" ", cleaned)
+    found: list[tuple[int, str]] = []
+    seen: set[tuple[int, str]] = set()
+
+    def add(count: int, unit: str) -> None:
+        key = (count, unit)
+        if count <= 0 or key in seen:
+            return
+        seen.add(key)
+        found.append(key)
+
+    for match in re.finditer(r"([\d,]+)\s*(玉|発)使用", cleaned):
+        add(_ball_count(match.group(1)), match.group(2))
+    for match in re.finditer(r"使用\s*([\d,]+)\s*(玉|発)", cleaned):
+        add(_ball_count(match.group(1)), match.group(2))
+    if _MOCHI_WORD_RE.search(text):
+        for match in re.finditer(r"([\d,]+)\s*(玉|発)は持玉", cleaned):
+            add(_ball_count(match.group(1)), match.group(2))
+        for match in re.finditer(r"[＋+]\s*([\d,]+)\s*(玉|発)", cleaned):
+            add(_ball_count(match.group(1)), match.group(2))
+
+    if not found:
+        return {
+            "spend_balls": None,
+            "spend_unit": "",
+            "spend_parts": [],
+            "spend_yen": None,
+            "spend_yen_known": False,
+        }
+
+    units = {unit for _, unit in found}
+    unit = found[0][1] if len(units) == 1 else "玉"
+    total = sum(count for count, _ in found)
+    mixed_cash = bool(_MOCHI_WORD_RE.search(text)) and (
+        "現金" in text or (isinstance(invest, int) and invest > 0)
+    )
+    yen_known = (
+        isinstance(invest, int)
+        and invest > 0
+        and not mixed_cash
+        and "円の使用額は未記載" not in text
+    )
+    return {
+        "spend_balls": total,
+        "spend_unit": unit,
+        "spend_parts": found,
+        "spend_yen": invest if yen_known else None,
+        "spend_yen_known": yen_known,
+    }
+
+
+def format_mochidama_spend(row: dict[str, object]) -> tuple[str, str]:
+    parts = row.get("spend_parts")
+    if not isinstance(parts, list) or not parts:
+        return "—", "—"
+    labels = []
+    for item in parts:
+        if not isinstance(item, tuple) or len(item) != 2:
+            continue
+        count, unit = item
+        if isinstance(count, int):
+            labels.append(f"{count:,}{unit}")
+    balls_text = "・".join(labels) if labels else "—"
+    if row.get("spend_yen_known") and isinstance(row.get("spend_yen"), int):
+        yen_text = f"{int(row['spend_yen']):,}円"
+    else:
+        yen_text = "未記載"
+    return balls_text, yen_text
+
+
 def _play_from_row(cells: list[str]) -> dict[str, object] | None:
     if len(cells) < 3:
         return None
@@ -273,6 +363,9 @@ def load_play_records() -> list[dict[str, object]]:
                 merged["note"] = row["note"]
         deduped[key] = merged
 
+    for row in deduped.values():
+        row.update(parse_mochidama_spend(str(row.get("note") or ""), row.get("invest")))
+
     ordered = sorted(
         deduped.values(),
         key=lambda row: (str(row["date"]), str(row["store"]), str(row["number"])),
@@ -390,6 +483,7 @@ def play_result_rows() -> list[dict[str, object]]:
         if row.get("profit") is not None
         or row.get("invest") is not None
         or row.get("cashout") is not None
+        or row.get("spend_balls") is not None
     ]
 
 
@@ -454,11 +548,16 @@ def play_result_card_html(dest: Path, row: dict[str, object]) -> str:
         detail_bits.append(f"換金 {cashout:,}円")
     if not has_profit:
         detail_bits.append("収支不明")
+    spend_balls_text, spend_yen_text = format_mochidama_spend(row)
     detail = " · ".join(detail_bits)
+    mochi_line = f"消費玉 {spend_balls_text} · 消費金額 {spend_yen_text}"
     machine_label = machine or "機種不明"
     number_label = number if number not in {"", "—"} else "台不明"
     profit_text = fmt_signed_yen(profit) if has_profit else "収支不明"
-    find = f"{day} {store} {number_label} {machine_label} {note} {profit_text}"
+    find = (
+        f"{day} {store} {number_label} {machine_label} {note} {profit_text} "
+        f"消費玉 {spend_balls_text} 消費金額 {spend_yen_text}"
+    )
     store_page = OUT / "店舗" / store / "index.html"
     unit_page = None
     if machine and number not in {"", "—"} and (_paths.store_dir(store) / machine / number).is_dir():
@@ -478,6 +577,7 @@ def play_result_card_html(dest: Path, row: dict[str, object]) -> str:
         f"<h3>{escape(number_label)} {escape(machine_label)}</h3>"
         f'<p class="play-profit">{escape(profit_text)}</p>'
         f"<p>{escape(detail)}</p>"
+        f'<p class="play-mochi">{escape(mochi_line)}</p>'
         f"{note_html}</a>"
     )
 

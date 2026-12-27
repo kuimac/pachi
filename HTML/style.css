@@ -438,6 +438,7 @@ a.unit-link:hover { text-decoration: underline; }
 .play-totals.win .play-profit { color: #1b6b43; }
 .play-result.lose .play-profit,
 .play-totals.lose .play-profit { color: #a3262c; }
+.play-result .play-mochi { color: var(--ink); }
 .play-totals .play-roi,
 .play-profit-cell .play-profit-meta,
 .store-pnl-metric-wide .play-roi {

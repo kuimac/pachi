@@ -1170,3 +1170,9 @@ body.has-sidemenu .layout > main {
   font: inherit;
   color: var(--ink);
 }
+.play-filters .search {
+  display: block;
+  width: min(280px, 100%);
+  margin: 0;
+  padding: 8px 10px;
+}

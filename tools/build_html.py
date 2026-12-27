@@ -636,11 +636,14 @@ def play_result_card_html(dest: Path, row: dict[str, object]) -> str:
     invest_v = invest if isinstance(invest, int) else ""
     cashout_v = cashout if isinstance(cashout, int) else ""
     profit_attr = str(profit) if has_profit else ""
+    note_hours = parse_play_hours(note)
+    hours_attr = f"{note_hours:.2f}" if isinstance(note_hours, float) else ""
     return (
         f'<a class="card play-result{cls}" data-find="{escape(find)}" '
         f'data-store="{escape(store)}" data-machine="{escape(machine_label)}" '
         f'data-date="{escape(day)}" data-profit="{profit_attr}" '
         f'data-invest="{invest_v}" data-cashout="{cashout_v}" '
+        f'data-hours="{hours_attr}" '
         f'data-spend-parts="{escape(spend_parts_attr(row))}" '
         f'data-spend-yen="{row["spend_yen"] if row.get("spend_yen_known") and isinstance(row.get("spend_yen"), int) else ""}" '
         f'data-spend-known="{"1" if row.get("spend_yen_known") else "0"}" '
@@ -978,8 +981,8 @@ def play_store_pnl_cards_html(summaries: list[dict[str, object]] | None = None) 
             f"</div></article>"
         )
     return (
-        '<p class="section-label">店舗別収支</p>'
-        '<p class="section-note">セッションは <strong>カレンダー日 × 店舗</strong>。'
+        '<p class="section-label" id="store-pnl-label">店舗別収支</p>'
+        '<p class="section-note" id="store-pnl-note">セッションは <strong>カレンダー日 × 店舗</strong>。'
         "勝敗はその日その店の収支符号。時間・時給は記録がある店だけ表示。"
         "収支合計の%は画面側で累計損益÷投資から計算。"
         "店舗不明は「店舗未登録」として合算。元データは <code>プレイ履歴.md</code> の現金投資・回収（換金率で再計算しない）。</p>"
@@ -1026,6 +1029,157 @@ def play_filter_script() -> str:
     return `${m[1].slice(2)}-${m[2]}-${m[3]}`;
   };
   const cards = () => [...cardsRoot.querySelectorAll('.play-result')];
+  const storeCardsRoot = document.getElementById('store-pnl-cards');
+  const storePnlLabel = document.getElementById('store-pnl-label');
+  const storePnlNote = document.getElementById('store-pnl-note');
+  const storeCardState = storeCardsRoot
+    ? [...storeCardsRoot.querySelectorAll('.store-pnl-card')].map((card) => ({
+        card,
+        store: card.dataset.store || '',
+        html: card.innerHTML,
+        cls: card.className,
+      }))
+    : [];
+  const plainYen = (n) => `${Number(n || 0).toLocaleString('ja-JP')}円`;
+  const signedYen = (n) => {
+    if (n === null || n === undefined || !Number.isFinite(Number(n))) return '—';
+    const v = Number(n);
+    return `${v > 0 ? '+' : ''}${v.toLocaleString('ja-JP')}円`;
+  };
+  const fmtHours = (value) => {
+    const text = Number(value).toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
+    return `${text}h`;
+  };
+  const summarizeVisibleStore = (visibleCards) => {
+    const sessions = {};
+    visibleCards.forEach((card) => {
+      const day = card.dataset.date || '';
+      if (!sessions[day]) {
+        sessions[day] = { invest: 0, cashout: 0, profit: 0, hasProfit: false, hours: 0 };
+      }
+      const session = sessions[day];
+      const inv = Number(card.dataset.invest || 0);
+      const cas = Number(card.dataset.cashout || 0);
+      if (card.dataset.invest !== undefined && card.dataset.invest !== '' && Number.isFinite(inv)) {
+        session.invest += inv;
+      }
+      if (card.dataset.cashout !== undefined && card.dataset.cashout !== '' && Number.isFinite(cas)) {
+        session.cashout += cas;
+      }
+      if (card.dataset.profit !== undefined && card.dataset.profit !== '') {
+        const p = Number(card.dataset.profit);
+        if (Number.isFinite(p)) {
+          session.profit += p;
+          session.hasProfit = true;
+        }
+      }
+      const hours = Number(card.dataset.hours || '');
+      if (Number.isFinite(hours) && hours > 0) session.hours += hours;
+    });
+    const items = Object.values(sessions);
+    const scored = items.filter((s) => s.hasProfit);
+    const wins = scored.filter((s) => s.profit > 0).length;
+    const losses = scored.filter((s) => s.profit < 0).length;
+    const draws = scored.filter((s) => s.profit === 0).length;
+    const invest = items.reduce((sum, s) => sum + s.invest, 0);
+    const cashout = items.reduce((sum, s) => sum + s.cashout, 0);
+    const profit = scored.reduce((sum, s) => sum + s.profit, 0);
+    const maxInvest = items.reduce((max, s) => Math.max(max, s.invest), 0);
+    const maxCashout = items.reduce((max, s) => Math.max(max, s.cashout), 0);
+    const timed = items.filter((s) => s.hours > 0);
+    const hours = timed.length ? timed.reduce((sum, s) => sum + s.hours, 0) : null;
+    const wage = hours && hours > 0 && scored.length ? Math.round(profit / hours) : null;
+    const avg = scored.length ? Math.round(profit / scored.length) : null;
+    const decided = wins + losses + draws;
+    const rate = decided ? Math.round((wins * 1000) / decided) / 10 : null;
+    return {
+      sessions: items.length,
+      wins,
+      losses,
+      draws,
+      rate,
+      hours,
+      invest,
+      cashout,
+      avg,
+      maxInvest,
+      maxCashout,
+      wage,
+      profit,
+    };
+  };
+  const renderStoreCard = (card, summary) => {
+    const title = card.querySelector('h3')?.textContent || card.dataset.store || '';
+    const cls = summary.profit > 0 ? 'win' : summary.profit < 0 ? 'lose' : '';
+    card.className = `store-pnl-card ${cls}`.trim();
+    const rateText = summary.rate === null ? '—' : `${summary.rate}%`;
+    const timeBlock = summary.hours === null
+      ? ''
+      : `<div class="store-pnl-metric"><span>時間</span><b>${fmtHours(summary.hours)}</b></div>`
+        + `<div class="store-pnl-metric"><span>時給</span><b class="play-profit">${
+            summary.wage === null ? '—' : `${summary.wage > 0 ? '+' : ''}${summary.wage.toLocaleString('ja-JP')}/h`
+          }</b></div>`;
+    card.innerHTML = `
+      <header><h3>${title}</h3>
+      <p class="play-profit store-pnl-total">${signedYen(summary.profit)}</p></header>
+      <div class="store-pnl-grid">
+        <div class="store-pnl-metric"><span>回数</span><b>${summary.sessions}</b></div>
+        <div class="store-pnl-metric"><span>勝数</span><b>${summary.wins}</b></div>
+        <div class="store-pnl-metric"><span>負数</span><b>${summary.losses}</b></div>
+        <div class="store-pnl-metric"><span>引分</span><b>${summary.draws}</b></div>
+        <div class="store-pnl-metric"><span>勝率</span><b>${rateText}</b></div>
+        ${timeBlock}
+        <div class="store-pnl-metric"><span>投資合計</span><b>${plainYen(summary.invest)}</b></div>
+        <div class="store-pnl-metric"><span>回収合計</span><b>${plainYen(summary.cashout)}</b></div>
+        <div class="store-pnl-metric"><span>平均額</span><b class="play-profit">${signedYen(summary.avg)}</b></div>
+        <div class="store-pnl-metric"><span>最高投資</span><b>${plainYen(summary.maxInvest)}</b></div>
+        <div class="store-pnl-metric"><span>最高回収</span><b>${plainYen(summary.maxCashout)}</b></div>
+        <div class="store-pnl-metric store-pnl-metric-wide" data-pnl="${summary.profit}" data-invest="${summary.invest}">
+          <span>収支合計</span>
+          <b class="play-profit">${signedYen(summary.profit)}</b>
+          <small class="play-roi">投資 ${summary.invest.toLocaleString('ja-JP')}円 · <span data-roi data-pnl="${summary.profit}" data-invest="${summary.invest}">${roiFromPnl(summary.profit, summary.invest)}</span></small>
+        </div>
+      </div>`;
+  };
+  const applyStoreCards = (visibleByStore, allByStore, filtersActive) => {
+    if (!storeCardsRoot || !storeCardState.length) return;
+    let shownStores = 0;
+    const ranked = [];
+    storeCardState.forEach((state) => {
+      const visible = visibleByStore[state.store] || [];
+      const all = allByStore[state.store] || [];
+      if (!filtersActive) {
+        state.card.hidden = false;
+        state.card.className = state.cls;
+        state.card.innerHTML = state.html;
+        ranked.push({ card: state.card, profit: Number(state.card.querySelector('.store-pnl-metric-wide')?.dataset.pnl || 0), name: state.card.querySelector('h3')?.textContent || state.store });
+        shownStores += 1;
+        return;
+      }
+      if (!visible.length) {
+        state.card.hidden = true;
+        return;
+      }
+      state.card.hidden = false;
+      shownStores += 1;
+      if (visible.length === all.length) {
+        state.card.className = state.cls;
+        state.card.innerHTML = state.html;
+        ranked.push({ card: state.card, profit: Number(state.card.querySelector('.store-pnl-metric-wide')?.dataset.pnl || 0), name: state.card.querySelector('h3')?.textContent || state.store });
+        return;
+      }
+      const summary = summarizeVisibleStore(visible);
+      renderStoreCard(state.card, summary);
+      ranked.push({ card: state.card, profit: summary.profit, name: state.card.querySelector('h3')?.textContent || state.store });
+    });
+    ranked.sort((a, b) => b.profit - a.profit || a.name.localeCompare(b.name, 'ja'));
+    ranked.forEach((item) => storeCardsRoot.appendChild(item.card));
+    const hideSection = filtersActive && shownStores === 0;
+    storeCardsRoot.hidden = hideSection;
+    if (storePnlLabel) storePnlLabel.hidden = hideSection;
+    if (storePnlNote) storePnlNote.hidden = hideSection;
+    if (typeof window.__pachiFillPlayRoi === 'function') window.__pachiFillPlayRoi(storeCardsRoot);
+  };
 
   // day: ISO日付の新しい順。store/machine: 収支の高い順
   const spendBallsText = (g) => {
@@ -1084,9 +1238,15 @@ def play_filter_script() -> str:
     const dayGroups = {};
     const storeGroups = {};
     const machineGroups = {};
+    const visibleByStore = {};
+    const allByStore = {};
     let invest = 0, cashout = 0, pnl = 0, wins = 0, losses = 0, count = 0, scored = 0;
+    const filtersActive = store !== 'all' || machine !== 'all' || Boolean(q);
 
     cards().forEach((card) => {
+      const cardStore = card.dataset.store || '';
+      if (!allByStore[cardStore]) allByStore[cardStore] = [];
+      allByStore[cardStore].push(card);
       const okStore = store === 'all' || card.dataset.store === store;
       const okMachine = machine === 'all' || card.dataset.machine === machine;
       const find = (card.dataset.find || card.textContent || '').toLowerCase();
@@ -1094,6 +1254,8 @@ def play_filter_script() -> str:
       const show = okStore && okMachine && okSearch;
       card.hidden = !show;
       if (!show) return;
+      if (!visibleByStore[cardStore]) visibleByStore[cardStore] = [];
+      visibleByStore[cardStore].push(card);
       shown += 1;
       const hasProfit = card.dataset.profit !== undefined && card.dataset.profit !== '';
       const p = hasProfit ? Number(card.dataset.profit) : 0;
@@ -1157,6 +1319,7 @@ def play_filter_script() -> str:
     fillTable(dayBody, dayGroups, dateLabel, { sortMode: 'date' });
     fillTable(storeBody, storeGroups, (v) => v, { sortMode: 'profit', withTotal: true });
     fillTable(machineBody, machineGroups, (v) => v, { sortMode: 'profit', withSpend: true });
+    applyStoreCards(visibleByStore, allByStore, filtersActive);
     if (empty) empty.hidden = shown > 0;
   };
 

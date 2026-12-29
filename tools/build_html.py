@@ -1716,6 +1716,7 @@ DETAIL_ORDER = [
     "天井ある台.md",
     "天井狙い目.md",
     "台分析.md",
+    "引き戻しとCZ.md",
 ]
 # 当日フォルダを追っかけ更新する判断。過去日に残るスナップショットもこれ。
 JUDGMENT_STEMS = {Path(name).stem for name in DETAIL_ORDER} | {"分析不可"}
@@ -7357,6 +7358,23 @@ def guide_sort_script() -> str:
 """
 
 
+def rush_notes_html(day: str, store: str) -> str:
+    """当日トップに、引き戻し・CZ・ラッシュ後の打ち方を表で出す。"""
+    path = _paths.day_store_dir(day, store) / "引き戻しとCZ.md"
+    if not path.is_file():
+        return ""
+    text = path.read_text(encoding="utf-8")
+    # 見出しはページ側で付けるので、MD先頭の h1 は落とす
+    text = re.sub(r"^# .+\n+", "", text, count=1)
+    body = markdown.markdown(text, extensions=["tables"])
+    return (
+        '<section class="block" id="rush-notes">'
+        "<h2>引き戻し・CZ・ラッシュ後の打ち方</h2>"
+        f"{body}"
+        "</section>"
+    )
+
+
 def build_store_page(
     day: str,
     store: str,
@@ -7415,6 +7433,7 @@ def build_store_page(
 <p id="empty" class="empty" hidden>一致するページがありません。</p>
 <p class="section-label" id="details">{detail_label}</p>
 <p class="section-note">{detail_note}</p>
+{rush_notes_html(day, store)}
 <div class="doc-grid" id="detail-cards">{detail_html}</div>
 <p class="section-label" id="machines">台データ</p>
 <div id="machine-list">{machine_html}</div>

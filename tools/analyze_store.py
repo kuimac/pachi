@@ -34,6 +34,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from paths import day_store_dir, guides_dir  # noqa: E402
 
 import brief  # noqa: E402
+from rush_notes import HEADING, section_markdown, upsert_section, write_day_notes  # noqa: E402
 from store_registry import can_collect, require_one_store  # noqa: E402
 
 TZ = ZoneInfo("Asia/Tokyo")
@@ -525,6 +526,7 @@ def analyze_one(store: str, day: str, mode: str) -> int:
 
     pick_name = "朝イチ狙い目.md" if mode == "morning" else "午後狙い目.md"
     pick_title = "朝イチ狙い目" if mode == "morning" else "午後狙い目"
+    rush_section = section_markdown(sorted(by_model.keys()))
 
     files: dict[str, str] = {}
     files["天井ある台.md"] = f"""# {store} {day} 天井ある台
@@ -616,6 +618,7 @@ BDは等価/28玉併記。線外は本命にしない。
 | --- | --- | --- | --- | --- | --- |
 {ceiling_mini()}
 
+{rush_section}
 ## 総評
 
 - おすすめ・狙い目は先入観なく（特定機種・甘寄り・エヴァ等への偏りや除外前提なし。データ・期待値・スペック根拠）。
@@ -623,6 +626,7 @@ BDは等価/28玉併記。線外は本命にしない。
 - 初当り／大当り確率上位は当たりやすさの参考（結果台も含む。通常測り順とは別）。
 - 天井／遊タイム機は全台掲載。線入り＋座る基準のみ割り込み。液晶必須。
 - BDは等価と28玉を併記。推定/実測が無い台は 1000円実測で切る（250玉交換基準）。
+- 引き戻し・CZ・ラッシュ後の左打ちがある機種は、上の「{HEADING}」を見る。
 """
 
     files[pick_name] = f"""# {store} {day} {pick_title}
@@ -643,11 +647,13 @@ BDは等価/28玉併記。線外は本命にしない。
 | --- | --- | --- | --- | --- | --- |
 {ceiling_mini()}
 
+{rush_section}
 ## 総評
 
 - おすすめ・狙い目は先入観なく（特定機種・甘寄り・エヴァ等への偏りや除外前提なし。データ・期待値・スペック根拠）。
 - {pick_title}も通常測りは上表優先。差玉上位は触らない（結果扱いであり先入観ではない）。
 - 遊タイム機は線入り＋座る基準だけ割り込み。
+- 引き戻し・CZ・ラッシュ後の左打ちがある機種は、上の「{HEADING}」を見る。
 """
 
     right_rows = []
@@ -699,6 +705,7 @@ BDは等価/28玉併記。線外は本命にしない。
 | --- | --- | --- | --- | --- | --- |
 {ceiling_mini()}
 
+{rush_section}
 ## 触らない / 注意
 
 | 台番号 | 機種 | 理由 |
@@ -749,17 +756,38 @@ BDは等価/28玉併記。線外は本命にしない。
     for r in sorted(ceiling_units, key=lambda x: (x['model'] or '', int(x['unit']) if str(x['unit']).isdigit() else 0))
 ) or '| — | — | — | — | — | — | 該当なし |'}
 
+{rush_section}
 ## 総評
 
 - 通常測り候補: {', '.join(f"{r['unit']}" for r in order[:4]) or 'なし'}。
 - 初当り確率上位: {', '.join(f"{r['unit']}" for _, r in first_hit_top[:4]) or '算出不可'}（{first_hit_note}）。
 - 大当り確率上位: {', '.join(f"{r['unit']}" for _, r in jackpot_top[:4]) or '算出不可'}（{jackpot_note}）。
 - 天井／遊タイム全台: {len(ceiling_units)}台（座る基準付き）。
+- 引き戻し・CZ・ラッシュ後の左打ちがある機種は「{HEADING}」に名称・回転・打ち方・ハイエナ・やめ時を書いた。
 """
 
     for name, body in files.items():
         (out / name).write_text(body, encoding="utf-8")
         print(f"[ok] {store}: {out / name}")
+
+    models = sorted(by_model.keys())
+    notes_path = write_day_notes(out, store, day, models)
+    print(f"[ok] {store}: {notes_path}")
+    index_path = out / "index.md"
+    index_body = index_path.read_text(encoding="utf-8") if index_path.is_file() else (
+        f"# {store} {day}\n\n分析日時: {now}（Asia/Tokyo）\n"
+    )
+    if "引き戻しとCZ.md" not in index_body:
+        index_body = index_body.rstrip() + "\n- [引き戻しとCZ](引き戻しとCZ.md)\n"
+    index_path.write_text(upsert_section(index_body, rush_section), encoding="utf-8")
+    print(f"[ok] {store}: {index_path}")
+    extra_path = out / "追加おすすめ.md"
+    if extra_path.is_file():
+        extra_path.write_text(
+            upsert_section(extra_path.read_text(encoding="utf-8"), rush_section),
+            encoding="utf-8",
+        )
+        print(f"[ok] {store}: {extra_path}")
 
     # CSV→MD の一方向。派生CSVも同時出力（AI不介入）
     try:

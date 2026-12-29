@@ -2552,6 +2552,103 @@ def _parse_border_cell(raw: str) -> float | None:
     return nums[0]
 
 
+def parse_guide_ball_unit_price(text: str) -> dict[str, object]:
+    """攻略MDから玉単価（1玉あたりの換金・貸出単価・円）を抜く。
+
+    ボーダー表の「X.XX円（○玉）」行を優先。無ければ玉単価／貸出の表項目、4パチ表記を見る。
+    """
+    label = ""
+    yen: float | None = None
+
+    explicit = table_value(text, "玉単価") or table_value(text, "貸出玉単価")
+    if explicit and not re.search(r"調査|要現地|未記載|幅あり", explicit):
+        nums = [float(n) for n in re.findall(r"\d+(?:\.\d+)?", explicit)]
+        if nums:
+            label = explicit.strip()
+            yen = nums[0]
+
+    if yen is None:
+        lend_raw = table_value(text, "貸出")
+        if lend_raw and not re.search(r"調査|要現地|未記載", lend_raw):
+            try:
+                yen = parse_lend_yen(lend_raw)
+                label = lend_raw.strip()
+            except (TypeError, ValueError):
+                yen = None
+
+    border_block = ""
+    m_b = re.search(r"## ボーダー[^\n]*\n(.*?)(\n## |\Z)", text, re.S)
+    if m_b:
+        border_block = m_b.group(1)
+
+    rates: list[tuple[float, str]] = []
+    for m in re.finditer(
+        r"\|\s*(\d+(?:\.\d+)?)円（[^|）)]*）\s*\|\s*[^|]+\|",
+        border_block or text,
+    ):
+        rates.append((float(m.group(1)), m.group(0)))
+
+    if yen is None and rates:
+        for preferred in (4.0, 3.57):
+            for val, _row in rates:
+                if abs(val - preferred) < 0.02:
+                    yen = val
+                    label = f"{val:g}円（等価基準）" if preferred == 4.0 else f"{val:g}円"
+                    break
+            if yen is not None:
+                break
+        if yen is None:
+            yen, _ = rates[0]
+            label = f"{yen:g}円"
+
+    if yen is None:
+        type_val = table_value(text, "タイプ")
+        m_pach = re.search(r"(\d+(?:\.\d+)?)パチ", type_val or text)
+        if m_pach:
+            yen = float(m_pach.group(1))
+            label = f"{m_pach.group(1)}パチ"
+        elif "スマパチ" in (type_val or ""):
+            yen = 4.0
+            label = "4パチ（スマパチ・ボーダー基準）"
+
+    if yen is None and re.search(r"4パチ250玉|4パチ.*250玉", border_block or text):
+        yen = 4.0
+        label = "4円（等価・4パチ250玉）"
+
+    if yen is not None and not label:
+        label = f"{yen:g}円"
+
+    return {"ball_price_yen": yen, "ball_price_label": label or "—"}
+
+
+def parse_guide_prize_ball_max(text: str) -> dict[str, object]:
+    """攻略スペックの賞球から最大玉数（ソート・一覧用）を抜く。"""
+    raw = table_value(text, "賞球")
+    if not raw or re.search(r"公開値|調査中|要現地|幅あり|未記載", raw):
+        return {"prize_balls_raw": raw or "", "prize_ball_max": None}
+
+    cleaned = re.sub(r"\d+\s*カウント", "", raw)
+    cleaned = re.sub(r"大当り出玉|○?カウント", "", cleaned)
+
+    nums: list[int] = []
+    for part in re.split(r"[＆&／/、,]|(?:\s+or\s+)", cleaned, flags=re.I):
+        part = part.strip()
+        if not part:
+            continue
+        m_att = re.search(r"(?:アタッカー|電チュー|ヘソ)?\s*(\d+)\s*(?:個|玉)?", part)
+        if m_att:
+            nums.append(int(m_att.group(1)))
+            continue
+        for n in re.findall(r"\d+", part):
+            val = int(n)
+            if val <= 30:
+                nums.append(val)
+
+    if not nums:
+        return {"prize_balls_raw": raw, "prize_ball_max": None}
+    return {"prize_balls_raw": raw, "prize_ball_max": max(nums)}
+
+
 def load_machine_borders() -> list[dict[str, object]]:
     """攻略情報の交換率別ボーダー。機種名サジェストと期待収支ツール用。"""
     guide_dir = _paths.guides_dir()
@@ -2760,6 +2857,8 @@ def collect_guide_spec_rows() -> list[dict[str, object]]:
         ev = _compute_ev_balls(text, entry, cont, avg_payout)
         ev_spin = _compute_ev_per_spin(ev, first_hit_den)
         avg_spin = _compute_ev_per_spin(avg_payout, first_hit_den)
+        ball_price = parse_guide_ball_unit_price(text)
+        prize = parse_guide_prize_ball_max(text)
 
         rows.append(
             {
@@ -2767,6 +2866,10 @@ def collect_guide_spec_rows() -> list[dict[str, object]]:
                 "stem": path.stem,
                 "maker": maker,
                 "type": type_val,
+                "ball_price_yen": ball_price.get("ball_price_yen"),
+                "ball_price_label": ball_price.get("ball_price_label"),
+                "prize_balls_raw": prize.get("prize_balls_raw"),
+                "prize_ball_max": prize.get("prize_ball_max"),
                 "first_hit_den": first_hit_den,
                 "entry_pct": entry,
                 "continue_pct": cont,
@@ -3040,6 +3143,12 @@ def build_specs_list_page(guide_out: dict[str, Path]) -> Path:
         avg_t, avg_n = fmt_num(row.get("avg_payout"))
         evs_t, evs_n = fmt_spin(row.get("ev_per_spin"))
         avs_t, avs_n = fmt_spin(row.get("avg_per_spin"))
+        pmax = row.get("prize_ball_max")
+        if pmax is None:
+            bp_t, bp_n = "—", ""
+        else:
+            bp_t = f"{int(pmax)}玉"
+            bp_n = str(int(pmax))
         p10_t, p10_n = fmt_num(row["p10"], "%")
         p30_t, p30_n = fmt_num(row["p30"], "%")
         p50_t, p50_n = fmt_num(row["p50"], "%")
@@ -3058,6 +3167,7 @@ def build_specs_list_page(guide_out: dict[str, Path]) -> Path:
             f"{cell(fh_t, fh_n)}"
             f"{cell(en_t, en_n)}"
             f"{cell(co_t, co_n)}"
+            f"{cell(bp_t, bp_n)}"
             f"{cell(eq_t, eq_n)}"
             f"{cell(b28_t, b28_n)}"
             f"{cell(avg_t, avg_n)}"
@@ -3086,6 +3196,10 @@ def build_specs_list_page(guide_out: dict[str, Path]) -> Path:
                 "first_hit_den",
                 "entry_pct",
                 "continue_pct",
+                "ball_price_yen",
+                "ball_price_label",
+                "prize_balls_raw",
+                "prize_ball_max",
                 "border_eq",
                 "border_28",
                 "avg_payout",
@@ -3217,6 +3331,7 @@ def build_specs_list_page(guide_out: dict[str, Path]) -> Path:
 例: 代表 1500・初当り 1/319 → <code>1500 ÷ 319 ≒ 4.70</code> 玉／回転。現在 {with_avg_spin}/{len(rows)} 機種。<br>
 等価BD・ユーザー評価・差玉実績は使わない。空欄はソート末尾。</p>
 <p class="section-note"><strong>各入力</strong>: 突入率＝出玉確率表のラッシュ突入率（なければ攻略文）／継続率＝RUSH・ST継続率／代表出玉＝大当り詳細・スペックのRUSH中出玉平均／初当り＝攻略の通常初当り分母。</p>
+<p class="section-note"><strong>玉単価</strong>＝攻略スペックの賞球（<code>1&amp;4&amp;15</code> 等）から読み取った<strong>最大玉数</strong>（1入賞あたりの払出。主にアタッカー側）。公開値不明・調査中は空欄。</p>
 <div class="section-tools" style="margin:0.75rem 0 1rem; display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center">
   <input class="section-filter" id="spec-filter" type="search" placeholder="機種名・タグで絞り込み" autocomplete="off" aria-label="スペック一覧を絞り込み">
   <button type="button" class="calc-mode-btn" id="spec-sort-ev">期待値が高い順</button>
@@ -3262,6 +3377,7 @@ def build_specs_list_page(guide_out: dict[str, Path]) -> Path:
 <tr>
 <th>機種</th><th>メーカー</th><th>タイプ</th><th>タグ</th>
 <th>初当り</th><th>突入率</th><th>継続率</th>
+<th id="spec-prize-th" data-sort-pref="desc" title="賞球表記の最大玉数（1入賞あたり）">玉単価</th>
 <th>等価BD</th><th>28玉BD</th>
 <th id="spec-avg-th" data-sort-pref="desc" title="RUSH中の代表出玉（玉）">代表出玉</th>
 <th id="spec-ev-th" data-sort-pref="desc" data-default-sort="desc" title="初当り1回あたり期待出玉（玉）≒ 突入率×代表出玉÷(1−継続率)">期待値↓</th>

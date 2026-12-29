@@ -5958,6 +5958,8 @@ def find_dated_csv(store: str, kind: str, day: str | None = None) -> Path | None
         nested = day_path / store
         if nested.is_dir():
             found.extend(nested.glob(f"{kind}_*.csv"))
+    # 全台データ_1.08_日付.csv のような別レートは、4円の最新全台一覧に使わない
+    found = [path for path in found if re.fullmatch(rf"{re.escape(kind)}_\d{{4}}-\d{{2}}-\d{{2}}\.csv", path.name)]
     if not found:
         return None
     found.sort(key=lambda path: (csv_day_key(path), -len(path.parts)))

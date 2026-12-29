@@ -294,19 +294,24 @@ def match_installs(
     installs: dict[str, dict[str, dict[str, object]]],
 ) -> dict[str, dict[str, object]]:
     found: dict[str, dict[str, object]] = {}
+    install_keys = set(installs)
     for key in keys:
         if key in installs:
             for store, row in installs[key].items():
                 prev = found.get(store)
                 if prev is None or int(row["count"]) > int(prev["count"]):
                     found[store] = row
-        # substring for 型式名 in longer CSV labels
+        # CSV 表記が攻略名より長いときだけ部分一致（短い CSV 名を長い攻略名へ吸い込まない）
         for ikey, stores in installs.items():
-            if len(key) >= 8 and (key in ikey or ikey in key):
-                for store, row in stores.items():
-                    prev = found.get(store)
-                    if prev is None or int(row["count"]) > int(prev["count"]):
-                        found[store] = row
+            if len(key) < 8 or key == ikey or key not in ikey:
+                continue
+            # 別機種の正式名（例: 本編 vs ヒロインsコレクション）へ吸い込まない
+            if ikey in install_keys:
+                continue
+            for store, row in stores.items():
+                prev = found.get(store)
+                if prev is None or int(row["count"]) > int(prev["count"]):
+                    found[store] = row
     return found
 
 

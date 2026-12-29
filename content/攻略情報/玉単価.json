@@ -1,0 +1,237 @@
+{
+  "description": "玉単価＝売上÷アウト玉（1玉あたり売上・円）。ホール分析・Re.design 等の機種別参考値。",
+  "updated": "2026-12-29",
+  "items": [
+    {
+      "stem": "PA大海物語5 Withアグネス・ラム",
+      "name": "PA大海物語5 Withアグネス・ラム",
+      "yen": 1.12,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "PA大海物語5 Withアグネス・ラム"
+    },
+    {
+      "stem": "PA大海物語5ブラックLT99ver",
+      "name": "PA大海物語5ブラックLT99ver.",
+      "yen": 1.62,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "PA大海物語5ブラックLT99ver."
+    },
+    {
+      "stem": "Pドラムde電音部 超ドラ熱4500Ver",
+      "name": "Pドラムde電音部 超ドラ熱4500Ver.",
+      "yen": 1.86,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "Pドラムde 電音部 超ドラ熱4500ver."
+    },
+    {
+      "stem": "Pニュートキオ ハカマタイプ",
+      "name": "Pニュートキオ ハカマタイプ",
+      "yen": 0.63,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "Pニュートキオ ハカマタイプ"
+    },
+    {
+      "stem": "Pポチッと一発おだてブタ２ V1",
+      "name": "Pポチッと一発おだてブタ２ V1",
+      "yen": 0.63,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "Pポチッと一発おだてブタ２ V1"
+    },
+    {
+      "stem": "Pポチッと一発！おだてブタ2",
+      "name": "Pポチッと一発！おだてブタ2",
+      "yen": 0.63,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "Pポチッと一発！おだてブタ2"
+    },
+    {
+      "stem": "P北斗の拳暴凶星SFPA",
+      "name": "P北斗の拳暴凶星SFPA",
+      "yen": 1.96,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "P北斗の拳 暴凶星"
+    },
+    {
+      "stem": "P大海物語5スペシャル",
+      "name": "P大海物語5スペシャル",
+      "yen": 1.6,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "P大海物語5スペシャル"
+    },
+    {
+      "stem": "P大海物語５",
+      "name": "P大海物語５",
+      "yen": 1.78,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "P大海物語５"
+    },
+    {
+      "stem": "P新世紀エヴァンゲリオン〜未来への咆哮〜PREMIUM MODEL",
+      "name": "P新世紀エヴァンゲリオン〜未来への咆哮〜PREMIUM MODEL",
+      "yen": 1.92,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "P新世紀エヴァンゲリオン〜未来への咆哮〜PREMIUM MODEL"
+    },
+    {
+      "stem": "e Re：ゼロから始める異世界生活 鬼がかり2",
+      "name": "e Re：ゼロから始める異世界生活 鬼がかり2",
+      "yen": 1.95,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "e Re:ゼロから始める異世界生活 鬼がかり2"
+    },
+    {
+      "stem": "e 新世紀エヴァンゲリオン ～はじまりの記憶～",
+      "name": "e 新世紀エヴァンゲリオン ～はじまりの記憶～",
+      "yen": 2.29,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "e 新世紀エヴァンゲリオン 〜はじまりの記憶〜"
+    },
+    {
+      "stem": "e 東京喰種 超デカ超一撃ver",
+      "name": "e 東京喰種 超デカ超一撃ver",
+      "yen": 2.1,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "e 東京喰種 超デカ超一撃ver"
+    },
+    {
+      "stem": "eF.機動戦士ガンダムSEED CLIMAX",
+      "name": "eF.機動戦士ガンダムSEED CLIMAX",
+      "yen": 2.23,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "eF.機動戦士ガンダムSEED CLIMAX"
+    },
+    {
+      "stem": "eF.機動戦士ガンダムユニコーン２ R",
+      "name": "eF.機動戦士ガンダムユニコーン２ R",
+      "yen": 2.13,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "eF.機動戦士ガンダムユニコーン２ R"
+    },
+    {
+      "stem": "eF機動戦士ガンダムSEED クライマックス",
+      "name": "eF機動戦士ガンダムSEED クライマックス",
+      "yen": 2.23,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "eF機動戦士ガンダムSEED クライマックス"
+    },
+    {
+      "stem": "eアクセル・ワールド",
+      "name": "eアクセル・ワールド",
+      "yen": 2.1,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "eアクセル・ワールド"
+    },
+    {
+      "stem": "eカケグルイ 7500ver",
+      "name": "eカケグルイ 7500ver",
+      "yen": 2.4,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "eカケグルイ 7500ver"
+    },
+    {
+      "stem": "eタクトオーパス-takt op.- Destiny",
+      "name": "eタクトオーパス-takt op.- Destiny",
+      "yen": 2.1,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "eタクトオーパス-takt op.- Destiny"
+    },
+    {
+      "stem": "eリコリス・リコイル",
+      "name": "eリコリス・リコイル",
+      "yen": 2.29,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "eリコリス・リコイル"
+    },
+    {
+      "stem": "eリコリス・リコイルM3",
+      "name": "eリコリス・リコイル M3",
+      "yen": 2.29,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "eリコリス・リコイルM3"
+    },
+    {
+      "stem": "eワンパンマン2～正義執行 99ver",
+      "name": "eワンパンマン2～正義執行 99ver",
+      "yen": 1.47,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "eワンパンマン2～正義執行 99ver"
+    },
+    {
+      "stem": "e女神のカフェテラス",
+      "name": "e女神のカフェテラス",
+      "yen": 2.29,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "e女神のカフェテラス"
+    },
+    {
+      "stem": "e女神のカフェテラスヒロインsコレクション",
+      "name": "e女神のカフェテラスヒロインsコレクション",
+      "yen": 2.16,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "e女神のカフェテラスヒロインsコレクション"
+    },
+    {
+      "stem": "e東京リベンジャーズ 聖夜決戦編",
+      "name": "e東京リベンジャーズ 聖夜決戦編",
+      "yen": 2.41,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "e東京リベンジャーズ聖夜決戦編"
+    },
+    {
+      "stem": "e東京喰種",
+      "name": "e東京喰種",
+      "yen": 2.1,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "e 東京喰種 超デカ超一撃ver."
+    },
+    {
+      "stem": "e牙狼12黄金騎士極限",
+      "name": "e牙狼12黄金騎士極限",
+      "yen": 2.33,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "e牙狼12黄金騎士極限"
+    },
+    {
+      "stem": "e真・一騎当千～軍神覚醒～319大入りver",
+      "name": "e真・一騎当千～軍神覚醒～319大入りver.",
+      "yen": 2.17,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "e真・一騎当千〜軍神覚醒〜319大入りver."
+    },
+    {
+      "stem": "e魔女と野獣",
+      "name": "e魔女と野獣",
+      "yen": 2.37,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "e魔女と野獣"
+    },
+    {
+      "stem": "ひきこまり吸血姫の悶々",
+      "name": "ひきこまり吸血姫の悶々",
+      "yen": 2.14,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "ひきこまり吸血姫の悶々"
+    },
+    {
+      "stem": "デカスタPシュタインズ・ゲート ゼロ まゆしぃば〜じょん",
+      "name": "デカスタPシュタインズ・ゲート ゼロ まゆしぃば〜じょん",
+      "yen": 1.27,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "デカスタPシュタインズ・ゲート ゼロ まゆしぃば～じょん"
+    },
+    {
+      "stem": "デカスタe GODZILLA-超震撼-",
+      "name": "デカスタe GODZILLA-超震撼-",
+      "yen": 2.24,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "デカスタe GODZILLA-超震撼-"
+    },
+    {
+      "stem": "ｅ東京リベンジャーズ聖夜決戦編",
+      "name": "ｅ東京リベンジャーズ聖夜決戦編",
+      "yen": 2.41,
+      "source": "Re.design（P-Summa掲載）",
+      "note": "ｅ東京リベンジャーズ聖夜決戦編"
+    }
+  ]
+}

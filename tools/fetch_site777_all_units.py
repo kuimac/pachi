@@ -102,16 +102,35 @@ def parse_models(html: str) -> list[tuple[str, str, int]]:
         mdc, name, count = m.group(2), unescape(m.group(3)).strip(), int(m.group(4))
         name = re.sub(r"\s+", " ", name)
         out.append((mdc, name, count))
+    # 2ページ目などは台数 [n] が無く、機種名だけのリンクになる
+    for m in re.finditer(
+        r'(?:D3210|D2300)\.do\?([^"\']*?mdc=(\d+)[^"\']*)"[^>]*>([\s\S]*?)</a>',
+        html,
+        re.I,
+    ):
+        mdc = m.group(2)
+        name = unescape(re.sub(r"<[^>]+>", "", m.group(3))).strip()
+        name = re.sub(r"\s+", " ", name)
+        count = 0
+        cm = re.search(r"\[(\d+)\]\s*$", name)
+        if cm:
+            count = int(cm.group(1))
+            name = re.sub(r"\s*\[\d+\]\s*$", "", name).strip()
+        if name:
+            out.append((mdc, name, count))
     if out:
-        # unique preserve
-        seen: set[str] = set()
-        uniq = []
+        # unique preserve. 台数がある行を優先
+        seen: dict[str, tuple[str, str, int]] = {}
+        order: list[str] = []
         for row in out:
-            if row[0] in seen:
+            if is_junk_model_name(row[1]):
                 continue
-            seen.add(row[0])
-            uniq.append(row)
-        return uniq
+            if row[0] not in seen:
+                seen[row[0]] = row
+                order.append(row[0])
+            elif seen[row[0]][2] == 0 and row[2] > 0:
+                seen[row[0]] = row
+        return [seen[k] for k in order]
 
     # Fallback: lines + mdc from hrefs in order
     mdcs = []

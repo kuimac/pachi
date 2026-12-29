@@ -1,22 +1,22 @@
 {
   "ok": true,
-  "fetched_at": "2026-12-24 08:01:55",
+  "fetched_at": "2026-12-29 18:18:16",
   "guides": 1,
   "fetched": 1,
   "linked": 1,
   "failed": [],
   "results": [
     {
-      "guide": "P宇宙戦艦ヤマト２２０２　ＯＮＬＹ　ＯＮＥ YR.md",
-      "stem": "P宇宙戦艦ヤマト２２０２　ＯＮＬＹ　ＯＮＥ YR",
-      "machine_id": "4309",
+      "guide": "Pフィーバー戦姫絶唱シンフォギア4 199ver..md",
+      "stem": "Pフィーバー戦姫絶唱シンフォギア4 199ver.",
+      "machine_id": "4692",
       "fetched": true,
       "linked": true,
       "skipped_existing": false,
       "failed": false,
       "error": "",
       "match": "guide_link",
-      "dmm_title": "P宇宙戦艦ヤマト2202-ONLY ONE-LIGHT Ver."
+      "dmm_title": "Pフィーバー戦姫絶唱シンフォギア4 199ver."
     }
   ]
 }

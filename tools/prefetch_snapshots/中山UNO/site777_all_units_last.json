@@ -1,15 +1,15 @@
 {
   "store": "中山UNO",
   "ok": true,
-  "fetched_at": "2026-12-29 18:20",
-  "day": "2026-12-29",
+  "fetched_at": "2026-12-30 17:20",
+  "day": "2026-12-30",
   "models": 99,
   "units": 255,
   "rate": "4パチ",
   "errors": [],
   "retries_used": 0,
   "catalog_models": 99,
-  "csv": "data/stores/中山UNO/全台データ_2026-12-29.csv",
+  "csv": "data/stores/中山UNO/全台データ_2026-12-30.csv",
   "model_names": [
     "P Re：ゼロから始める異世界生活season2 A10(129ver)",
     "P 魔法少女まどか☆マギカ3 キュゥべえver.",

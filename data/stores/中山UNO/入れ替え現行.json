@@ -1,13 +1,90 @@
 {
   "store": "中山UNO",
-  "as_of": "2026-12-27",
-  "updated_at": "2026-12-29 18:23",
+  "as_of": "2026-12-30",
+  "updated_at": "2026-12-30 17:26",
   "archive": "data/archive/irekae/中山UNO",
   "units": {
+    "52": {
+      "model": "P江頭２：５０inナナシーLT",
+      "model_key": "P江頭2:50inナナシーLT",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "53": {
+      "model": "Pにゃんこ大戦争 多様性のネコ",
+      "model_key": "Pにゃんこ大戦争 多様性のネコ",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "54": {
+      "model": "Pうる星やつら２ L2-K",
+      "model_key": "Pうる星やつら2 L2-K",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "55": {
+      "model": "Pとある魔術の禁書目録2 Light PREMIUM 2000 ver.",
+      "model_key": "Pとある魔術の禁書目録2 Light PREMIUM 2000 ver.",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "56": {
+      "model": "Pフィーバーマクロスフロンティア5LT-Light ver.",
+      "model_key": "Pフィーバーマクロスフロンティア5LT-Light ver.",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "57": {
+      "model": "Pフィーバー彼女、お借りします LT-Light ver.",
+      "model_key": "Pフィーバー彼女、お借りします LT-Light ver.",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "58": {
+      "model": "PAわんわんセレブレーションAGBD",
+      "model_key": "PAわんわんセレブレーションAGBD",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "59": {
+      "model": "Pフィーバー戦姫絶唱シンフォギア4 199ver.",
+      "model_key": "Pフィーバー戦姫絶唱シンフォギア4 199ver.",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "60": {
+      "model": "P清流物語4",
+      "model_key": "P清流物語4",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "61": {
+      "model": "P魔法少女まどか☆マギカ３ LM3",
+      "model_key": "P魔法少女まどか☆マギカ3 LM3",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
     "62": {
       "model": "Pスーパー海物語IN沖縄6",
       "model_key": "Pスーパー海物語IN沖縄6",
       "since": "2026-12-12",
+      "previous": "",
+      "replaced": false
+    },
+    "63": {
+      "model": "P転生したらスライムだった件129ver.",
+      "model_key": "P転生したらスライムだった件129ver.",
+      "since": "2026-12-29",
       "previous": "",
       "replaced": false
     },
@@ -46,6 +123,55 @@
       "previous": "",
       "replaced": false
     },
+    "93": {
+      "model": "P ＴｏＬＯＶＥるダークネスH1YZ5",
+      "model_key": "P ToLOVEるダークネスH1YZ5",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "94": {
+      "model": "PF.炎炎ノ消防隊YR",
+      "model_key": "PF.炎炎ノ消防隊YR",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "95": {
+      "model": "Pシティーハンター４ L9YZ3",
+      "model_key": "Pシティーハンター4 L9YZ3",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "96": {
+      "model": "P北斗の拳暴凶星SFPA",
+      "model_key": "P北斗の拳暴凶星SFPA",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "97": {
+      "model": "P戦国乙女7 終焉の関ヶ原",
+      "model_key": "P戦国乙女7 終焉の関ヶ原",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "98": {
+      "model": "P新世紀エヴァンゲリオン１５　未来への咆哮F",
+      "model_key": "P新世紀エヴァンゲリオン15 未来への咆哮F",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "99": {
+      "model": "PF.かぐや様は告らせたいR",
+      "model_key": "PF.かぐや様は告らせたいR",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
     "100": {
       "model": "Ｐスーパー海物語ＩＮ 沖縄６ Ｗｉｔｈ えなこ",
       "model_key": "Pスーパー海物語IN 沖縄6 With えなこ",
@@ -57,6 +183,27 @@
       "model": "Ｐスーパー海物語ＩＮ 沖縄６ Ｗｉｔｈ えなこ",
       "model_key": "Pスーパー海物語IN 沖縄6 With えなこ",
       "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "102": {
+      "model": "PA大海物語５ ARBC",
+      "model_key": "PA大海物語5 ARBC",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "103": {
+      "model": "PA新海物語ARBB",
+      "model_key": "PA新海物語ARBB",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "104": {
+      "model": "PAスーパー海物語ＩＮ沖縄５ YBA",
+      "model_key": "PAスーパー海物語IN沖縄5 YBA",
+      "since": "2026-12-29",
       "previous": "",
       "replaced": false
     },
@@ -802,6 +949,20 @@
       "previous": "",
       "replaced": false
     },
+    "211": {
+      "model": "eFブルーロック Light ver.",
+      "model_key": "eFブルーロック Light ver.",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "212": {
+      "model": "e押忍！番長-漢の頂- 甘デジVer.",
+      "model_key": "e押忍!番長-漢の頂- 甘デジVer.",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
     "213": {
       "model": "eフィーバーキン肉マン",
       "model_key": "eフィーバーキン肉マン",
@@ -911,6 +1072,181 @@
       "model": "e魔法少女まどか☆マギカ3 時間遡行～始まりの願い～",
       "model_key": "e魔法少女まどか☆マギカ3 時間遡行~始まりの願い~",
       "since": "2026-11-09",
+      "previous": "",
+      "replaced": false
+    },
+    "229": {
+      "model": "P防振り　極振り129ver FVZ",
+      "model_key": "P防振り 極振り129ver FVZ",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "230": {
+      "model": "P 魔法少女まどか☆マギカ3 キュゥべえver.",
+      "model_key": "P 魔法少女まどか☆マギカ3 キュゥべえver.",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "231": {
+      "model": "P真・花の慶次３ N-K",
+      "model_key": "P真・花の慶次3 N-K",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "232": {
+      "model": "PF.マクロスフロンティア４ Y",
+      "model_key": "PF.マクロスフロンティア4 Y",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "233": {
+      "model": "Pリング　呪いの７日間２ FWA",
+      "model_key": "Pリング 呪いの7日間2 FWA",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "234": {
+      "model": "PAフィーバークィーンII 新台Ver.",
+      "model_key": "PAフィーバークィーンII 新台Ver.",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "235": {
+      "model": "Pルパン三世真速9YS1Y",
+      "model_key": "Pルパン三世真速9YS1Y",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "236": {
+      "model": "PA真・花の慶次２ N2-X1",
+      "model_key": "PA真・花の慶次2 N2-X1",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "237": {
+      "model": "デジハネP北斗の拳 慈母",
+      "model_key": "デジハネP北斗の拳 慈母",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "238": {
+      "model": "PF.クィーンII V",
+      "model_key": "PF.クィーンII V",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "239": {
+      "model": "Pフィーバーからくりサーカス2 Light ver.",
+      "model_key": "Pフィーバーからくりサーカス2 Light ver.",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "240": {
+      "model": "Ｐ Re:ゼロから始める異世界生活 鬼がかり ９９ver.",
+      "model_key": "P Re:ゼロから始める異世界生活 鬼がかり 99ver.",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "241": {
+      "model": "PAF.パワフルR",
+      "model_key": "PAF.パワフルR",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "242": {
+      "model": "Pルパン三世14 L0YU1",
+      "model_key": "Pルパン三世14 L0YU1",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "243": {
+      "model": "ぱちんこ シン・エヴァンゲリオン PREMIUM MODEL",
+      "model_key": "ぱちんこ シン・エヴァンゲリオン PREMIUM MODEL",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "244": {
+      "model": "Pえとたま2 神祭 干支甘",
+      "model_key": "Pえとたま2 神祭 干支甘",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "245": {
+      "model": "P ００９　ＲＥ：ＣＹＢＯＲＧ N3-K",
+      "model_key": "P 009 RE:CYBORG N3-K",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "246": {
+      "model": "Pフィーバーうたわれるもの LT-Light ver.",
+      "model_key": "Pフィーバーうたわれるもの LT-Light ver.",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "247": {
+      "model": "PAアズールレーンTHE ANIMATION 異次元トリガー79 M2",
+      "model_key": "PAアズールレーンTHE ANIMATION 異次元トリガー79 M2",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "248": {
+      "model": "Pフィーバー戦姫絶唱シンフォギア4 Light ver.",
+      "model_key": "Pフィーバー戦姫絶唱シンフォギア4 Light ver.",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "249": {
+      "model": "Pフィーバー機動戦士ガンダムユニコーン再来 129ver.",
+      "model_key": "Pフィーバー機動戦士ガンダムユニコーン再来 129ver.",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "250": {
+      "model": "P中森明菜・歌姫伝説～BLACK DIVA 愛～",
+      "model_key": "P中森明菜・歌姫伝説~BLACK DIVA 愛~",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "251": {
+      "model": "PAF.ダンまち2 YG",
+      "model_key": "PAF.ダンまち2 YG",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "252": {
+      "model": "e甲鉄城のカバネリ2 SCEA",
+      "model_key": "e甲鉄城のカバネリ2 SCEA",
+      "since": "2026-12-29",
+      "previous": "",
+      "replaced": false
+    },
+    "253": {
+      "model": "eフィーバー炎炎ノ消防隊2 99ver.",
+      "model_key": "eフィーバー炎炎ノ消防隊2 99ver.",
+      "since": "2026-12-29",
       "previous": "",
       "replaced": false
     },

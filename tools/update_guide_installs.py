@@ -160,6 +160,9 @@ def guide_keys(path: Path) -> set[str]:
     formal = re.search(r"\|\s*型式名\s*\|\s*([^|]+)\|", text)
     if formal:
         keys.add(canon(formal.group(1)))
+    site = re.search(r"Site Seven 設置名:\s*`([^`]+)`", text)
+    if site:
+        keys.add(canon(site.group(1)))
     # ホール短縮・全角半角ゆれ
     for key in list(keys):
         keys.add(re.sub(r"\s+", "", key))

@@ -107,4 +107,4 @@ Site Seven 設置名: `Pフィーバーマクロスフロンティア5LT-Light v
 
 | 店舗 | 台数 | データ取得日時 |
 | --- | --- | --- |
-| 中山UNO | 1 | 2026-12-30（DMM P-town 設置機種・Asia/Tokyo） |
+| 中山UNO | 1 | 2026-12-31（DMM P-town 設置機種・Asia/Tokyo） |

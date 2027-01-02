@@ -3,7 +3,7 @@
 
 出力（YYYY-MM-DD/<店>/）:
   台分析.md / 天井ある台.md / 天井狙い目.md / 期待値が高い台.md
-  午後狙い目.md or 朝イチ狙い目.md / 重要ポイント.md
+  午後狙い目.md or 朝イチ狙い目.md / 重要ポイント.md / スタート多・大当り少ランキング（上位20）
   データ無しのときは 分析不可.md
 
 例:
@@ -300,6 +300,88 @@ def build_rate_rank(
     return top, note, "\n".join(full_rows), "\n".join(mini_rows)
 
 
+# スタート多・大当り少ランキング: 累計STが一定以上で、同日の大当りが相対的に少ない台
+HIGH_ST_MIN_START = 300
+
+
+def high_st_low_hits_key(r: dict) -> tuple:
+    """回転/当り（ST÷(大当り+1)）降順・大当り昇順・ST降順。"""
+    st = st_of(r)
+    ht = hits_of(r)
+    unit = int(r["unit"]) if str(r["unit"]).isdigit() else 0
+    if st is None or ht is None or st < 0:
+        return (0.0, 10**9, 0, unit)
+    density = st / (ht + 1)
+    return (-density, ht, -st, unit)
+
+
+def build_high_st_low_hits_rank(
+    rows: list[dict],
+    *,
+    top_n: int = 20,
+    min_st: int = HIGH_ST_MIN_START,
+) -> tuple[list[dict], str, str, str]:
+    """大当り少・スタート多の参照ランキング。戻り値: top, note, full_table, mini_table。"""
+    eligible: list[dict] = []
+    for r in rows:
+        st = st_of(r)
+        ht = hits_of(r)
+        if st is None or ht is None:
+            continue
+        if st < min_st:
+            continue
+        eligible.append(r)
+    eligible.sort(key=high_st_low_hits_key)
+    top = eligible[:top_n]
+    note = (
+        f"対象 {len(eligible)}/{len(rows)}台"
+        f"（累計ST≥{min_st}・ST/大当り公開。"
+        f"並び=累計ST÷(大当り+1)の大きい順＝回転が進み大当りが相対的に少ない台。"
+        f"通常測りの浅台優先とは別。持ち越し・消化中は液晶確認）"
+    )
+    full_rows: list[str] = []
+    mini_rows: list[str] = []
+    for i, r in enumerate(top, 1):
+        st_n = st_of(r)
+        hits_n = hits_of(r)
+        first_n = first_of(r)
+        jp = jackpot_den(r)
+        rank_n = r.get("rank")
+        full_rows.append(
+            f"| {i} | {r['unit']} | {r['model']} | {st_n} | {hits_n} | "
+            f"{first_n if first_n is not None else '—'} | "
+            f"{fmt_rate(jp) if jp is not None else '—'} | "
+            f"{rank_n if rank_n is not None else '—'} |"
+        )
+        mini_rows.append(
+            f"| {i} | {r['unit']} | {r['model']} | {st_n} | {hits_n} | "
+            f"{fmt_rate(jp) if jp is not None else '—'} |"
+        )
+    if not full_rows:
+        full_rows = ["| — | — | — | — | — | — | — | — |"]
+        mini_rows = ["| — | — | — | — | — | — |"]
+    return top, note, "\n".join(full_rows), "\n".join(mini_rows)
+
+
+def high_st_low_hits_section_body(note: str, mini_table: str, *, link_dai: bool) -> str:
+    link = "詳細は [台分析](台分析.md)。" if link_dai else ""
+    return (
+        f"\n{note}。{link}\n\n"
+        f"| 順 | 台番号 | 機種 | 累計ST | 大当り | 大当り確率 |\n"
+        f"| --- | --- | --- | --- | --- | --- |\n"
+        f"{mini_table}\n"
+    )
+
+
+def high_st_low_hits_section_body_full(note: str, full_table: str) -> str:
+    return (
+        f"\n{note}。通常測り（浅台）とは別の参照。\n\n"
+        f"| 順 | 台番号 | 機種 | 累計ST | 大当り | 初当り | 大当り確率 | 差玉順位 |\n"
+        f"| --- | --- | --- | --- | --- | --- | --- | --- |\n"
+        f"{full_table}\n"
+    )
+
+
 def analyze_one(store: str, day: str, mode: str) -> int:
     now = now_tokyo().strftime("%Y-%m-%d %H:%M")
     out = day_store_dir(day, store)
@@ -522,6 +604,7 @@ def analyze_one(store: str, day: str, mode: str) -> int:
     jackpot_top, jackpot_note, jackpot_full_table, jackpot_mini_table = build_rate_rank(
         rows, jackpot_den, hits_of, label="大当り"
     )
+    high_st_top, high_st_note, high_st_full_table, high_st_mini_table = build_high_st_low_hits_rank(rows)
 
     pick_name = "朝イチ狙い目.md" if mode == "morning" else "午後狙い目.md"
     pick_title = "朝イチ狙い目" if mode == "morning" else "午後狙い目"
@@ -608,6 +691,10 @@ BDは等価/28玉併記。線外は本命にしない。
 | --- | --- | --- | --- | --- | --- |
 {jackpot_mini_table}
 
+## スタート多・大当り少ランキング（上位20）
+
+{high_st_low_hits_section_body(high_st_note, high_st_mini_table, link_dai=True)}
+
 ## 天井ある台
 
 全表は [天井ある台](天井ある台.md)。
@@ -621,6 +708,7 @@ BDは等価/28玉併記。線外は本命にしない。
 - おすすめ・狙い目は先入観なく（特定機種・甘寄り・エヴァ等への偏りや除外前提なし。データ・期待値・スペック根拠）。
 - 通常測りは浅台・低当り優先。差玉上位は結果台として通常では座らない（結果扱いであり先入観ではない）。
 - 初当り／大当り確率上位は当たりやすさの参考（結果台も含む。通常測り順とは別）。
+- スタート多・大当り少上位は深回転の参照（通常測りの浅台優先とは別。持ち越しは液晶確認）。
 - 天井／遊タイム機は全台掲載。線入り＋座る基準のみ割り込み。液晶必須。
 - BDは等価と28玉を併記。推定/実測が無い台は 1000円実測で切る（250玉交換基準）。
 """
@@ -642,6 +730,10 @@ BDは等価/28玉併記。線外は本命にしない。
 | 台番号 | 機種 | 天井/遊タイム | スタート | BD（等価/28玉） | 座る基準 |
 | --- | --- | --- | --- | --- | --- |
 {ceiling_mini()}
+
+## スタート多・大当り少ランキング（上位20）
+
+{high_st_low_hits_section_body(high_st_note, high_st_mini_table, link_dai=True)}
 
 ## 総評
 
@@ -693,6 +785,10 @@ BDは等価/28玉併記。線外は本命にしない。
 | --- | --- | --- | --- | --- | --- |
 {jackpot_mini_table}
 
+## スタート多・大当り少ランキング（上位20）
+
+{high_st_low_hits_section_body(high_st_note, high_st_mini_table, link_dai=False)}
+
 ## 天井ある台
 
 | 台番号 | 機種 | 天井/遊タイム | スタート | BD（等価/28玉） | 座る基準 |
@@ -730,6 +826,10 @@ BDは等価/28玉併記。線外は本命にしない。
 | --- | --- | --- | --- | --- | --- | --- | --- |
 {jackpot_full_table}
 
+## スタート多・大当り少ランキング（上位20）
+
+{high_st_low_hits_section_body_full(high_st_note, high_st_full_table)}
+
 ## 機種別
 
 {chr(10).join(sections)}
@@ -754,6 +854,7 @@ BDは等価/28玉併記。線外は本命にしない。
 - 通常測り候補: {', '.join(f"{r['unit']}" for r in order[:4]) or 'なし'}。
 - 初当り確率上位: {', '.join(f"{r['unit']}" for _, r in first_hit_top[:4]) or '算出不可'}（{first_hit_note}）。
 - 大当り確率上位: {', '.join(f"{r['unit']}" for _, r in jackpot_top[:4]) or '算出不可'}（{jackpot_note}）。
+- スタート多・大当り少: {', '.join(f"{r['unit']}" for r in high_st_top[:4]) or '算出不可'}（{high_st_note}）。
 - 天井／遊タイム全台: {len(ceiling_units)}台（座る基準付き）。
 """
 
@@ -772,7 +873,8 @@ BDは等価/28玉併記。線外は本命にしない。
     print(
         f"[done] {store} units={len(rows)} ceiling={len(ceiling_units)} "
         f"order={len(order)} first_hit_top={len(first_hit_top)} "
-        f"jackpot_top={len(jackpot_top)} mode={mode} needs_ai=false"
+        f"jackpot_top={len(jackpot_top)} high_st_low_hits={len(high_st_top)} "
+        f"mode={mode} needs_ai=false"
     )
     return 0
 
@@ -828,6 +930,7 @@ def update_rankings_only(store: str, day: str) -> int:
     jackpot_top, jackpot_note, jackpot_full_table, jackpot_mini_table = build_rate_rank(
         rows, jackpot_den, hits_of, label="大当り"
     )
+    high_st_top, high_st_note, high_st_full_table, high_st_mini_table = build_high_st_low_hits_rank(rows)
 
     first_full = (
         f"\n{first_hit_note}。小さいほど初当りしやすい。結果台も含む（通常測り順とは別）。\n\n"
@@ -865,21 +968,30 @@ def update_rankings_only(store: str, day: str) -> int:
         f"| --- | --- | --- | --- | --- | --- |\n"
         f"{jackpot_mini_table}\n"
     )
+    high_st_full = high_st_low_hits_section_body_full(high_st_note, high_st_full_table)
+    high_st_mini = high_st_low_hits_section_body(high_st_note, high_st_mini_table, link_dai=True)
+    high_st_mini_plain = high_st_low_hits_section_body(high_st_note, high_st_mini_table, link_dai=False)
 
     targets = {
-        "台分析.md": (first_full, jackpot_full),
-        "期待値が高い台.md": (first_mini, jackpot_mini),
-        "重要ポイント.md": (first_mini_plain, jackpot_mini_plain),
+        "台分析.md": (first_full, jackpot_full, high_st_full),
+        "期待値が高い台.md": (first_mini, jackpot_mini, high_st_mini),
+        "重要ポイント.md": (first_mini_plain, jackpot_mini_plain, high_st_mini_plain),
+        "午後狙い目.md": (None, None, high_st_mini),
+        "朝イチ狙い目.md": (None, None, high_st_mini),
     }
     updated = 0
-    for name, (first_body, jackpot_body) in targets.items():
+    for name, (first_body, jackpot_body, high_st_body) in targets.items():
         path = out / name
         if not path.is_file():
             continue
         text = path.read_text(encoding="utf-8")
         text = _upsert_rankings_stamp(text, now)
-        text = _replace_heading_section(text, "初当り確率ランキング（上位10）", first_body)
-        text = _replace_heading_section(text, "大当り確率ランキング（上位10）", jackpot_body)
+        if first_body is not None:
+            text = _replace_heading_section(text, "初当り確率ランキング（上位10）", first_body)
+        if jackpot_body is not None:
+            text = _replace_heading_section(text, "大当り確率ランキング（上位10）", jackpot_body)
+        if high_st_body is not None:
+            text = _replace_heading_section(text, "スタート多・大当り少ランキング（上位20）", high_st_body)
         if name == "台分析.md":
             first_units = ", ".join(str(r["unit"]) for _, r in first_hit_top[:4]) or "算出不可"
             jackpot_units = ", ".join(str(r["unit"]) for _, r in jackpot_top[:4]) or "算出不可"
@@ -893,6 +1005,12 @@ def update_rankings_only(store: str, day: str) -> int:
                 "大当り確率上位",
                 f"{jackpot_units}（{jackpot_note}）。",
             )
+            high_st_units = ", ".join(str(r["unit"]) for r in high_st_top[:4]) or "算出不可"
+            text = _replace_summary_bullet(
+                text,
+                "スタート多・大当り少",
+                f"{high_st_units}（{high_st_note}）。",
+            )
         path.write_text(text, encoding="utf-8")
         print(f"[ok] {store}: rankings -> {path}")
         updated += 1
@@ -902,7 +1020,8 @@ def update_rankings_only(store: str, day: str) -> int:
         return 0
     print(
         f"[done] {store} rankings-only units={len(rows)} "
-        f"first_hit_top={len(first_hit_top)} jackpot_top={len(jackpot_top)} source={source}"
+        f"first_hit_top={len(first_hit_top)} jackpot_top={len(jackpot_top)} "
+        f"high_st_low_hits={len(high_st_top)} source={source}"
     )
     return 0
 

@@ -6,6 +6,7 @@
   天井全台_YYYY-MM-DD.csv
   狙い順_YYYY-MM-DD.csv
   1時間おすすめ_YYYY-MM-DD.csv
+  スタート多大当り少上位20_YYYY-MM-DD.csv
   台データ履歴.csv … 新規スナップショット差分のみ append（過去行は再追加しない）
                  現行機種と一致しない行は書かない。入れ替え前は archive_irekae が退避
 
@@ -316,6 +317,32 @@ def write_store_derived(store: str, day: str, fetched_at: str | None = None) -> 
     for base in (store_dir_path, day_dir):
         _write_csv(base / f"狙い順_{day}.csv", order_fields, order_rows)
         _write_csv(base / f"1時間おすすめ_{day}.csv", order_fields, order_rows)
+
+    high_st_top, high_st_note, _, _ = az.build_high_st_low_hits_rank(rows)
+    high_st_rows = []
+    for i, r in enumerate(high_st_top, 1):
+        jp = az.jackpot_den(r)
+        high_st_rows.append(
+            {
+                "順": i,
+                "台番号": r.get("unit") or "",
+                "機種": r.get("model") or "",
+                "累計スタート": az.st_of(r) if az.st_of(r) is not None else "",
+                "大当り回数": az.hits_of(r) if az.hits_of(r) is not None else "",
+                "初当り回数": az.first_of(r) if az.first_of(r) is not None else "",
+                "大当り確率": az.fmt_rate(jp) if jp is not None else "",
+                "差玉順位": r.get("rank") if r.get("rank") is not None else "",
+                "ST÷(大当り+1)": round(az.st_of(r) / (az.hits_of(r) + 1), 1)
+                if az.st_of(r) is not None and az.hits_of(r) is not None
+                else "",
+            }
+        )
+    high_st_fields = [
+        "順", "台番号", "機種", "累計スタート", "大当り回数", "初当り回数",
+        "大当り確率", "差玉順位", "ST÷(大当り+1)",
+    ]
+    for base in (store_dir_path, day_dir):
+        _write_csv(base / f"スタート多大当り少上位20_{day}.csv", high_st_fields, high_st_rows)
 
     hist = append_unit_history(store, day, fetched_at, rows, model_meta)
     return {
